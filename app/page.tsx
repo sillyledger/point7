@@ -19,8 +19,8 @@ export default function Home() {
       <main className={styles.hero} id="top">
         <h1 className={styles.headline}>experimental, founder led.</h1>
         <div className={styles.row}>
-          <a className={styles.email} href="mailto:pb@point7.be">
-            pb@point7.be
+          <a className={styles.email} href="mailto:p@point7.be">
+            p@point7.be
           </a>
           <a className={styles.about} href="#about">
             About

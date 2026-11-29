@@ -10,7 +10,7 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   title: "Point7",
-  description: "Experimental, founder led. pb@point7.be",
+  description: "Experimental, founder led. p@point7.be",
 };
 
 export const viewport: Viewport = {

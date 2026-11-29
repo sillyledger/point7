@@ -58,12 +58,12 @@
 }
 
 .tw {
-  right: 4vw;
-  top: 30vh;
-  width: clamp(100px, 9vw, 160px);
-  height: clamp(200px, 18vw, 320px);
+  right: 12vw;
+  top: 27vh;
+  width: clamp(120px, 11vw, 190px);
+  height: clamp(260px, 22vw, 400px);
   background-image: url("/taiwan.svg");
-  transform: rotate(16deg);
+  transform: rotate(18deg);
 }
 
 .hero {

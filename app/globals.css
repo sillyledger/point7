@@ -6,6 +6,8 @@
   --white: #ffffff;
   --slash: rgba(243, 240, 230, 0.55);
   --hair: rgba(243, 240, 230, 0.15);
+  --line: rgba(243, 240, 230, 0.15);
+  --faint: rgba(243, 240, 230, 0.5);
 }
 
 @theme inline {

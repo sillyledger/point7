@@ -7,7 +7,7 @@ const links = [
   { href: "#studio", label: "Studio" },
   { href: "#media", label: "Media" },
   { href: "#absurdity", label: "Absurdity" },
-  { href: "#contact", label: "Contact" },
+  { href: "/contact", label: "Contact" },
 ];
 
 export function SiteNav() {
