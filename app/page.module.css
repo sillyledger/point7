@@ -34,6 +34,38 @@
   left: 75%;
 }
 
+.maps {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.maps > div {
+  position: absolute;
+  opacity: 0.055;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+
+.be {
+  left: 4vw;
+  top: 42vh;
+  width: clamp(150px, 16vw, 260px);
+  height: clamp(150px, 16vw, 260px);
+  background-image: url("/belgium.svg");
+}
+
+.tw {
+  right: 4vw;
+  top: 30vh;
+  width: clamp(100px, 9vw, 160px);
+  height: clamp(200px, 18vw, 320px);
+  background-image: url("/taiwan.svg");
+  transform: rotate(16deg);
+}
+
 .hero {
   position: relative;
   z-index: 1;
@@ -49,8 +81,8 @@
 .headline {
   margin: 0;
   max-width: 94vw;
-  font-family: var(--font-dm-sans), sans-serif;
-  font-size: clamp(2.4rem, 5.4vw, 5.6rem);
+  font-family: var(--font-inter), sans-serif;
+  font-size: clamp(2.6rem, 6.2vw, 6.6rem);
   font-weight: 700;
   line-height: 1.08;
   letter-spacing: -0.04em;
@@ -93,7 +125,7 @@
   color: var(--blue);
   border-radius: 100px;
   padding: 12px 24px;
-  font-family: var(--font-dm-sans), sans-serif;
+  font-family: var(--font-inter), sans-serif;
   font-size: 14px;
   font-weight: 700;
   text-decoration: none;

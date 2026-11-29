@@ -1,8 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-  <rect width="24" height="24" fill="#1b2ed6"/>
-  <rect x="1" y="1" width="6" height="6" rx="1" fill="#f3f0e6"/>
-  <rect x="9" y="1" width="6" height="6" rx="1" fill="#f3f0e6"/>
-  <rect x="17" y="1" width="6" height="6" rx="1" fill="rgba(243,240,230,.55)"/>
-  <rect x="13" y="9" width="6" height="6" rx="1" fill="#f3f0e6"/>
-  <rect x="9" y="17" width="6" height="6" rx="1" fill="#f3f0e6"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 66 56">
+  <rect x="0" y="0" width="66" height="56" fill="#1b2ed6"/>
+  <path d="M1 52 L7 52 L7 28 Z" fill="#f3f0e6"/>
+  <path d="M10 52 V10 A6 6 0 0 1 16 4 V52 Z" fill="#f3f0e6"/>
+  <path d="M19 4 H34 V10 H25 V52 H19 Z" fill="#f3f0e6"/>
+  <path d="M28 4 H34 V52 H28 Z M29 46 H33 V52 H29 Z" fill="#f3f0e6" fill-rule="evenodd"/>
+  <rect x="37" y="4" width="6" height="48" fill="#f3f0e6"/>
+  <path d="M46 4 H52 V46 A6 6 0 0 1 46 52 Z" fill="#f3f0e6"/>
+  <path d="M55 4 H61 L55 30 Z" fill="rgba(243,240,230,.55)"/>
 </svg>
