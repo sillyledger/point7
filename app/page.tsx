@@ -33,12 +33,7 @@ export default function Home() {
       </section>
 
       <section className={styles.intro}>
-        <h2>The open source coding agent</h2>
-        <p>
-          Start with free models or bring any of 200+ providers. OpenCode works
-          on your machine, and you can use it from your desktop, the terminal,
-          your phone or your own code.
-        </p>
+        <h2>Software, media, and small bets.</h2>
       </section>
 
       <section className={styles.boxes}>
