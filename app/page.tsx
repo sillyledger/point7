@@ -16,7 +16,7 @@ export default function Home() {
           <a href="#experiments">Experiments</a>
         </nav>
         <a className={styles.contact} href="mailto:p@point7.be">
-          p@point7.be ↗
+          p@point7.be
         </a>
       </header>
 
@@ -33,7 +33,10 @@ export default function Home() {
       </section>
 
       <section className={styles.intro}>
-        <h2>Software, media, and small bets.</h2>
+        <h2>
+          Building internet brands and software. Sometimes the ideas are so
+          absurd they either work or they&apos;re burned toast.
+        </h2>
       </section>
 
       <section className={styles.boxes}>
@@ -57,7 +60,6 @@ export default function Home() {
             </div>
           </div>
           <div className={styles.meta}>
-            <span className={styles.num}>[01]</span>
             <h3>Studio</h3>
             <p>Internet brands, made slowly and by hand.</p>
             <a className={styles.button} href="#studio">
@@ -90,7 +92,6 @@ export default function Home() {
             </div>
           </div>
           <div className={styles.meta}>
-            <span className={styles.num}>[02]</span>
             <h3>Media</h3>
             <p>Podcasts, shows and the written word.</p>
             <a className={styles.button} href="#media">
@@ -118,7 +119,6 @@ export default function Home() {
             </div>
           </div>
           <div className={styles.meta}>
-            <span className={styles.num}>[03]</span>
             <h3>Software</h3>
             <p>Tools and systems for everything we build.</p>
             <a className={styles.button} href="#software">
@@ -152,7 +152,6 @@ export default function Home() {
             </div>
           </div>
           <div className={styles.meta}>
-            <span className={styles.num}>[04]</span>
             <h3>Experiments</h3>
             <p>Some of it unhinged. All of it ours.</p>
             <a className={styles.button} href="#experiments">
@@ -160,6 +159,23 @@ export default function Home() {
             </a>
           </div>
         </article>
+      </section>
+
+      <section className={styles.about}>
+        <div className={styles.aboutInner}>
+          <p className={styles.aboutCopy}>
+            Point 7 is an independent, founder-led home for software products,
+            language-learning media, and small internet bets. Operated from
+            Taiwan by a Belgian-raised founder, everything here is built from
+            scratch and funded with personal capital to protect focus and
+            long-term sustainability.
+          </p>
+          <div className={styles.aboutActions}>
+            <a className={styles.aboutCta} href="#thesis">
+              Thesis
+            </a>
+          </div>
+        </div>
       </section>
 
       <footer className={styles.footer}>
