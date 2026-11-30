@@ -32,8 +32,13 @@ export default function Home() {
 
       <section className={styles.intro}>
         <h2>
-          Building internet brands and software. Sometimes the ideas are so
-          absurd they either work or they&apos;re burned toast.
+          <span className={styles.line}>
+            Building internet brands and software.
+          </span>{" "}
+          <span className={styles.line}>Sometimes the ideas are so absurd</span>{" "}
+          <span className={styles.line}>
+            they either work or they&apos;re burned toast.
+          </span>
         </h2>
       </section>
 

@@ -135,7 +135,6 @@
 
 .intro h2 {
   margin: 0;
-  max-width: 22ch;
   font-size: clamp(1.76rem, 3.52vw, 3.52rem);
   font-weight: 500;
   line-height: 1.05;
@@ -290,6 +289,14 @@
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--muted);
+}
+
+/* md and up: fixed three-line tagline. Below md it wraps naturally. */
+@media (min-width: 768px) {
+  .intro h2 .line {
+    display: block;
+    white-space: nowrap;
+  }
 }
 
 @media (max-width: 1050px) {
