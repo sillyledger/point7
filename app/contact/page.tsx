@@ -1,5 +1,6 @@
 import Link from "next/link";
 import styles from "./page.module.css";
+import { Mark } from "@/components/Mark";
 
 export const metadata = {
   title: "Contact — Point 7",
@@ -11,6 +12,7 @@ export default function ContactPage() {
     <div className={styles.page}>
       <header className={styles.header}>
         <Link className={styles.wordmark} href="/" aria-label="Point 7 home">
+          <Mark size={22} />
           POINT 7
         </Link>
         <a className={styles.pill} href="mailto:p@point7.be">

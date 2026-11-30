@@ -1,6 +1,7 @@
 import Link from "next/link";
 import styles from "./page.module.css";
 import { Rule } from "@/components/Rule";
+import { Mark } from "@/components/Mark";
 
 export default function Home() {
   return (
@@ -9,6 +10,7 @@ export default function Home() {
 
       <header className={styles.header}>
         <Link className={styles.wordmark} href="/" aria-label="Point 7 home">
+          <Mark size={22} />
           POINT 7
         </Link>
         <a className={styles.contact} href="mailto:p@point7.be">
