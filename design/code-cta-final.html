@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Point 7 — software media small bets</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0d10; --panel:#12161c; --line:#262c35;
+    --muted:#9aa3ae; --text:#f1f3f6;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;min-height:100%}
+  body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  .page{min-height:100vh;position:relative;display:flex;flex-direction:column;overflow:hidden}
+
+  header{position:relative;z-index:3;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:24px 5vw}
+  .mark{width:0;height:0;border-left:9px solid transparent;border-right:9px solid transparent;border-bottom:16px solid var(--text)}
+  .tabs{justify-self:center;display:flex;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:100px;padding:4px}
+  .tabs span{font-size:12px;padding:8px 14px;border-radius:100px;color:var(--muted)}
+  .tabs span.on{background:var(--text);color:var(--bg);font-weight:600}
+  .contact{justify-self:end;font-family:'Inter',sans-serif;font-weight:500;font-size:12px;color:var(--text);text-decoration:none;border:1px solid var(--line);border-radius:100px;padding:9px 16px}
+
+  .vrule{position:absolute;top:0;bottom:0;width:1px;background:var(--line);z-index:0;pointer-events:none}
+  .stage{position:relative;z-index:2;width:min(1100px,90vw);margin:clamp(80px,13vh,160px) auto 0}
+  .type{--fs:clamp(4rem,16vw,16rem);position:relative;isolation:isolate;padding:2vw 0 3vw;}
+  .metric{position:relative;isolation:isolate;font-size:var(--fs);line-height:1}
+  .type h1{margin:0;position:relative;z-index:1;font-size:var(--fs);font-weight:700;line-height:1;letter-spacing:-.085em;white-space:nowrap}
+  .guide{position:absolute;left:0;right:0;height:1px;background:var(--line);pointer-events:none;z-index:0}
+  .g1{top:14%}.g2{top:33%}.g3{top:86%}
+
+  .intro{position:relative;z-index:2;width:min(1100px,90vw);margin:clamp(40px,6vh,70px) auto 0}
+  .intro h2{margin:0;font-size:clamp(2rem,4vw,4rem);font-weight:500;line-height:1.02;letter-spacing:-.045em}
+  .intro p{margin:22px 0 0;max-width:86ch;font-size:18px;line-height:1.7;color:var(--muted)}
+
+  .boxes{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;width:min(1100px,90vw);margin:clamp(32px,5vh,60px) auto clamp(46px,7vh,80px)}
+  .item{display:block;min-width:0}
+  .box{position:relative;height:clamp(200px,23vw,300px);border:1px solid var(--line);border-radius:4px;background:var(--panel);padding:20px;overflow:hidden;transition:border-color .2s}
+  .box:hover{border-color:#313b48}
+  .code{padding-bottom:44px;font-family:'IBM Plex Mono',monospace;font-size:clamp(10px,0.85vw,12px);line-height:1.75;color:var(--muted);width:100%;white-space:normal;overflow-wrap:anywhere}
+  .code .k{color:var(--text)}
+  .code .s{color:#8fb8e8}
+  .code .c{color:#71849a}
+  .code .p{color:var(--text)}
+  .code .cursor{display:inline-block;width:6px;height:12px;background:var(--text);vertical-align:-2px;margin-left:3px}
+  .ctaLine{position:absolute;left:20px;bottom:20px;white-space:nowrap}
+  .codeCta{color:#e5c07b;text-decoration:none;border-bottom:1px solid rgba(229,192,123,.45);padding-bottom:1px}
+  .codeCta:hover{color:#ffffff;border-color:#ffffff}
+  .meta{padding:16px 0 0;display:block}
+  .num{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.14em;color:var(--muted)}
+  .meta h3{margin:0 0 7px;font-size:22px;font-weight:500;letter-spacing:-.03em}
+  .meta p{margin:0;font-size:16px;line-height:1.5;color:var(--muted)}
+  .button{margin-top:20px;align-self:flex-start;background:var(--text);color:var(--bg);border-radius:4px;padding:9px 13px;font-size:11px;font-weight:600;text-decoration:none}
+
+  .contactRow{display:flex;align-items:baseline;gap:28px;flex-wrap:wrap}
+  .contactSectionLine{margin:0;font-family:'Inter',sans-serif;font-weight:400;font-size:clamp(16px,1.5vw,20px);line-height:1.5;color:#9aa3ae}
+  .contactSection{position:relative;z-index:2;padding:clamp(60px,9vh,100px) 5vw clamp(70px,11vh,120px)}
+  .contactSectionInner{width:min(1100px,90vw);margin:0 auto}
+  .contactSectionMail{display:inline-block;font-family:'Inter',sans-serif;font-weight:500;font-size:clamp(2rem,3.4vw,3.4rem);line-height:1.05;letter-spacing:-.045em;color:#f1f3f6;text-decoration:underline;text-decoration-color:#262c35;text-underline-offset:10px;transition:color .2s}
+  .contactSectionMail:hover{color:#ffffff}
+
+  footer{position:relative;z-index:2;margin-top:auto;border-top:1px solid var(--line);padding:20px 5vw 28px;display:flex;justify-content:space-between;font-family:'Inter',sans-serif;font-weight:500;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+
+  @media(max-width:1050px){.boxes{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:760px){
+    header{padding:20px 6vw;grid-template-columns:auto 1fr}
+    .tabs{justify-self:end}.tabs span{padding:7px 9px;font-size:10px}
+    .contact{display:none}
+    .stage{width:calc(100vw - 12vw);margin:60px auto 0}
+    .type{--fs:clamp(3rem,15vw,6rem)}
+    .type h1{font-size:var(--fs);white-space:normal;line-height:1}
+    .intro,.boxes,.contactSectionInner{width:calc(100vw - 12vw)}
+    .intro h2{font-size:clamp(1.8rem,8vw,3rem)}
+    .boxes{grid-template-columns:1fr}
+    footer{padding:20px 6vw 24px;flex-direction:column;gap:8px}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="vrule" aria-hidden="true"></div>
+  <header>
+    <span class="mark" aria-label="Point 7"></span>
+    <div class="tabs"><span class="on">Studio</span><span>Media</span><span>Software</span><span>Experiments</span></div>
+    <a class="contact" href="mailto:p@point7.be">p@point7.be</a>
+  </header>
+
+  <section class="stage">
+    <div class="type">
+      <div class="metric">
+        <span class="guide g1"></span><span class="guide g2"></span><span class="guide g3"></span>
+        <h1>POINT 7</h1>
+      </div>
+    </div>
+  </section>
+
+  <section class="intro">
+    <h2>Building internet brands and software. Sometimes the ideas are so absurd they either work or they're burned toast.</h2>
+  </section>
+
+  <section class="boxes">
+    <article class="item">
+      <div class="box"><div class="code">
+        <div><span class="p">$</span> mkdir point7</div>
+        <div><span class="p">$</span> cd point7</div>
+        <div><span class="p">$</span> point7 init --studio</div>
+        <div class="c">✓ workspace ready</div>
+        <div><span class="p">$</span> <span class="cursor"></span></div>
+        <div class="ctaLine"><a class="codeCta" href="#">&gt; open.studio()</a></div>
+      </div></div>
+    </article>
+
+    <article class="item">
+      <div class="box"><div class="code">
+        <div><span class="k">import</span> { readAudio }</div>
+        <div>&nbsp; <span class="k">from</span> <span class="s">"@point7/media"</span></div><br>
+        <div><span class="k">const</span> echo = <span class="k">await</span></div>
+        <div>&nbsp; readAudio(<span class="s">"echo-room-05.wav"</span>)</div><br>
+        <div>echo.duration <span class="c">// 08:04</span></div>
+        <div>echo.level <span class="c">// B2</span></div>
+        <div class="ctaLine"><a class="codeCta" href="#">play</a>(<span class="s">"echo-room"</span>)</div>
+      </div></div>
+    </article>
+
+    <article class="item">
+      <div class="box"><div class="code">
+        <div><span class="k">import</span> { Point7 } <span class="k">from</span></div>
+        <div>&nbsp; <span class="s">"@point7/sdk"</span></div><br>
+        <div><span class="k">await using</span> studio =</div>
+        <div>&nbsp; <span class="k">await</span> Point7.<span class="k">create</span>()<span class="cursor"></span></div>
+        <div class="ctaLine"><a class="codeCta" href="#">read</a>(<span class="s">"@point7/docs"</span>)</div>
+      </div></div>
+    </article>
+
+    <article class="item">
+      <div class="box"><div class="code">
+        <div><span class="k">.experiment</span> {</div>
+        <div>&nbsp; display: <span class="s">grid</span>;</div>
+        <div>&nbsp; place-items: <span class="s">center</span>;</div>
+        <div>&nbsp; animation: <span class="s">drift</span></div>
+        <div>&nbsp;&nbsp; 8s infinite;</div>
+        <div>}</div><br>
+        <div><span class="k">@keyframes</span> drift {</div>
+        <div>&nbsp; <span class="c">/* make it move */</span></div>
+        <div>}</div>
+        <div class="ctaLine"><a class="codeCta" href="#">git checkout absurdity</a></div>
+      </div></div>
+    </article>
+  </section>
+
+  <section class="contactSection">
+    <div class="contactSectionInner contactRow">
+      <p class="contactSectionLine">Serious proposals and bad ideas both welcome.</p>
+      <a class="contactSectionMail" href="mailto:p@point7.be">p@point7.be</a>
+    </div>
+  </section>
+
+  <footer><span>© 2026 Point 7</span><span>Experimental, founder led.</span></footer>
+</div>
+
+<script>
+(function(){
+  function place(){
+    const page=document.querySelector(".page");
+    const h1=page.querySelector("h1");
+    const rule=page.querySelector(".vrule");
+    if(!page||!h1||!rule)return;
+    const cs=getComputedStyle(h1);
+    const c=document.createElement("canvas").getContext("2d");
+    c.font=cs.fontWeight+" "+cs.fontSize+" "+cs.fontFamily;
+    const x=h1.getBoundingClientRect().left-page.getBoundingClientRect().left
+          +c.measureText("PO").width+c.measureText("I").width/2;
+    rule.style.left=x+"px";
+  }
+  place();
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(place);
+  window.addEventListener("resize",place);
+})();
+</script>
+</body>
+</html>

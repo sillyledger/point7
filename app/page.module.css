@@ -23,10 +23,10 @@
   position: absolute;
   top: 0;
   bottom: 0;
-  left: 34vw;
   width: 1px;
   background: var(--line);
   z-index: 0;
+  pointer-events: none;
 }
 
 .header {
@@ -94,7 +94,8 @@
 .stage {
   position: relative;
   z-index: 2;
-  margin: clamp(80px, 13vh, 160px) 5vw 0;
+  width: min(1100px, 90vw);
+  margin: clamp(80px, 13vh, 160px) auto 0;
 }
 
 .type {
@@ -141,6 +142,7 @@
 .g3 {
   top: 86%;
 }
+
 .intro {
   position: relative;
   z-index: 2;
@@ -166,37 +168,35 @@
   margin: clamp(32px, 5vh, 60px) auto clamp(46px, 7vh, 80px);
 }
 
+.item {
+  display: block;
+  min-width: 0;
+}
+
 .box {
+  position: relative;
+  height: clamp(200px, 23vw, 300px);
   border: 1px solid var(--line);
   border-radius: 4px;
   background: var(--panel);
-  display: flex;
-  flex-direction: column;
+  padding: 20px;
   overflow: hidden;
-  transition: transform 0.2s ease, border-color 0.2s ease;
+  transition: border-color 0.2s ease;
 }
 
 .box:hover {
-  transform: translateY(-3px);
   border-color: #313b48;
 }
 
-.visual {
-  height: clamp(180px, 21vw, 270px);
-  border-bottom: 1px solid var(--line);
-  padding: 20px;
-  display: flex;
-  align-items: center;
-  overflow: hidden;
-}
-
 .code {
+  padding-bottom: 44px;
   font-family: var(--font-plex-mono), monospace;
-  font-size: clamp(9px, 0.82vw, 12px);
-  line-height: 1.85;
+  font-size: clamp(10px, 0.85vw, 12px);
+  line-height: 1.75;
   color: var(--muted);
   width: 100%;
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .keyword,
@@ -221,94 +221,73 @@
   margin-left: 3px;
 }
 
-.meta {
-  padding: 18px 18px 20px;
-  display: flex;
-  flex-direction: column;
-  flex: 1;
+.ctaLine {
+  position: absolute;
+  left: 20px;
+  bottom: 20px;
+  white-space: nowrap;
 }
 
-.about {
+.codeCta {
+  color: #e5c07b;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(229, 192, 123, 0.45);
+  padding-bottom: 1px;
+}
+
+.codeCta:hover {
+  color: #ffffff;
+  border-color: #ffffff;
+}
+
+.contactRow {
+  display: flex;
+  align-items: baseline;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+
+.contactSectionLine {
+  margin: 0;
+  font-family: var(--font-inter), sans-serif;
+  font-weight: 400;
+  font-size: clamp(16px, 1.5vw, 20px);
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.contactSection {
   position: relative;
   z-index: 2;
-  background: transparent;
-  padding: clamp(70px, 11vh, 130px) 5vw clamp(80px, 12vh, 140px);
+  padding: clamp(60px, 9vh, 100px) 5vw clamp(70px, 11vh, 120px);
 }
 
-.aboutInner {
+.contactSectionInner {
   width: min(1100px, 90vw);
   margin: 0 auto;
 }
 
-.aboutCopy {
-  margin: 0 auto;
-  max-width: 64ch;
-  text-align: center;
+.contactSectionMail {
+  display: inline-block;
   font-family: var(--font-inter), sans-serif;
-  font-weight: 400;
-  font-size: clamp(16px, 1.35vw, 20px);
-  line-height: 1.65;
-  letter-spacing: -0.015em;
+  font-weight: 500;
+  font-size: clamp(2rem, 3.4vw, 3.4rem);
+  line-height: 1.05;
+  letter-spacing: -0.045em;
   color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 10px;
+  transition: color 0.2s ease;
 }
 
-.aboutActions {
-  display: flex;
-  justify-content: flex-end;
-  margin-top: 46px;
-}
-
-.aboutCta {
-  display: inline-flex;
-  align-items: center;
-  background: var(--text);
-  color: var(--bg);
-  border-radius: 4px;
-  padding: 14px 22px;
-  font-family: var(--font-inter), sans-serif;
-  font-weight: 600;
-  font-size: 14px;
-  text-decoration: none;
-  transition: transform 0.2s ease, background 0.2s ease;
-}
-
-.aboutCta:hover {
-  transform: translateY(-2px);
-  background: #ffffff;
-}
-
-.meta h3 {
-  margin: 14px 0 8px;
-  font-size: 17px;
-  font-weight: 600;
-  letter-spacing: -0.025em;
-}
-
-.meta p {
-  margin: 0;
-  font-size: 12px;
-  line-height: 1.6;
-  color: var(--muted);
-}
-
-.button {
-  margin-top: 22px;
-  align-self: flex-start;
-  background: var(--text);
-  color: var(--bg);
-  border-radius: 4px;
-  padding: 9px 13px;
-  font-size: 11px;
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.button:hover {
-  background: #ffffff;
+.contactSectionMail:hover {
+  color: #ffffff;
 }
 
 .header a:focus-visible,
-.button:focus-visible {
+.codeCta:focus-visible,
+.contactSectionMail:focus-visible {
   outline: 2px solid var(--text);
   outline-offset: 4px;
 }
@@ -336,9 +315,6 @@
 }
 
 @media (max-width: 760px) {
-  .vrule {
-    left: 8vw;
-  }
   .header {
     padding: 20px 6vw;
     grid-template-columns: auto 1fr;
@@ -354,7 +330,8 @@
     display: none;
   }
   .stage {
-    margin: 60px 6vw 0;
+    width: calc(100vw - 12vw);
+    margin: 60px auto 0;
   }
   .type {
     --fs: clamp(3rem, 15vw, 6rem);
@@ -366,7 +343,7 @@
   }
   .intro,
   .boxes,
-  .aboutInner {
+  .contactSectionInner {
     width: calc(100vw - 12vw);
   }
   .intro h2 {
