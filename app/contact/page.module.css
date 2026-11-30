@@ -4,6 +4,7 @@
   --line: #262c35;
   --muted: #9aa3ae;
   --text: #f1f3f6;
+  --accent: #e5c07b;
   --string: #8fb8e8;
   --comment: #71849a;
   --cta: #e5c07b;
@@ -27,17 +28,16 @@
   padding: 24px 5vw;
 }
 
-.wordmark {
+.logo {
   display: flex;
   align-items: center;
-  gap: 10px;
-  font-family: var(--font-geist), sans-serif;
-  font-size: 16px;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  line-height: 1;
-  color: var(--text);
+  color: var(--accent);
   text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.logo:hover {
+  color: #f1f3f6;
 }
 
 .pill {

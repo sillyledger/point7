@@ -9,9 +9,8 @@ export default function Home() {
       <Rule />
 
       <header className={styles.header}>
-        <Link className={styles.wordmark} href="/" aria-label="Point 7 home">
-          <Mark size={22} />
-          POINT 7
+        <Link className={styles.logo} href="/" aria-label="Point 7 home">
+          <Mark size={34} />
         </Link>
         <a className={styles.contact} href="mailto:p@point7.be">
           p@point7.be
