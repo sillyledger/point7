@@ -1,8 +1,6 @@
 @import "tailwindcss";
 
 :root {
-  --blue: #1b2ed6;
-  --cream: #f3f0e6;
   --white: #ffffff;
   --slash: rgba(243, 240, 230, 0.55);
   --hair: rgba(243, 240, 230, 0.15);
@@ -11,23 +9,23 @@
 }
 
 @theme inline {
-  --color-blue: var(--blue);
-  --color-cream: var(--cream);
   --color-white: var(--white);
   --color-slash: var(--slash);
   --color-hair: var(--hair);
 
-  --font-sans: var(--font-inter);
+  --font-sans: var(--font-geist);
 }
 
 html {
   scroll-behavior: smooth;
+  background: #0b0d10;
+  color: #f1f3f6;
 }
 
 body {
-  background: var(--blue);
-  color: var(--cream);
-  font-family: var(--font-inter), sans-serif;
+  background: #0b0d10;
+  color: #f1f3f6;
+  font-family: var(--font-geist), sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }

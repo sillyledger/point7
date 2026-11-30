@@ -1,3 +1,4 @@
+import Link from "next/link";
 import styles from "./page.module.css";
 import { Rule } from "@/components/Rule";
 
@@ -7,9 +8,9 @@ export default function Home() {
       <Rule />
 
       <header className={styles.header}>
-        <a className={styles.wordmark} href="/" aria-label="Point 7 home">
+        <Link className={styles.wordmark} href="/" aria-label="Point 7 home">
           POINT 7
-        </a>
+        </Link>
         <a className={styles.contact} href="mailto:p@point7.be">
           p@point7.be
         </a>
@@ -21,7 +22,9 @@ export default function Home() {
             <span className={`${styles.guide} ${styles.g1}`} />
             <span className={`${styles.guide} ${styles.g2}`} />
             <span className={`${styles.guide} ${styles.g3}`} />
-            <h1>POINT 7</h1>
+            <h1>
+              PO<span data-rule="i">I</span>NT <span data-rule="seven">7</span>
+            </h1>
           </div>
         </div>
       </section>
@@ -81,10 +84,10 @@ export default function Home() {
               </div>
               <br />
               <div>
-                echo.duration <span className={styles.comment}>// 08:04</span>
+                echo.duration <span className={styles.comment}>{"// 08:04"}</span>
               </div>
               <div>
-                echo.level <span className={styles.comment}>// B2</span>
+                echo.level <span className={styles.comment}>{"// B2"}</span>
               </div>
               <div className={styles.ctaLine}>
                 <a className={styles.codeCta} href="#media">
@@ -146,7 +149,7 @@ export default function Home() {
               <div>
                 <span className={styles.keyword}>@keyframes</span> drift {"{"}
               </div>
-              <div className={styles.comment}>{"\u00a0"} /* make it move */</div>
+              <div className={styles.comment}>{"\u00a0 /* make it move */"}</div>
               <div>{"}"}</div>
               <div className={styles.ctaLine}>
                 <a className={styles.codeCta} href="#experiments">

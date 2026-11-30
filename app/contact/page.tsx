@@ -1,3 +1,4 @@
+import Link from "next/link";
 import styles from "./page.module.css";
 
 export const metadata = {
@@ -9,9 +10,9 @@ export default function ContactPage() {
   return (
     <div className={styles.page}>
       <header className={styles.header}>
-        <a className={styles.wordmark} href="/" aria-label="Point 7 home">
+        <Link className={styles.wordmark} href="/" aria-label="Point 7 home">
           POINT 7
-        </a>
+        </Link>
         <a className={styles.pill} href="mailto:p@point7.be">
           p@point7.be
         </a>

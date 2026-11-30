@@ -4,27 +4,33 @@ import { useEffect, useRef } from "react";
 import styles from "@/app/page.module.css";
 
 export function Rule() {
-  const ref = useRef<HTMLDivElement>(null);
+  const iRef = useRef<HTMLDivElement>(null);
+  const sevenRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     function place() {
-      const rule = ref.current;
-      const page = rule?.parentElement;
+      const iRule = iRef.current;
+      const sevenRule = sevenRef.current;
+      const page = iRule?.parentElement;
       const h1 = page?.querySelector("h1");
-      if (!rule || !page || !h1) return;
+      const iSpan = h1?.querySelector<HTMLElement>('[data-rule="i"]');
+      const sevenSpan = h1?.querySelector<HTMLElement>('[data-rule="seven"]');
+      if (!iRule || !sevenRule || !page || !h1 || !iSpan || !sevenSpan) return;
 
       const cs = getComputedStyle(h1);
-      const ctx = document.createElement("canvas").getContext("2d");
-      if (!ctx) return;
-      ctx.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+      const fontSize = parseFloat(cs.fontSize) || 0;
+      const letterSpacingPx = parseFloat(cs.letterSpacing) || 0;
+      const pageLeft = page.getBoundingClientRect().left;
 
-      const x =
-        h1.getBoundingClientRect().left -
-        page.getBoundingClientRect().left +
-        ctx.measureText("PO").width +
-        ctx.measureText("I").width / 2;
+      // Center of the I (its box includes trailing letter-spacing).
+      const i = iSpan.getBoundingClientRect();
+      iRule.style.left = `${i.left - pageLeft + (i.width - letterSpacingPx) / 2}px`;
 
-      rule.style.left = `${x}px`;
+      // Right end of the 7's top bar.
+      const seven = sevenSpan.getBoundingClientRect();
+      sevenRule.style.left = `${
+        seven.left - pageLeft + seven.width - letterSpacingPx - fontSize * 0.035
+      }px`;
     }
 
     place();
@@ -33,5 +39,10 @@ export function Rule() {
     return () => window.removeEventListener("resize", place);
   }, []);
 
-  return <div ref={ref} className={styles.vrule} aria-hidden="true" />;
+  return (
+    <>
+      <div ref={iRef} className={styles.vrule} aria-hidden="true" />
+      <div ref={sevenRef} className={styles.vrule} aria-hidden="true" />
+    </>
+  );
 }
