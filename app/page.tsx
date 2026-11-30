@@ -7,15 +7,9 @@ export default function Home() {
       <Rule />
 
       <header className={styles.header}>
-        <span className={styles.mark} aria-label="Point 7" />
-        <nav className={styles.tabs} aria-label="Sections">
-          <a className={styles.tabOn} href="#studio">
-            Studio
-          </a>
-          <a href="#media">Media</a>
-          <a href="#software">Software</a>
-          <a href="#experiments">Experiments</a>
-        </nav>
+        <a className={styles.wordmark} href="/" aria-label="Point 7 home">
+          POINT 7
+        </a>
         <a className={styles.contact} href="mailto:p@point7.be">
           p@point7.be
         </a>
