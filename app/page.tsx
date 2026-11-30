@@ -63,7 +63,7 @@ export default function Home() {
             <h3>Studio</h3>
             <p>Internet brands, made slowly and by hand.</p>
             <a className={styles.button} href="#studio">
-              Open terminal ↗
+              Open terminal
             </a>
           </div>
         </article>
@@ -95,7 +95,7 @@ export default function Home() {
             <h3>Media</h3>
             <p>Podcasts, shows and the written word.</p>
             <a className={styles.button} href="#media">
-              Open audio ↗
+              Open audio
             </a>
           </div>
         </article>
@@ -122,7 +122,7 @@ export default function Home() {
             <h3>Software</h3>
             <p>Tools and systems for everything we build.</p>
             <a className={styles.button} href="#software">
-              Read docs ↗
+              Read docs
             </a>
           </div>
         </article>
@@ -155,7 +155,7 @@ export default function Home() {
             <h3>Experiments</h3>
             <p>Some of it unhinged. All of it ours.</p>
             <a className={styles.button} href="#experiments">
-              View CSS ↗
+              View CSS
             </a>
           </div>
         </article>
