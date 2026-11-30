@@ -26,7 +26,6 @@ export default function Home() {
             <span className={`${styles.guide} ${styles.g1}`} />
             <span className={`${styles.guide} ${styles.g2}`} />
             <span className={`${styles.guide} ${styles.g3}`} />
-            <span className={`${styles.guide} ${styles.g4}`} />
             <h1>POINT 7</h1>
           </div>
         </div>
