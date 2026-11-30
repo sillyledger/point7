@@ -5,7 +5,6 @@
   --rule: #1f252d;
   --muted: #9aa3ae;
   --text: #f1f3f6;
-  --accent: #e5c07b;
   --code-string: #8fb8e8;
   --code-comment: #71849a;
 
@@ -44,13 +43,13 @@
 .logo {
   display: flex;
   align-items: center;
-  color: var(--accent);
+  color: var(--text);
   text-decoration: none;
-  transition: color 0.2s ease;
+  transition: opacity 0.2s ease;
 }
 
 .logo:hover {
-  color: #f1f3f6;
+  opacity: 0.7;
 }
 
 .contact {
