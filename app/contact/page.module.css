@@ -20,15 +20,18 @@
 }
 
 .main {
+  position: relative;
+  z-index: 2;
   flex: 1;
   display: flex;
   align-items: center;
-  justify-content: center;
-  padding: clamp(60px, 10vh, 130px) 5vw;
+  padding-top: clamp(60px, 10vh, 130px);
+  padding-bottom: clamp(60px, 10vh, 130px);
 }
 
 .term {
-  width: min(880px, 92vw);
+  box-sizing: border-box;
+  width: 100%;
   border: 1px solid var(--line);
   border-radius: 4px;
   background: var(--panel);

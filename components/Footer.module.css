@@ -6,10 +6,8 @@
 }
 
 .inner {
-  box-sizing: border-box;
-  max-width: 1240px;
-  margin: 0 auto;
-  padding: 56px clamp(20px, 5vw, 72px);
+  padding-top: 56px;
+  padding-bottom: 56px;
 }
 
 .top {

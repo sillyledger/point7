@@ -1,24 +1,17 @@
 import Link from "next/link";
 import styles from "./page.module.css";
 import { Rule } from "@/components/Rule";
-import { Mark } from "@/components/Mark";
 import { Footer } from "@/components/Footer";
+import { Nav } from "@/components/Nav";
 
 export default function Home() {
   return (
     <div className={styles.page}>
       <Rule />
 
-      <header className={styles.header}>
-        <Link className={styles.logo} href="/" aria-label="Point 7 home">
-          <Mark size={34} />
-        </Link>
-        <a className={styles.contact} href="mailto:p@point7.be">
-          p@point7.be
-        </a>
-      </header>
+      <Nav />
 
-      <section className={styles.stage} id="top">
+      <section className={`site-container ${styles.stage}`} id="top">
         <div className={styles.type}>
           <div className={styles.metric}>
             <span className={`${styles.guide} ${styles.g1}`} />
@@ -31,7 +24,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className={styles.intro}>
+      <section className={`site-container ${styles.intro}`}>
         <h2>
           <span className={styles.line}>
             Building internet brands and software.
@@ -43,7 +36,7 @@ export default function Home() {
         </h2>
       </section>
 
-      <section className={styles.boxes}>
+      <section className={`site-container ${styles.boxes}`}>
         <article className={styles.item} id="studio">
           <div className={styles.box}>
             <div className={styles.code}>
@@ -169,7 +162,7 @@ export default function Home() {
       </section>
 
       <section className={styles.contactSection}>
-        <div className={`${styles.contactSectionInner} ${styles.contactRow}`}>
+        <div className={`site-container ${styles.contactRow}`}>
           <p className={styles.contactSectionLine}>
             Serious proposals and bad ideas both welcome.
           </p>

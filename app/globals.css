@@ -6,6 +6,27 @@
   --hair: rgba(243, 240, 230, 0.15);
   --line: rgba(243, 240, 230, 0.15);
   --faint: rgba(243, 240, 230, 0.5);
+
+  /* The one site container. Every page, Nav and Footer use it. */
+  --container: min(1100px, 90vw);
+
+  /* The two full-height vertical lines, as a share of the container width.
+     Measured on the homepage at 1440px: centre of the I (1.48143em) and the
+     right end of the 7's top bar (3.48390em) at a 230.4px hero in a 1100px
+     container. */
+  --rule: #1f252d;
+  --rule-1: 31.0293%;
+  --rule-2: 72.9719%;
+
+  /* Hero size locked to the container (230.4 / 1100) so the I and the 7
+     stay on --rule-1 and --rule-2 at every width. */
+  --hero-fs: calc(var(--container) * 0.209455);
+}
+
+.site-container {
+  width: var(--container);
+  margin-left: auto;
+  margin-right: auto;
 }
 
 @theme inline {

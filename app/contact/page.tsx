@@ -1,6 +1,7 @@
 import styles from "./page.module.css";
 import { Footer } from "@/components/Footer";
 import { Nav } from "@/components/Nav";
+import { Rule } from "@/components/Rule";
 
 export const metadata = {
   title: "Contact — Point 7",
@@ -10,9 +11,10 @@ export const metadata = {
 export default function ContactPage() {
   return (
     <div className={styles.page}>
+      <Rule />
       <Nav active="contact" />
 
-      <main className={styles.main}>
+      <main className={`site-container ${styles.main}`}>
         <div className={styles.term}>
           <div>
             <span className={styles.cmd}>$ point7 contact</span>

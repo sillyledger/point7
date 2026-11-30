@@ -1,0 +1,27 @@
+.rules {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.track {
+  position: relative;
+  height: 100%;
+}
+
+.line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--rule);
+}
+
+.one {
+  left: var(--rule-1);
+}
+
+.two {
+  left: var(--rule-2);
+}

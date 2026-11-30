@@ -4,15 +4,11 @@
 }
 
 .inner {
-  box-sizing: border-box;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 24px;
   height: 96px;
-  max-width: 1240px;
-  margin: 0 auto;
-  padding: 0 clamp(20px, 5vw, 72px);
 }
 
 .logo {
@@ -54,32 +50,8 @@
   box-shadow: inset 0 0 0 1px #262c35;
 }
 
-.mail {
-  margin-left: 10px;
-  font-family: var(--font-geist), sans-serif;
-  font-weight: 500;
-  font-size: 12px;
-  color: #f1f3f6;
-  text-decoration: none;
-  border: 1px solid #262c35;
-  border-radius: 100px;
-  padding: 9px 16px;
-}
-
-.mail:hover {
-  border-color: #313b48;
-}
-
 .nav a:focus-visible {
   outline: 2px solid #f1f3f6;
   outline-offset: 4px;
 }
 
-@media (max-width: 760px) {
-  .link:not(.active) {
-    display: none;
-  }
-  .mail {
-    margin-left: 6px;
-  }
-}

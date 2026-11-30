@@ -36,10 +36,8 @@ export default async function AbsurdProjectPage({
       <Rule />
       <Nav active="absurd" />
 
-      <main className={styles.main}>
+      <main className={`site-container ${styles.main}`}>
         <section className={styles.head}>
-          <span className={styles.ruleA} data-rule-line aria-hidden="true" />
-          <span className={styles.ruleB} data-rule-line aria-hidden="true" />
           <div className={styles.left}>
             <p className={styles.path}>point7.be/absurd/{project.slug}</p>
             <Link className={styles.back} href="/absurd">

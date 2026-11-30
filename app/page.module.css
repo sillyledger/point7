@@ -2,14 +2,14 @@
   --bg: #0b0d10;
   --panel: #12161c;
   --line: #262c35;
-  --rule: #1f252d;
   --muted: #9aa3ae;
   --text: #f1f3f6;
   --code-string: #8fb8e8;
   --code-comment: #71849a;
 
-  /* Hero type size (shared so sections below can measure from the guides). */
-  --fs: clamp(4rem, 16vw, 16rem);
+  /* Hero type size, locked to the container (see --hero-fs in globals.css).
+     Shared so sections below can measure from the guides. */
+  --fs: var(--hero-fs);
   /* Hero bottom guide line → tagline. */
   --gap-hero: clamp(96px, 10.4vw, 160px);
   /* Tagline → code panels. */
@@ -27,58 +27,11 @@
   text-rendering: optimizeLegibility;
 }
 
-.vrule {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 1px;
-  background: var(--rule);
-  z-index: 0;
-  pointer-events: none;
-}
-
-.header {
-  position: relative;
-  z-index: 3;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  padding: 24px 5vw;
-}
-
-.logo {
-  display: flex;
-  align-items: center;
-  color: var(--text);
-  text-decoration: none;
-  transition: opacity 0.2s ease;
-}
-
-.logo:hover {
-  opacity: 0.7;
-}
-
-.contact {
-  font-family: var(--font-geist), sans-serif;
-  font-weight: 500;
-  font-size: 12px;
-  color: var(--text);
-  text-decoration: none;
-  border: 1px solid var(--line);
-  border-radius: 100px;
-  padding: 9px 16px;
-}
-
-.contact:hover {
-  border-color: #313b48;
-}
-
 .stage {
   position: relative;
   z-index: 2;
-  width: min(1100px, 90vw);
-  margin: clamp(52px, 8.5vh, 104px) auto 0;
+  /* Nav is 96px (old header was 86px); keep the hero where it was. */
+  margin-top: calc(clamp(52px, 8.5vh, 104px) - 10px);
 }
 
 .type {
@@ -128,7 +81,6 @@
 .intro {
   position: relative;
   z-index: 2;
-  width: min(1100px, 90vw);
   /* g3 sits at 86% of the line box, so subtract the 14% below it. */
   margin: calc(var(--gap-hero) - 0.14 * var(--fs)) auto 0;
 }
@@ -147,7 +99,6 @@
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 12px;
-  width: min(1100px, 90vw);
   margin: var(--gap-intro) auto clamp(46px, 7vh, 80px);
 }
 
@@ -242,12 +193,7 @@
 .contactSection {
   position: relative;
   z-index: 2;
-  padding: clamp(60px, 9vh, 100px) 5vw clamp(70px, 11vh, 120px);
-}
-
-.contactSectionInner {
-  width: min(1100px, 90vw);
-  margin: 0 auto;
+  padding: clamp(60px, 9vh, 100px) 0 clamp(70px, 11vh, 120px);
 }
 
 .contactSectionMail {
@@ -268,7 +214,6 @@
   color: #ffffff;
 }
 
-.header a:focus-visible,
 .codeCta:focus-visible,
 .contactSectionMail:focus-visible {
   outline: 2px solid var(--text);
@@ -291,28 +236,14 @@
 }
 
 @media (max-width: 760px) {
-  .header {
-    padding: 20px 6vw;
-  }
-  .contact {
-    display: none;
-  }
-  .page {
-    --fs: clamp(3rem, 15vw, 6rem);
-  }
   .stage {
-    width: calc(100vw - 12vw);
-    margin: 39px auto 0;
+    /* Nav is 96px (old mobile header was 74px); keep the hero where it was. */
+    margin-top: 17px;
   }
   .type h1 {
     font-size: var(--fs);
     white-space: normal;
     line-height: 1;
-  }
-  .intro,
-  .boxes,
-  .contactSectionInner {
-    width: calc(100vw - 12vw);
   }
   .intro h2 {
     font-size: clamp(1.58rem, 7vw, 2.64rem);

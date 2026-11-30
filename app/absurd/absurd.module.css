@@ -1,7 +1,4 @@
 .page {
-  /* Colour for Rule.tsx's vertical lines (.vrule reads --rule). */
-  --rule: #1f252d;
-
   position: relative;
   display: flex;
   flex-direction: column;
@@ -18,11 +15,6 @@
   position: relative;
   z-index: 2;
   flex: 1;
-  box-sizing: border-box;
-  width: 100%;
-  max-width: 1240px;
-  margin: 0 auto;
-  padding: 0 clamp(20px, 5vw, 72px);
 }
 
 /* ---------- Head ---------- */
@@ -30,7 +22,8 @@
 .head {
   position: relative;
   display: grid;
-  grid-template-columns: 31% 1fr;
+  /* The column boundary sits exactly on the first vertical line. */
+  grid-template-columns: var(--rule-1) 1fr;
   margin-top: clamp(72px, 10vw, 140px);
 }
 
@@ -81,25 +74,6 @@
   font-size: clamp(19px, 1.6vw, 23px);
   line-height: 1.5;
   color: #f1f3f6;
-}
-
-/* Anchors for Rule.tsx's two vertical lines. Line 1 sits on the head's column
-   boundary; line 2 sits in the centre of the gap before the last card column. */
-.ruleA,
-.ruleB {
-  position: absolute;
-  top: 0;
-  width: 0;
-  height: 0;
-  pointer-events: none;
-}
-
-.ruleA {
-  left: 31%;
-}
-
-.ruleB {
-  left: calc((100% - 40px) * 2 / 3 + 30px);
 }
 
 /* ---------- Grid ---------- */
@@ -214,9 +188,6 @@
   .grid {
     grid-template-columns: repeat(2, 1fr);
   }
-  .ruleB {
-    left: calc((100% - 20px) / 2 + 10px);
-  }
 }
 
 @media (max-width: 760px) {
@@ -232,8 +203,5 @@
   }
   .grid {
     grid-template-columns: 1fr;
-  }
-  .ruleB {
-    left: 65.5%;
   }
 }

@@ -38,7 +38,7 @@ function Taiwan() {
 export function Footer() {
   return (
     <footer className={styles.footer}>
-      <div className={styles.inner}>
+      <div className={`site-container ${styles.inner}`}>
         <div className={styles.top}>
           <div className={styles.about}>
             <Link className={styles.mark} href="/" aria-label="Point 7 home">

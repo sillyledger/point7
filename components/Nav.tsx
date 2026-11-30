@@ -12,7 +12,7 @@ export type NavKey = (typeof links)[number]["key"];
 export function Nav({ active }: { active?: NavKey }) {
   return (
     <header className={styles.nav}>
-      <div className={styles.inner}>
+      <div className={`site-container ${styles.inner}`}>
         <Link className={styles.logo} href="/" aria-label="Point 7 home">
           <Mark size={34} />
         </Link>
@@ -30,9 +30,6 @@ export function Nav({ active }: { active?: NavKey }) {
               </Link>
             );
           })}
-          <a className={styles.mail} href="mailto:p@point7.be">
-            p@point7.be
-          </a>
         </nav>
       </div>
     </header>
