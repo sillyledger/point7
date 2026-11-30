@@ -8,6 +8,13 @@
   --code-string: #8fb8e8;
   --code-comment: #71849a;
 
+  /* Hero type size (shared so sections below can measure from the guides). */
+  --fs: clamp(4rem, 16vw, 16rem);
+  /* Hero bottom guide line → tagline. */
+  --gap-hero: clamp(96px, 10.4vw, 160px);
+  /* Tagline → code panels. */
+  --gap-intro: clamp(120px, 13.9vw, 220px);
+
   position: relative;
   display: flex;
   flex-direction: column;
@@ -71,14 +78,13 @@
   position: relative;
   z-index: 2;
   width: min(1100px, 90vw);
-  margin: clamp(80px, 13vh, 160px) auto 0;
+  margin: clamp(52px, 8.5vh, 104px) auto 0;
 }
 
 .type {
-  --fs: clamp(4rem, 16vw, 16rem);
   position: relative;
   isolation: isolate;
-  padding: 2vw 0 3vw;
+  padding: 2vw 0 0;
 }
 
 .metric {
@@ -123,14 +129,16 @@
   position: relative;
   z-index: 2;
   width: min(1100px, 90vw);
-  margin: clamp(40px, 6vh, 70px) auto 0;
+  /* g3 sits at 86% of the line box, so subtract the 14% below it. */
+  margin: calc(var(--gap-hero) - 0.14 * var(--fs)) auto 0;
 }
 
 .intro h2 {
   margin: 0;
-  font-size: clamp(2rem, 4vw, 4rem);
+  max-width: 22ch;
+  font-size: clamp(1.76rem, 3.52vw, 3.52rem);
   font-weight: 500;
-  line-height: 1.02;
+  line-height: 1.05;
   letter-spacing: -0.04em;
 }
 
@@ -141,7 +149,7 @@
   grid-template-columns: repeat(4, 1fr);
   gap: 12px;
   width: min(1100px, 90vw);
-  margin: clamp(32px, 5vh, 60px) auto clamp(46px, 7vh, 80px);
+  margin: var(--gap-intro) auto clamp(46px, 7vh, 80px);
 }
 
 .item {
@@ -297,12 +305,12 @@
   .contact {
     display: none;
   }
+  .page {
+    --fs: clamp(3rem, 15vw, 6rem);
+  }
   .stage {
     width: calc(100vw - 12vw);
-    margin: 60px auto 0;
-  }
-  .type {
-    --fs: clamp(3rem, 15vw, 6rem);
+    margin: 39px auto 0;
   }
   .type h1 {
     font-size: var(--fs);
@@ -315,7 +323,7 @@
     width: calc(100vw - 12vw);
   }
   .intro h2 {
-    font-size: clamp(1.8rem, 8vw, 3rem);
+    font-size: clamp(1.58rem, 7vw, 2.64rem);
   }
   .boxes {
     grid-template-columns: 1fr;
