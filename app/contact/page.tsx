@@ -1,6 +1,6 @@
-import Link from "next/link";
 import styles from "./page.module.css";
-import { Mark } from "@/components/Mark";
+import { Footer } from "@/components/Footer";
+import { Nav } from "@/components/Nav";
 
 export const metadata = {
   title: "Contact — Point 7",
@@ -10,14 +10,7 @@ export const metadata = {
 export default function ContactPage() {
   return (
     <div className={styles.page}>
-      <header className={styles.header}>
-        <Link className={styles.logo} href="/" aria-label="Point 7 home">
-          <Mark size={34} />
-        </Link>
-        <a className={styles.pill} href="mailto:p@point7.be">
-          p@point7.be
-        </a>
-      </header>
+      <Nav active="contact" />
 
       <main className={styles.main}>
         <div className={styles.term}>
@@ -57,10 +50,7 @@ export default function ContactPage() {
         </div>
       </main>
 
-      <footer className={styles.footer}>
-        <span>© 2026 Point 7</span>
-        <span>Experimental, founder led.</span>
-      </footer>
+      <Footer />
     </div>
   );
 }

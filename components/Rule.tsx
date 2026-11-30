@@ -12,10 +12,27 @@ export function Rule() {
       const iRule = iRef.current;
       const sevenRule = sevenRef.current;
       const page = iRule?.parentElement;
-      const h1 = page?.querySelector("h1");
+      if (!iRule || !sevenRule || !page) return;
+      const h1 = page.querySelector("h1");
       const iSpan = h1?.querySelector<HTMLElement>('[data-rule="i"]');
       const sevenSpan = h1?.querySelector<HTMLElement>('[data-rule="seven"]');
-      if (!iRule || !sevenRule || !page || !h1 || !iSpan || !sevenSpan) return;
+
+      if (!h1 || !iSpan || !sevenSpan) {
+        // Pages without the POINT 7 hero: put each line on the left edge of
+        // a [data-rule-line] anchor. A missing or hidden anchor hides its line.
+        const anchors = page.querySelectorAll<HTMLElement>("[data-rule-line]");
+        const left = page.getBoundingClientRect().left;
+        [iRule, sevenRule].forEach((rule, n) => {
+          const anchor = anchors[n];
+          if (!anchor || anchor.getClientRects().length === 0) {
+            rule.style.display = "none";
+            return;
+          }
+          rule.style.display = "";
+          rule.style.left = `${anchor.getBoundingClientRect().left - left}px`;
+        });
+        return;
+      }
 
       const cs = getComputedStyle(h1);
       const fontSize = parseFloat(cs.fontSize) || 0;

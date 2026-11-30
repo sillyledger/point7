@@ -2,6 +2,7 @@ import Link from "next/link";
 import styles from "./page.module.css";
 import { Rule } from "@/components/Rule";
 import { Mark } from "@/components/Mark";
+import { Footer } from "@/components/Footer";
 
 export default function Home() {
   return (
@@ -158,9 +159,9 @@ export default function Home() {
               <div className={styles.comment}>{"\u00a0 /* make it move */"}</div>
               <div>{"}"}</div>
               <div className={styles.ctaLine}>
-                <a className={styles.codeCta} href="#experiments">
+                <Link className={styles.codeCta} href="/absurd">
                   git checkout absurdity
-                </a>
+                </Link>
               </div>
             </div>
           </div>
@@ -178,10 +179,7 @@ export default function Home() {
         </div>
       </section>
 
-      <footer className={styles.footer}>
-        <span>© 2026 Point 7</span>
-        <span>Experimental, founder led.</span>
-      </footer>
+      <Footer />
     </div>
   );
 }
