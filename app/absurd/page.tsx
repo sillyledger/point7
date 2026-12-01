@@ -23,8 +23,7 @@ export default function AbsurdPage() {
       <main className={`site-container ${styles.main}`}>
         <section className={styles.hero}>
           <h1 className={styles.glyphHeading}>
-            {/* Index 2: the "s" is in construction mode by default. */}
-            <GlyphTitle glyphs={glyphs} construct={2} />
+            <GlyphTitle glyphs={glyphs} />
           </h1>
 
           <div className={`${styles.head} ${styles.heroRow}`}>

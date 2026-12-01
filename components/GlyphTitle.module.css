@@ -40,26 +40,15 @@
   transition: opacity 0.25s ease;
 }
 
-/* Default: the chosen letter is in construction mode. */
-.letter[data-default] .fill {
-  fill-opacity: 0;
-}
-.letter[data-default] .construction {
-  opacity: 1;
-}
-
-/* Hovering any letter hands construction mode to that letter only. */
-.word:has(.letter:hover) .letter .fill {
-  fill-opacity: 1;
-}
-.word:has(.letter:hover) .letter .construction {
-  opacity: 0;
-}
-.word:has(.letter:hover) .letter:hover .fill {
-  fill-opacity: 0;
-}
-.word:has(.letter:hover) .letter:hover .construction {
-  opacity: 1;
+/* Construction mode only on the hovered letter, and only with a real
+   pointer above 760px. Touch and narrow screens always stay solid. */
+@media (hover: hover) and (pointer: fine) and (min-width: 761px) {
+  .letter:hover .fill {
+    fill-opacity: 0;
+  }
+  .letter:hover .construction {
+    opacity: 1;
+  }
 }
 
 .label {

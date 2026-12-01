@@ -43,16 +43,9 @@ function handles(contours: GlyphPoint[][]) {
  * type-construction guides. The two stems in `glyphs.stems` are locked to
  * --rule-1 and --rule-2 in pure CSS (see GlyphTitle.module.css).
  *
- * `construct` is the index of the letter shown in construction mode by
- * default; hovering another letter takes over.
+ * Every letter is solid; hovering one shows its construction.
  */
-export function GlyphTitle({
-  glyphs,
-  construct = 0,
-}: {
-  glyphs: GlyphWord;
-  construct?: number;
-}) {
+export function GlyphTitle({ glyphs }: { glyphs: GlyphWord }) {
   const [a, b] = glyphs.stems;
   const vars = {
     "--glyph-w": glyphs.width,
@@ -89,11 +82,7 @@ export function GlyphTitle({
             {glyphs.letters.map((letter, i) => {
               const points = letter.contours.flat();
               return (
-                <g
-                  key={i}
-                  className={styles.letter}
-                  data-default={i === construct ? "" : undefined}
-                >
+                <g key={i} className={styles.letter}>
                   <rect
                     className={styles.hit}
                     x={letter.x}
