@@ -17,6 +17,26 @@
   flex: 1;
 }
 
+/* ---------- Hero (/absurd) ---------- */
+
+.hero {
+  padding-top: clamp(80px, 11vw, 150px);
+}
+
+.glyphHeading {
+  margin: 0;
+  font: inherit;
+}
+
+/* Shares .head's two columns, split exactly on --rule-1. */
+.head.heroRow {
+  margin-top: clamp(72px, 8vw, 120px);
+}
+
+.tagline.heroTagline {
+  margin-top: 0;
+}
+
 /* ---------- Head ---------- */
 
 .head {

@@ -45,7 +45,7 @@ export default async function AbsurdProjectPage({
             </Link>
           </div>
           <div className={styles.right}>
-            <h1 className={styles.title}>{project.name}</h1>
+            <h1 className={styles.title}>{project.name.toLowerCase()}</h1>
             <p className={styles.tagline}>{project.description}</p>
 
             <div className={styles.panel}>

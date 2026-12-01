@@ -1,0 +1,82 @@
+/* The wrapper spans the site container and is the query container, so 1cqw
+   is 1% of the container — the same basis as --rule-1 / --rule-2. */
+.wrap {
+  position: relative;
+  display: block;
+  container-type: inline-size;
+}
+
+/* Lock the two stems (--stem-a, --stem-b, font units) to the two rules:
+   span = rule-2 − rule-1 (cqw); one font unit = span / (stem-b − stem-a). */
+.svg {
+  --span: calc((var(--rule-2-n) - var(--rule-1-n)) * 1cqw);
+  --unit: calc(var(--span) / (var(--stem-b) - var(--stem-a)));
+  display: block;
+  width: calc(var(--unit) * var(--glyph-w));
+  height: auto;
+  margin-left: calc(var(--rule-1-n) * 1cqw - var(--unit) * var(--stem-a));
+  overflow: visible;
+}
+
+.guides {
+  pointer-events: none;
+}
+
+.word {
+  cursor: crosshair;
+}
+
+.hit {
+  pointer-events: all;
+}
+
+.fill {
+  transition: fill-opacity 0.25s ease;
+}
+
+.construction {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+/* Default: the chosen letter is in construction mode. */
+.letter[data-default] .fill {
+  fill-opacity: 0;
+}
+.letter[data-default] .construction {
+  opacity: 1;
+}
+
+/* Hovering any letter hands construction mode to that letter only. */
+.word:has(.letter:hover) .letter .fill {
+  fill-opacity: 1;
+}
+.word:has(.letter:hover) .letter .construction {
+  opacity: 0;
+}
+.word:has(.letter:hover) .letter:hover .fill {
+  fill-opacity: 0;
+}
+.word:has(.letter:hover) .letter:hover .construction {
+  opacity: 1;
+}
+
+.label {
+  position: absolute;
+  right: 0;
+  transform: translateY(calc(-100% - 4px));
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 11px;
+  line-height: 1;
+  color: #71849a;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+@media (max-width: 760px) {
+  .label,
+  .detail {
+    display: none;
+  }
+}

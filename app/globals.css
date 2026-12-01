@@ -15,8 +15,12 @@
      right end of the 7's top bar (3.48390em) at a 230.4px hero in a 1100px
      container. */
   --rule: #1f252d;
-  --rule-1: 31.0293%;
-  --rule-2: 72.9719%;
+  /* Unitless source of truth, so the values can also be used as cqw
+     (GlyphTitle locks its stems to the lines with them). */
+  --rule-1-n: 31.0293;
+  --rule-2-n: 72.9719;
+  --rule-1: calc(var(--rule-1-n) * 1%);
+  --rule-2: calc(var(--rule-2-n) * 1%);
 
   /* Hero size locked to the container (230.4 / 1100) so the I and the 7
      stay on --rule-1 and --rule-2 at every width. */
@@ -35,6 +39,9 @@
   --color-hair: var(--hair);
 
   --font-sans: var(--font-geist);
+  /* Preflight gives pre/code/kbd/samp the mono theme font; without this the
+     <code> inside each code panel fell back to ui-monospace. */
+  --font-mono: var(--font-geist-mono);
 }
 
 html {
