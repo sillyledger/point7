@@ -13,7 +13,7 @@ const GUIDES = [
   { label: "baseline", y: 0 },
 ];
 
-const FG = "#f1f3f6";
+const FG = "#E4E6EA";
 const MUTED = "#71849a";
 
 const mid = (a: GlyphPoint, b: GlyphPoint) => ({
@@ -127,7 +127,7 @@ export function GlyphTitle({ glyphs }: { glyphs: GlyphWord }) {
                             cy={p.y}
                             r={10}
                             fill="#0b0d10"
-                            stroke="#9aa3ae"
+                            stroke="#BCC2CA"
                             strokeWidth={1}
                             vectorEffect="non-scaling-stroke"
                           />

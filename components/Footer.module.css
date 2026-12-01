@@ -26,7 +26,7 @@
 
 .mark {
   display: inline-flex;
-  color: #f1f3f6;
+  color: #E4E6EA;
   transition: opacity 0.2s ease;
 }
 
@@ -39,7 +39,7 @@
   max-width: 34ch;
   font-size: 15px;
   line-height: 1.55;
-  color: #9aa3ae;
+  color: #BCC2CA;
 }
 
 .cols {
@@ -61,13 +61,13 @@
 }
 
 .col a {
-  color: #9aa3ae;
+  color: #BCC2CA;
   text-decoration: none;
   transition: color 0.2s ease;
 }
 
 .col a:hover {
-  color: #f1f3f6;
+  color: #E4E6EA;
 }
 
 .bottom {
@@ -105,7 +105,7 @@
 }
 
 .footer a:focus-visible {
-  outline: 2px solid #f1f3f6;
+  outline: 2px solid #E4E6EA;
   outline-offset: 4px;
 }
 

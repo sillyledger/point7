@@ -3,8 +3,8 @@ import type { CodeLine, TokenKind } from "@/lib/absurd";
 const colors: Record<TokenKind, string> = {
   comment: "#71849a",
   string: "#8fb8e8",
-  keyword: "#9aa3ae",
-  plain: "#f1f3f6",
+  keyword: "#BCC2CA",
+  plain: "#E4E6EA",
 };
 
 export function Code({

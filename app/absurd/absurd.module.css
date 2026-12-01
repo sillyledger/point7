@@ -6,7 +6,7 @@
   min-height: 100dvh;
   overflow: hidden;
   background: #0b0d10;
-  color: #f1f3f6;
+  color: #E4E6EA;
   font-family: var(--font-geist), sans-serif;
   text-rendering: optimizeLegibility;
 }
@@ -71,13 +71,13 @@
   margin-top: 14px;
   font-family: var(--font-geist-mono), monospace;
   font-size: 13px;
-  color: #9aa3ae;
+  color: #BCC2CA;
   text-decoration: none;
   transition: color 0.2s ease;
 }
 
 .back:hover {
-  color: #f1f3f6;
+  color: #E4E6EA;
 }
 
 .title {
@@ -93,7 +93,7 @@
   max-width: 36ch;
   font-size: clamp(19px, 1.6vw, 23px);
   line-height: 1.5;
-  color: #f1f3f6;
+  color: #E4E6EA;
 }
 
 /* ---------- Grid ---------- */
@@ -113,7 +113,7 @@
   border: 1px solid #262c35;
   border-radius: 6px;
   padding: 28px 28px 24px;
-  color: #f1f3f6;
+  color: #E4E6EA;
   text-decoration: none;
   transition: border-color 0.2s ease;
 }
@@ -145,7 +145,7 @@
   margin: 10px 0 0;
   font-size: 15px;
   line-height: 1.55;
-  color: #9aa3ae;
+  color: #BCC2CA;
 }
 
 .meta {
@@ -200,7 +200,7 @@
 .card:focus-visible,
 .cta:focus-visible,
 .back:focus-visible {
-  outline: 2px solid #f1f3f6;
+  outline: 2px solid #E4E6EA;
   outline-offset: 4px;
 }
 

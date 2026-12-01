@@ -47,12 +47,12 @@
 html {
   scroll-behavior: smooth;
   background: #0b0d10;
-  color: #f1f3f6;
+  color: #E4E6EA;
 }
 
 body {
   background: #0b0d10;
-  color: #f1f3f6;
+  color: #E4E6EA;
   font-family: var(--font-geist), sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
