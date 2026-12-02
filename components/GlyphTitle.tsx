@@ -44,8 +44,17 @@ function handles(contours: GlyphPoint[][]) {
  * --rule-1 and --rule-2 in pure CSS (see GlyphTitle.module.css).
  *
  * Every letter is solid; hovering one shows its construction.
+ *
+ * `decorative` hides the SVG from assistive tech, for when the heading's
+ * accessible text is provided separately.
  */
-export function GlyphTitle({ glyphs }: { glyphs: GlyphWord }) {
+export function GlyphTitle({
+  glyphs,
+  decorative = false,
+}: {
+  glyphs: GlyphWord;
+  decorative?: boolean;
+}) {
   const [a, b] = glyphs.stems;
   const vars = {
     "--glyph-w": glyphs.width,
@@ -58,8 +67,9 @@ export function GlyphTitle({ glyphs }: { glyphs: GlyphWord }) {
       <svg
         className={styles.svg}
         viewBox={`0 ${-TOP} ${glyphs.width} ${HEIGHT}`}
-        role="img"
-        aria-label={glyphs.word}
+        {...(decorative
+          ? { "aria-hidden": true }
+          : { role: "img", "aria-label": glyphs.word })}
       >
         <g transform="scale(1 -1)">
           <g className={styles.guides}>
@@ -147,10 +157,9 @@ export function GlyphTitle({ glyphs }: { glyphs: GlyphWord }) {
           key={g.label}
           className={styles.label}
           style={{ top: `${((TOP - g.y) / HEIGHT) * 100}%` }}
+          data-label={g.label}
           aria-hidden="true"
-        >
-          {g.label}
-        </span>
+        />
       ))}
     </span>
   );

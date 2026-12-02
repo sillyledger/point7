@@ -1,0 +1,18 @@
+import type { MetadataRoute } from "next";
+import { absurd } from "@/lib/absurd";
+
+const SITE = "https://point7.be";
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  return [
+    { url: SITE, changeFrequency: "monthly", priority: 1 },
+    { url: `${SITE}/about`, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${SITE}/absurd`, changeFrequency: "monthly", priority: 0.7 },
+    ...absurd.map((project) => ({
+      url: `${SITE}/absurd/${project.slug}`,
+      changeFrequency: "monthly" as const,
+      priority: 0.5,
+    })),
+    { url: `${SITE}/contact`, changeFrequency: "yearly", priority: 0.5 },
+  ];
+}

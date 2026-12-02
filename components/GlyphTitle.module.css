@@ -63,6 +63,11 @@
   pointer-events: none;
 }
 
+/* Drawn from the attribute so the labels stay out of the heading's text. */
+.label::before {
+  content: attr(data-label);
+}
+
 @media (max-width: 760px) {
   .label,
   .detail {

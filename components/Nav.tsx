@@ -3,6 +3,7 @@ import styles from "./Nav.module.css";
 import { Mark } from "@/components/Mark";
 
 const links = [
+  { key: "about", href: "/about", label: "about" },
   { key: "absurd", href: "/absurd", label: "absurd" },
   { key: "contact", href: "/contact", label: "contact" },
 ] as const;

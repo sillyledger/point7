@@ -7,6 +7,9 @@
   --line: rgba(243, 240, 230, 0.15);
   --faint: rgba(243, 240, 230, 0.5);
 
+  /* Site accent (lime): links and highlights. */
+  --accent: #D4F56A;
+
   /* The one site container. Every page, Nav and Footer use it. */
   --container: min(1100px, 90vw);
 
