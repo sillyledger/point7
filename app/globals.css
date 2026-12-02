@@ -204,22 +204,30 @@ body {
 }
 
 /* Links: ink-900 with a dotted underline that turns solid on hover. */
-.link,
-.link-lg {
+.link {
   color: var(--ink-900);
   text-decoration: none;
   border-bottom: 1.5px dotted var(--ink-600);
   padding-bottom: 1px;
 }
 
-.link-lg {
-  border-bottom-width: 3px;
-}
-
-.link:hover,
-.link-lg:hover {
+.link:hover {
   border-bottom-style: solid;
   border-bottom-color: var(--ink-900);
+}
+
+/* Big links (the /contact email, the homepage tagline link): a 3px text
+   underline that hugs the words instead of a border below the line box. */
+.link-lg {
+  color: var(--ink-900);
+  text-decoration: underline dotted var(--ink-600);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.14em;
+}
+
+.link-lg:hover {
+  text-decoration-style: solid;
+  text-decoration-color: var(--ink-900);
 }
 
 /* The big email link (homepage and /contact). */

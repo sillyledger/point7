@@ -107,8 +107,9 @@ const jsonLd = {
         "https://www.linkedin.com/in/pieter-borremans/",
         "https://www.youtube.com/@PieterBorremans",
         "https://medium.com/@borremanspieter",
-        "https://www.f6s.com/pieterborremans",
+        "https://www.f6s.com/member/pieterborremans",
         "https://www.pinterest.com/borremanspieter/",
+        "https://open.spotify.com/show/765k4LuyZrS2sYEkXHOZ47",
       ],
     },
   ],
@@ -127,8 +128,8 @@ const elsewhere = [
   { name: "pieterborremans.com", sub: "writing and the blog", href: "https://pieterborremans.com" },
   { name: "pieter.tw", sub: "life in Taiwan", href: "https://pieter.tw" },
   { name: "indiehacker.blog", sub: "notes on building alone", href: "https://www.indiehacker.blog" },
-  { name: "Echo Room", sub: "the podcast", href: "https://www.echoroom.xyz" },
-  { name: "YouTube", sub: "@PieterBorremans", href: "https://www.youtube.com/@PieterBorremans" },
+  { name: "F6S", sub: "founder profile", href: "https://www.f6s.com/member/pieterborremans" },
+  { name: "BENCHMARK Podcast", sub: "on Spotify", href: "https://open.spotify.com/show/765k4LuyZrS2sYEkXHOZ47" },
   { name: "LinkedIn", sub: "pieter-borremans", href: "https://www.linkedin.com/in/pieter-borremans/" },
 ];
 
