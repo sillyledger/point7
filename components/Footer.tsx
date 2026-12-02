@@ -53,6 +53,7 @@ export function Footer() {
           <div className={styles.cols}>
             <div className={styles.col}>
               <span className={styles.heading}>{"// site"}</span>
+              <Link href="/media">media</Link>
               <Link href="/absurd">absurd</Link>
               <Link href="/contact">contact</Link>
             </div>
