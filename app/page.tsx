@@ -169,13 +169,6 @@ export default function Home() {
             </div>
           </article>
         </section>
-
-        <section className={`site-container ${styles.contact}`}>
-          <p className="lead">Serious proposals and bad ideas both welcome.</p>
-          <a className="link-lg email" href="mailto:p@point7.be">
-            p@point7.be
-          </a>
-        </section>
       </main>
 
       <Footer />

@@ -60,30 +60,22 @@
 
 .bottom {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 16px;
+  gap: 8px 16px;
   margin-top: 48px;
   padding-top: 24px;
   border-top: 1px solid var(--line);
 }
 
-.flags {
-  display: flex;
-  gap: 8px;
-}
-
-.flag {
-  display: block;
-  width: 24px;
-  height: 16px;
-  border-radius: 2px;
-  overflow: hidden;
-  box-shadow: 0 0 0 1px var(--line);
-}
-
-.flag svg {
-  display: block;
+/* Same as pieterborremans.com and indiehacker.blog. */
+.places {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 12px;
+  text-transform: uppercase;
+  color: var(--ink-400);
+  white-space: nowrap;
 }
 
 @media (max-width: 760px) {
