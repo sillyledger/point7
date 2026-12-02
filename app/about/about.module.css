@@ -1,45 +1,46 @@
-/* Vertical rhythm inside zone B. */
-.stack {
+/* Sections below the hero use the full container; the vertical rules are
+   background only. Each section's label sits above its content. */
+.label {
+  margin: 0 0 16px;
+}
+
+/* Text on the left, a visual (photo or .7) on the right. */
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 72px;
+  align-items: start;
+}
+
+.text {
   display: flex;
   flex-direction: column;
   gap: 16px;
+  min-width: 0;
 }
 
-.stack > :global(.h2) {
+.text > :global(.h2) {
   margin-bottom: 8px;
 }
 
-/* ---------- 01 / who: the photo in zone C ---------- */
+/* ---------- 01 / who: round portrait ---------- */
 
-.figure {
-  margin: 0;
-}
-
-.frame {
+.portrait {
   position: relative;
-  aspect-ratio: 4 / 5;
+  width: 280px;
+  height: 280px;
   overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
+  border-radius: 50%;
   background: var(--sunken);
+  box-shadow: 0 0 0 1px var(--line);
 }
 
 .photo {
   object-fit: cover;
+  object-position: center;
 }
 
-.caption {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  margin-top: 12px;
-}
-
-/* ---------- Card grids (route, elsewhere) ---------- */
-
-.cards {
-  margin-top: 24px;
-}
+/* ---------- 02 / route ---------- */
 
 .stop {
   padding: 24px;
@@ -64,9 +65,8 @@
 
 .seven svg {
   display: block;
-  width: 100%;
-  max-width: 200px;
-  height: auto;
+  width: 200px;
+  height: 200px;
 }
 
 /* ---------- 04 / elsewhere ---------- */
@@ -111,11 +111,24 @@
   color: var(--ink-900);
 }
 
+/* ---------- One column under 860px ---------- */
+
 @media (max-width: 860px) {
-  .figure {
-    max-width: 360px;
+  .split {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  /* The visual comes first, above the text. */
+  .portrait,
+  .seven {
+    order: -1;
+  }
+  .portrait {
+    width: 200px;
+    height: 200px;
   }
   .seven svg {
-    max-width: 140px;
+    width: 140px;
+    height: 140px;
   }
 }
