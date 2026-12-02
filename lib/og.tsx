@@ -34,8 +34,11 @@ const BASELINE_EM = 0.855;
 const ASCENDER = 0.71; // cap height / ascender guide, as on the site heroes
 const X_HEIGHT = 0.534;
 
-const FONT_SIZE = 220;
+const MAX_FONT_SIZE = 220;
 const BASELINE_Y = 410;
+// Room for the word: the content area minus the point, its gap and the
+// guide labels on the right.
+const WORD_ROOM = CONTENT - 36 - 14 - 90;
 
 const fontDir = join(process.cwd(), "node_modules/geist/dist/fonts");
 let fonts: Promise<Buffer[]> | undefined;
@@ -86,10 +89,16 @@ function DashedGuide({ y, label }: { y: number; label: string }) {
 }
 
 /**
- * @param word  Page word, e.g. "media". `null` renders the site default:
- *              "POINT 7" in Geist Bold, matching the homepage hero.
+ * @param word       Page word, e.g. "media". `null` renders the site default:
+ *                   "POINT 7" in Geist Bold, matching the homepage hero.
+ * @param wordWidth  The word's width in font units (glyph data `width`, with
+ *                   the same -45 tracking). Long words scale down from 220px
+ *                   so they end clear of the guide labels.
  */
-export async function renderOg(word: string | null) {
+export async function renderOg(word: string | null, wordWidth?: number) {
+  const FONT_SIZE = wordWidth
+    ? Math.min(MAX_FONT_SIZE, Math.floor((WORD_ROOM * 1000) / wordWidth))
+    : MAX_FONT_SIZE;
   const [semiBold, bold, mono] = await loadFonts();
   const home = word === null;
   const text = home ? "POINT 7" : word.toLowerCase();

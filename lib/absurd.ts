@@ -33,7 +33,7 @@ export const absurd: AbsurdProject[] = [
     ],
   },
   {
-    slug: "random-facts",
+    slug: "randomfacts",
     name: "Random Facts",
     description:
       "A growing collection of random facts from all over the world.",
@@ -47,7 +47,7 @@ export const absurd: AbsurdProject[] = [
     ],
   },
   {
-    slug: "stupid-hit",
+    slug: "stupidhit",
     name: "Stupid Hit",
     description: "A 2am idea, built on a 19-year-old domain.",
     domain: "stupidhit.com",

@@ -15,23 +15,21 @@
   border-color: var(--ink-400);
 }
 
-/* Light snippet: one colour, no syntax tokens. */
+/* Dark snippet, like the homepage code boxes. Token colours (text, comments,
+   strings) come from the shared Code component. */
 .snippet {
   margin: 0;
   min-height: 120px;
-  padding: 16px;
-  background: var(--sunken);
+  padding: 16px 20px;
+  background: var(--code-bg);
+  border: 1px solid var(--code-line);
   border-radius: var(--radius-inner);
   font-family: var(--font-geist-mono), monospace;
   font-size: 13px;
   line-height: 1.75;
-  color: var(--ink-500);
+  color: var(--code-text);
   white-space: pre-wrap;
   overflow-wrap: anywhere;
-}
-
-.snippet span {
-  color: inherit;
 }
 
 .name {
