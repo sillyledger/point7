@@ -14,7 +14,6 @@ const PERSON = `${SITE}/about#person`;
 const TITLE = "Media · Point 7";
 const DESCRIPTION =
   "Blogs and podcasts from Point 7: writing on building alone and life in Taiwan, plus English-learning story podcasts recorded in Taichung.";
-const IMAGE = `${SITE}/pieter-borremans.jpeg`;
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -26,13 +25,11 @@ export const metadata: Metadata = {
     title: TITLE,
     description: DESCRIPTION,
     siteName: "Point 7",
-    images: [{ url: IMAGE, alt: "Pieter Borremans, founder of Point 7, in Taichung, Taiwan" }],
   },
   twitter: {
     card: "summary_large_image",
     title: TITLE,
     description: DESCRIPTION,
-    images: [IMAGE],
   },
 };
 

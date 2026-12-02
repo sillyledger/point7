@@ -13,6 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  // Makes file-based metadata (opengraph-image, twitter-image) absolute.
+  metadataBase: new URL("https://point7.be"),
   title: "Point7",
   description: "Experimental, founder led. p@point7.be",
 };
