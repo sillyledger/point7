@@ -15,8 +15,8 @@
 
   /* Ink */
   --ink-900: #111113; /* display, headings */
-  --ink-800: #26262B; /* bold inside body */
-  --ink-600: #4E4E56; /* body */
+  --ink-800: #26262B;
+  --ink-600: #2D2D32; /* body, lead, link underlines */
   --ink-500: #6F6F78; /* secondary, meta */
   --ink-400: #9A9AA3; /* mono labels only */
 
@@ -164,7 +164,7 @@ body {
 .body {
   font-family: var(--font-geist), sans-serif;
   font-weight: 400;
-  font-size: 17px;
+  font-size: 18px;
   line-height: 1.65;
   color: var(--ink-600);
   max-width: 64ch;
@@ -199,8 +199,8 @@ body {
 .body b,
 .lead strong,
 .lead b {
-  font-weight: 500;
-  color: var(--ink-800);
+  font-weight: 600;
+  color: var(--ink-900);
 }
 
 /* Links: ink-900 with a dotted underline that turns solid on hover. */
