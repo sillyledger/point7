@@ -1,105 +1,90 @@
-.page {
-  --bg: #0b0d10;
-  --panel: #12161c;
-  --line: #262c35;
-  --muted: #BCC2CA;
-  --text: #E4E6EA;
-  --code-string: #8fb8e8;
-  --code-comment: #71849a;
-
-  /* Hero type size, locked to the container (see --hero-fs in globals.css).
-     Shared so sections below can measure from the guides. */
-  --fs: var(--hero-fs);
-  /* Hero bottom guide line → tagline. */
-  --gap-hero: clamp(96px, 10.4vw, 160px);
-  /* Tagline → code panels. */
-  --gap-intro: clamp(120px, 13.9vw, 220px);
-
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
-  min-height: 100dvh;
-  overflow: hidden;
-  background: var(--bg);
-  color: var(--text);
-  font-family: var(--font-geist), sans-serif;
-  text-rendering: optimizeLegibility;
-}
+/* ---------- POINT 7 (the only title locked to the rules) ---------- */
 
 .stage {
   position: relative;
   z-index: 2;
-  /* Nav is 96px (old header was 86px); keep the hero where it was. */
-  margin-top: calc(clamp(52px, 8.5vh, 104px) - 10px);
-}
-
-.type {
-  position: relative;
-  isolation: isolate;
-  padding: 2vw 0 0;
+  padding-top: 48px;
 }
 
 .metric {
   position: relative;
-  isolation: isolate;
-  font-size: var(--fs);
+  font-size: var(--hero-fs);
   line-height: 1;
 }
 
-.type h1 {
-  margin: 0;
+.title {
   position: relative;
   z-index: 1;
-  font-size: var(--fs);
+  margin: 0;
+  font-family: var(--font-geist), sans-serif;
+  font-size: var(--hero-fs);
   font-weight: 700;
   line-height: 1;
   letter-spacing: -0.05em;
+  color: var(--ink-900);
   white-space: nowrap;
 }
 
+/* Dashed guides, edge to edge (the page shell clips the overflow). */
 .guide {
   position: absolute;
-  left: 0;
-  right: 0;
+  left: calc(50% - 50vw);
+  width: 100vw;
   height: 1px;
-  background: var(--rule);
+  background: repeating-linear-gradient(
+    to right,
+    var(--guide) 0 4px,
+    transparent 4px 9px
+  );
   pointer-events: none;
-  z-index: 0;
 }
 
-.g1 {
-  top: 14%;
+/* Label on the container's right edge, just above its line. */
+.guideLabel {
+  position: absolute;
+  right: calc(50vw - var(--container) / 2);
+  bottom: 4px;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: var(--ink-400);
+  white-space: nowrap;
 }
-.g2 {
-  top: 33%;
+
+.guideLabel::before {
+  content: attr(data-label);
 }
-.g3 {
-  top: 86%;
-}
+
+/* ---------- Tagline ---------- */
 
 .intro {
   position: relative;
   z-index: 2;
-  /* g3 sits at 86% of the line box, so subtract the 14% below it. */
-  margin: calc(var(--gap-hero) - 0.14 * var(--fs)) auto 0;
+  margin-top: 120px;
 }
 
 .intro h2 {
   margin: 0;
-  font-size: clamp(1.76rem, 3.52vw, 3.52rem);
-  font-weight: 500;
-  line-height: 1.05;
-  letter-spacing: -0.04em;
 }
+
+/* From 860px up: exactly three lines. Below that it wraps naturally. */
+@media (min-width: 860px) {
+  .line {
+    display: block;
+    white-space: nowrap;
+  }
+}
+
+/* ---------- Code boxes (always dark) ---------- */
 
 .boxes {
   position: relative;
   z-index: 2;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
-  margin: var(--gap-intro) auto clamp(46px, 7vh, 80px);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 120px;
 }
 
 .item {
@@ -109,33 +94,30 @@
 
 .box {
   position: relative;
-  height: clamp(200px, 23vw, 300px);
-  border: 1px solid var(--line);
-  border-radius: 4px;
-  background: var(--panel);
-  padding: 20px;
-  overflow: hidden;
+  height: 100%;
+  min-height: 300px;
+  padding: 24px;
+  background: var(--code-bg);
+  border: 1px solid var(--code-line);
+  border-radius: var(--radius);
+  box-shadow: 0 12px 32px -18px rgba(17, 17, 19, 0.35);
   transition: border-color 0.2s ease;
 }
 
 .box:hover {
-  border-color: #313b48;
+  border-color: #3A3F47;
 }
 
+/* Room for the CTA, which is pinned to the box's bottom edge. */
 .code {
-  padding-bottom: 44px;
-  font-family: var(--font-geist-mono), monospace;
-  font-size: clamp(10px, 0.8vw, 12px);
-  line-height: 1.75;
-  color: var(--muted);
-  width: 100%;
-  white-space: normal;
+  padding-bottom: 48px;
+  color: var(--code-text);
   overflow-wrap: anywhere;
 }
 
 .keyword,
 .prompt {
-  color: var(--text);
+  color: var(--code-text);
 }
 
 .string {
@@ -143,112 +125,75 @@
 }
 
 .comment {
-  color: var(--code-comment);
+  color: var(--code-muted);
 }
 
 .cursor {
   display: inline-block;
-  width: 6px;
-  height: 12px;
-  background: var(--text);
-  vertical-align: -2px;
-  margin-left: 3px;
+  width: 8px;
+  height: 16px;
+  background: var(--code-text);
+  vertical-align: -3px;
+  margin-left: 4px;
 }
 
 .ctaLine {
   position: absolute;
-  left: 20px;
-  bottom: 20px;
+  left: 24px;
+  bottom: 24px;
   white-space: nowrap;
 }
 
 .codeCta {
-  color: #e5c07b;
+  color: var(--code-text);
   text-decoration: none;
-  border-bottom: 1px solid rgba(229, 192, 123, 0.45);
+  border-bottom: 1px solid var(--code-text);
   padding-bottom: 1px;
 }
 
-.codeCta:hover {
-  color: #ffffff;
-  border-color: #ffffff;
+.codeCta:focus-visible {
+  outline-color: var(--code-text);
 }
 
-.contactRow {
-  display: flex;
-  align-items: baseline;
-  gap: 28px;
-  flex-wrap: wrap;
-}
+/* ---------- Contact row ---------- */
 
-.contactSectionLine {
-  margin: 0;
-  font-family: var(--font-geist), sans-serif;
-  font-weight: 400;
-  font-size: clamp(16px, 1.5vw, 20px);
-  line-height: 1.5;
-  color: var(--muted);
-}
-
-.contactSection {
+.contact {
   position: relative;
   z-index: 2;
-  padding: clamp(60px, 9vh, 100px) 0 clamp(70px, 11vh, 120px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 16px 32px;
+  padding-top: 120px;
+  padding-bottom: 120px;
 }
 
-.contactSectionMail {
-  display: inline-block;
-  font-family: var(--font-geist), sans-serif;
-  font-weight: 500;
-  font-size: clamp(2rem, 3.4vw, 3.4rem);
-  line-height: 1.05;
-  letter-spacing: -0.04em;
-  color: var(--text);
-  text-decoration: underline;
-  text-decoration-color: var(--line);
-  text-underline-offset: 10px;
-  transition: color 0.2s ease;
-}
-
-.contactSectionMail:hover {
-  color: #ffffff;
-}
-
-.codeCta:focus-visible,
-.contactSectionMail:focus-visible {
-  outline: 2px solid var(--text);
-  outline-offset: 4px;
-}
-
-
-/* md and up: fixed three-line tagline. Below md it wraps naturally. */
-@media (min-width: 768px) {
-  .intro h2 .line {
-    display: block;
-    white-space: nowrap;
-  }
+.contact .lead {
+  margin: 0;
 }
 
 @media (max-width: 1050px) {
   .boxes {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 760px) {
-  .stage {
-    /* Nav is 96px (old mobile header was 74px); keep the hero where it was. */
-    margin-top: 17px;
+  .guideLabel {
+    display: none;
   }
-  .type h1 {
-    font-size: var(--fs);
-    white-space: normal;
-    line-height: 1;
-  }
-  .intro h2 {
-    font-size: clamp(1.58rem, 7vw, 2.64rem);
+  .intro,
+  .boxes {
+    margin-top: 72px;
   }
   .boxes {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .box {
+    min-height: 0;
+  }
+  .contact {
+    padding-top: 72px;
+    padding-bottom: 72px;
   }
 }

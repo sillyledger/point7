@@ -1,12 +1,10 @@
-import type { CodeLine, TokenKind } from "@/lib/absurd";
+import type { CodeLine } from "@/lib/absurd";
+import styles from "./Code.module.css";
 
-const colors: Record<TokenKind, string> = {
-  comment: "#71849a",
-  string: "#8fb8e8",
-  keyword: "#BCC2CA",
-  plain: "#E4E6EA",
-};
-
+/**
+ * A code snippet. Token colours come from Code.module.css (the dark code
+ * panel palette); a parent can flatten them, e.g. the light card snippets.
+ */
 export function Code({
   lines,
   className,
@@ -18,11 +16,11 @@ export function Code({
     <pre className={className}>
       <code>
         {lines.map((line, i) => (
-          <span key={i} style={{ display: "block" }}>
+          <span key={i} className={styles.line}>
             {line.length === 0
-              ? " "
+              ? " "
               : line.map((token, j) => (
-                  <span key={j} style={{ color: colors[token.kind] }}>
+                  <span key={j} className={styles[token.kind]}>
                     {token.text}
                   </span>
                 ))}

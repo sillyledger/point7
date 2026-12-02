@@ -20,12 +20,12 @@ const LEFT = (W - CONTENT) / 2;
 const RULE_1 = 31.0293;
 const RULE_2 = 72.9719;
 
-const BG = "#0A0B0D";
-const LINE = "#1A1D22";
-const GUIDE = "#2A2F37";
-const TEXT = "#E4E6EA";
-const MUTED = "#6B727C";
-const ACCENT = "#D4F56A";
+// Light mode, from the style guide (globals.css).
+const BG = "#FAFAFA"; // --bg
+const LINE = "#EDEDEF"; // --line-soft
+const GUIDE = "#D4D4D8"; // --guide
+const TEXT = "#111113"; // --ink-900
+const MUTED = "#9A9AA3"; // --ink-400
 
 // Geist vertical metrics (font units, 1000 UPM): hhea ascent 1005 / descent
 // 295. With lineHeight 1 the baseline sits (1 − 1.3) / 2 + 1.005 = 0.855em
@@ -150,7 +150,7 @@ export async function renderOg(word: string | null) {
           point7.be
         </div>
 
-        {/* The one lime detail: a square point on the baseline. */}
+        {/* A square point on the baseline, as in the .7 mark. */}
         <div
           style={{
             position: "absolute",
@@ -158,7 +158,7 @@ export async function renderOg(word: string | null) {
             top: BASELINE_Y - point,
             width: point,
             height: point,
-            background: ACCENT,
+            background: TEXT,
           }}
         />
         <div

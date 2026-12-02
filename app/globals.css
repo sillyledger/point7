@@ -1,46 +1,58 @@
 @import "tailwindcss";
 
+/* ==========================================================================
+   Point 7 style guide — light mode
+   ========================================================================== */
+
 :root {
-  --white: #ffffff;
-  --slash: rgba(243, 240, 230, 0.55);
-  --hair: rgba(243, 240, 230, 0.15);
-  --line: rgba(243, 240, 230, 0.15);
-  --faint: rgba(243, 240, 230, 0.5);
+  /* Surfaces */
+  --bg: #FAFAFA;
+  --surface: #FFFFFF;
+  --sunken: #F4F4F5;
+  --line: #E4E4E7;
+  --line-soft: #EDEDEF; /* the two vertical rules */
+  --guide: #D4D4D8; /* dashed type guides */
 
-  /* Site accent (lime): links and highlights. */
-  --accent: #D4F56A;
+  /* Ink */
+  --ink-900: #111113; /* display, headings */
+  --ink-800: #26262B; /* bold inside body */
+  --ink-600: #4E4E56; /* body */
+  --ink-500: #6F6F78; /* secondary, meta */
+  --ink-400: #9A9AA3; /* mono labels only */
 
-  /* The one site container. Every page, Nav and Footer use it. */
+  /* Code panels (always dark) */
+  --code-bg: #0B0D10;
+  --code-line: #22262D;
+  --code-text: #E4E6EA;
+  --code-string: #8FB8E8;
+  --code-muted: #71849A;
+
+  /* Layout. One container for every page, Nav and Footer. */
   --container: min(1100px, 90vw);
+  --gutter: 32px;
 
   /* The two full-height vertical lines, as a share of the container width.
      Measured on the homepage at 1440px: centre of the I (1.48143em) and the
      right end of the 7's top bar (3.48390em) at a 230.4px hero in a 1100px
      container. */
-  --rule: #1f252d;
-  /* Unitless source of truth, so the values can also be used as cqw
-     (GlyphTitle locks its stems to the lines with them). */
-  --rule-1-n: 31.0293;
-  --rule-2-n: 72.9719;
-  --rule-1: calc(var(--rule-1-n) * 1%);
-  --rule-2: calc(var(--rule-2-n) * 1%);
+  --rule-1: 31.0293%;
+  --rule-2: 72.9719%;
 
-  /* Hero size locked to the container (230.4 / 1100) so the I and the 7
-     stay on --rule-1 and --rule-2 at every width. */
+  /* Homepage POINT 7 size, locked to the container (230.4 / 1100) so the I
+     and the 7 stay on --rule-1 and --rule-2 at every width. The only title
+     still locked to the rules. */
   --hero-fs: calc(var(--container) * 0.209455);
-}
 
-.site-container {
-  width: var(--container);
-  margin-left: auto;
-  margin-right: auto;
+  /* Subpage hero word size (the `display` style). */
+  --display-fs: clamp(96px, 15vw, 168px);
+
+  /* Spacing scale: 4, 8, 12, 16, 24, 32, 48, 72, 120. Radius: 10 for cards
+     and panels, 6 for inner snippets. */
+  --radius: 10px;
+  --radius-inner: 6px;
 }
 
 @theme inline {
-  --color-white: var(--white);
-  --color-slash: var(--slash);
-  --color-hair: var(--hair);
-
   --font-sans: var(--font-geist);
   /* Preflight gives pre/code/kbd/samp the mono theme font; without this the
      <code> inside each code panel fell back to ui-monospace. */
@@ -49,14 +61,277 @@
 
 html {
   scroll-behavior: smooth;
-  background: #0b0d10;
-  color: #E4E6EA;
+  background: var(--bg);
+  color: var(--ink-600);
 }
 
 body {
-  background: #0b0d10;
-  color: #E4E6EA;
+  background: var(--bg);
+  color: var(--ink-600);
   font-family: var(--font-geist), sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+.site-container {
+  width: var(--container);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Page shell shared by every route: footer at the bottom, lines behind. */
+.page-shell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--ink-600);
+  font-family: var(--font-geist), sans-serif;
+  text-rendering: optimizeLegibility;
+}
+
+.page-main {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Type. These are the only text styles on the site.
+   -------------------------------------------------------------------------- */
+
+.display {
+  font-family: var(--font-geist), sans-serif;
+  font-weight: 600;
+  font-size: var(--display-fs);
+  line-height: 0.92;
+  letter-spacing: -0.05em;
+  color: var(--ink-900);
+}
+
+.statement {
+  font-family: var(--font-geist), sans-serif;
+  font-weight: 600;
+  font-size: clamp(36px, 4.4vw, 52px);
+  line-height: 1.12;
+  letter-spacing: -0.04em;
+  color: var(--ink-900);
+}
+
+.h2 {
+  font-family: var(--font-geist), sans-serif;
+  font-weight: 600;
+  font-size: 32px;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  color: var(--ink-900);
+}
+
+.h3 {
+  font-family: var(--font-geist), sans-serif;
+  font-weight: 600;
+  font-size: 22px;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  color: var(--ink-900);
+}
+
+.lead {
+  font-family: var(--font-geist), sans-serif;
+  font-weight: 400;
+  font-size: 20px;
+  line-height: 1.6;
+  letter-spacing: -0.01em;
+  color: var(--ink-600);
+  max-width: 46ch;
+}
+
+.body {
+  font-family: var(--font-geist), sans-serif;
+  font-weight: 400;
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--ink-600);
+  max-width: 64ch;
+}
+
+.small {
+  font-family: var(--font-geist), sans-serif;
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--ink-500);
+}
+
+.label {
+  font-family: var(--font-geist-mono), monospace;
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+  color: var(--ink-400);
+  text-transform: lowercase;
+}
+
+.code {
+  font-family: var(--font-geist-mono), monospace;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+.body strong,
+.body b,
+.lead strong,
+.lead b {
+  font-weight: 500;
+  color: var(--ink-800);
+}
+
+/* Links: ink-900 with a dotted underline that turns solid on hover. */
+.link,
+.link-lg {
+  color: var(--ink-900);
+  text-decoration: none;
+  border-bottom: 1.5px dotted var(--ink-600);
+  padding-bottom: 1px;
+}
+
+.link-lg {
+  border-bottom-width: 3px;
+}
+
+.link:hover,
+.link-lg:hover {
+  border-bottom-style: solid;
+  border-bottom-color: var(--ink-900);
+}
+
+/* The big email link (homepage and /contact). */
+.email {
+  font-family: var(--font-geist), sans-serif;
+  font-weight: 600;
+  font-size: clamp(44px, 5.6vw, 72px);
+  line-height: 1.12;
+  letter-spacing: -0.04em;
+  overflow-wrap: anywhere;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--ink-900);
+  outline-offset: 4px;
+}
+
+/* --------------------------------------------------------------------------
+   Grid. Zone A: left of rule-1 (section labels). Zone B: rule-1 + gutter
+   (lead, headings, body). Zone C: rule-2 + gutter (photos, code, asides).
+   -------------------------------------------------------------------------- */
+
+.zones {
+  display: grid;
+  grid-template-columns:
+    var(--rule-1)
+    calc(var(--rule-2) - var(--rule-1))
+    minmax(0, 1fr);
+}
+
+.zone-a {
+  grid-column: 1;
+  min-width: 0;
+  padding-right: var(--gutter);
+}
+
+/* Zone B, running on through zone C when there's nothing there. */
+.zone-b {
+  grid-column: 2 / 4;
+  min-width: 0;
+  padding-left: var(--gutter);
+}
+
+/* Zone B only, stopping a gutter short of rule-2. */
+.zone-b-only {
+  grid-column: 2;
+  min-width: 0;
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
+}
+
+.zone-c {
+  grid-column: 3;
+  min-width: 0;
+  padding-left: var(--gutter);
+}
+
+/* Dark code panel, the same on every page (homepage boxes, /contact, the
+   /absurd detail pages). */
+.code-panel {
+  margin: 0;
+  padding: 24px;
+  background: var(--code-bg);
+  border: 1px solid var(--code-line);
+  border-radius: var(--radius);
+  box-shadow: 0 12px 32px -18px rgba(17, 17, 19, 0.35);
+  color: var(--code-text);
+  overflow-wrap: anywhere;
+}
+
+pre.code-panel {
+  white-space: pre-wrap;
+}
+
+.section {
+  padding: 72px 0;
+  border-top: 1px solid var(--line);
+}
+
+/* Card grids run the full container width. */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (max-width: 1024px) {
+  .card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 860px) {
+  .zones {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 24px;
+  }
+  .zone-a,
+  .zone-b,
+  .zone-b-only,
+  .zone-c {
+    grid-column: 1;
+    padding-left: 0;
+    padding-right: 0;
+  }
+  .card-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .section {
+    padding: 48px 0;
+  }
 }

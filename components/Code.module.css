@@ -1,0 +1,16 @@
+.line {
+  display: block;
+}
+
+.plain,
+.keyword {
+  color: var(--code-text);
+}
+
+.string {
+  color: var(--code-string);
+}
+
+.comment {
+  color: var(--code-muted);
+}

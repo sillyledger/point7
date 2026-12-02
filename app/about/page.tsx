@@ -5,8 +5,9 @@ import styles from "./about.module.css";
 import photo from "@/public/pieter-borremans.jpeg";
 import { glyphs } from "@/lib/glyphs/about";
 import { Footer } from "@/components/Footer";
-import { GlyphTitle } from "@/components/GlyphTitle";
+import { Mark } from "@/components/Mark";
 import { Nav } from "@/components/Nav";
+import { PageHero } from "@/components/PageHero";
 import { Rule } from "@/components/Rule";
 
 const SITE = "https://point7.be";
@@ -133,154 +134,143 @@ const elsewhere = [
 
 export default function AboutPage() {
   return (
-    <div className={styles.page}>
+    <div className="page-shell">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
         }}
       />
-      <Rule className={styles.rules} />
+      <Rule />
       <Nav active="about" />
 
-      <main className={`site-container ${styles.main}`}>
-        <section className={styles.hero}>
-          <h1 className={styles.heading}>
-            <span className={styles.srOnly}>About Pieter Borremans</span>
-            <GlyphTitle glyphs={glyphs} decorative />
-          </h1>
-          <div className={styles.row}>
-            <div />
-            <p className={styles.intro}>
-              Writer and software founder. Born in Jakarta, raised in Brussels,
-              now building from Taichung.
+      <main className="page-main">
+        <PageHero
+          path="point7.be/about"
+          word="about"
+          glyphs={glyphs}
+          title="About Pieter Borremans"
+          lead="Writer and software founder. Born in Jakarta, raised in Brussels, now building from Taichung."
+        />
+
+        <section className="site-container section zones">
+          <p className="label zone-a">01 / who</p>
+          <div className={`zone-b-only ${styles.stack}`}>
+            <h2 className="h2">Pieter Borremans</h2>
+            <p className="body">
+              I was born in Jakarta and grew up in the centre of Brussels. From
+              there I moved to San Francisco, then Shenzhen, then London. Today
+              I live in Taichung, Taiwan.
+            </p>
+            <p className="body">
+              I started my first business at 22 and sold it years later, right
+              before AI and no-code changed who gets to build software. After
+              that came business and digital strategy work and coaching other
+              founders. Then I went back to building my own things.
+            </p>
+            <p className="body">
+              Everything I make now sits under Point 7: software products,
+              podcasts, English-learning stories for{" "}
+              <a className="link" href="https://studybrew.co">
+                Study Brew
+              </a>
+              , a few content sites, and some{" "}
+              <Link className="link" href="/absurd">
+                projects that exist for no good reason
+              </Link>
+              . I build alone, and I write about what that does to you: the
+              decision fatigue, the quiet weeks, the small wins that keep it
+              going.
             </p>
           </div>
-        </section>
-
-        <section className={`${styles.row} ${styles.section}`}>
-          <p className={styles.label}>01 / who</p>
-          <div className={`${styles.content} ${styles.who}`}>
-            <div className={styles.prose}>
-              <h2 className={styles.h2}>Pieter Borremans</h2>
-              <p>
-                I was born in Jakarta and grew up in the centre of Brussels.
-                From there I moved to San Francisco, then Shenzhen, then
-                London. Today I live in Taichung, Taiwan.
-              </p>
-              <p>
-                I started my first business at 22 and sold it years later,
-                right before AI and no-code changed who gets to build software.
-                After that came business and digital strategy work and coaching
-                other founders. Then I went back to building my own things.
-              </p>
-              <p>
-                Everything I make now sits under Point 7: software products,
-                podcasts, English-learning stories for{" "}
-                <a className={styles.link} href="https://studybrew.co">
-                  Study Brew
-                </a>
-                , a few content sites, and some{" "}
-                <Link className={styles.link} href="/absurd">
-                  projects that exist for no good reason
-                </Link>
-                . I build alone, and I write about what that does to you: the
-                decision fatigue, the quiet weeks, the small wins that keep it
-                going.
-              </p>
+          <figure className={`zone-c ${styles.figure}`}>
+            <div className={styles.frame}>
+              <Image
+                src={photo}
+                alt={ALT}
+                fill
+                sizes="(max-width: 860px) 90vw, 300px"
+                placeholder="blur"
+                className={styles.photo}
+              />
             </div>
-
-            <figure className={styles.figure}>
-              <div className={styles.frame}>
-                <Image
-                  src={photo}
-                  alt={ALT}
-                  fill
-                  sizes="(max-width: 860px) 360px, 300px"
-                  placeholder="blur"
-                  className={styles.photo}
-                />
-              </div>
-              <figcaption className={styles.caption}>
-                <span>taichung, tw</span>
-                <span>24.14°N 120.68°E</span>
-              </figcaption>
-            </figure>
-          </div>
+            <figcaption className={`label ${styles.caption}`}>
+              <span>taichung, tw</span>
+              <span>24.14°n 120.68°e</span>
+            </figcaption>
+          </figure>
         </section>
 
-        <section className={`${styles.row} ${styles.section}`}>
-          <p className={styles.label}>02 / route</p>
-          <div className={styles.content}>
-            <ol className={styles.route}>
-              {route.map((stop) => (
-                <li key={stop.city} className={styles.stop}>
-                  <span
-                    className={
-                      stop.label === "now"
-                        ? `${styles.label} ${styles.now}`
-                        : styles.label
-                    }
-                  >
-                    {stop.label}
-                  </span>
-                  <h3 className={styles.city}>{stop.city}</h3>
-                  <span className={styles.country}>{stop.country}</span>
-                </li>
-              ))}
-            </ol>
+        <section className="site-container section">
+          <div className="zones">
+            <p className="label zone-a">02 / route</p>
           </div>
+          <ol className={`card-grid ${styles.cards}`}>
+            {route.map((stop) => (
+              <li key={stop.city} className={styles.stop}>
+                <span
+                  className={
+                    stop.label === "now" ? `label ${styles.now}` : "label"
+                  }
+                >
+                  {stop.label}
+                </span>
+                <h3 className={`h3 ${styles.city}`}>{stop.city}</h3>
+                <span className="small">{stop.country}</span>
+              </li>
+            ))}
+          </ol>
         </section>
 
-        <section className={`${styles.row} ${styles.section}`} id="seven">
-          <div>
-            <p className={styles.label}>03 / the .7</p>
-            <p className={styles.seven} aria-hidden="true">
-              <span className={styles.point}>.</span>7
-            </p>
-          </div>
-          <div className={`${styles.content} ${styles.prose}`}>
-            <h2 className={styles.h2}>Why .be, and why 7</h2>
-            <p>
+        <section className="site-container section zones" id="seven">
+          <p className="label zone-a">03 / the .7</p>
+          <div className={`zone-b-only ${styles.stack}`}>
+            <h2 className="h2">Why .be, and why 7</h2>
+            <p className="body">
               The .be is the Belgian domain. I&apos;ve been away from Belgium
               for a long time, and putting the name on a Belgian address is my
               way of keeping that line open from Taiwan.
             </p>
-            <p>
+            <p className="body">
               The 7 stands for the seven continents, and for a number I keep
-              coming back to as a benchmark when working with data. There&apos;s
-              a longer story behind it, and it gets its own post.
+              coming back to as a benchmark when working with data.
+              There&apos;s a longer story behind it, and it gets its own post.
             </p>
-            <Link className={`${styles.link} ${styles.monoLink}`} href="/about#seven">
-              read the 7 story →
-            </Link>
+            <p className="body">
+              <Link className="link" href="/about#seven">
+                Read the 7 story →
+              </Link>
+            </p>
+          </div>
+          <div className={`zone-c ${styles.seven}`}>
+            <Mark size={200} />
           </div>
         </section>
 
-        <section className={`${styles.row} ${styles.section}`}>
-          <p className={styles.label}>04 / elsewhere</p>
-          <div className={styles.content}>
-            <ul className={styles.tiles}>
-              {elsewhere.map((item) => (
-                <li key={item.name}>
-                  <a
-                    className={styles.tile}
-                    href={item.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <span>
-                      <span className={styles.tileName}>{item.name}</span>
-                      <span className={styles.tileSub}>{item.sub}</span>
-                    </span>
-                    <span className={styles.arrow} aria-hidden="true">
-                      ↗
-                    </span>
-                  </a>
-                </li>
-              ))}
-            </ul>
+        <section className="site-container section">
+          <div className="zones">
+            <p className="label zone-a">04 / elsewhere</p>
           </div>
+          <ul className={`card-grid ${styles.cards}`}>
+            {elsewhere.map((item) => (
+              <li key={item.name}>
+                <a
+                  className={styles.tile}
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span>
+                    <span className={`h3 ${styles.tileName}`}>{item.name}</span>
+                    <span className={`small ${styles.tileSub}`}>{item.sub}</span>
+                  </span>
+                  <span className={styles.arrow} aria-hidden="true">
+                    ↗
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </section>
       </main>
 

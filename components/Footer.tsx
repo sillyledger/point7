@@ -52,13 +52,13 @@ export function Footer() {
 
           <div className={styles.cols}>
             <div className={styles.col}>
-              <span className={styles.heading}>{"// site"}</span>
+              <span>{"// site"}</span>
               <Link href="/media">media</Link>
               <Link href="/absurd">absurd</Link>
               <Link href="/contact">contact</Link>
             </div>
             <div className={styles.col}>
-              <span className={styles.heading}>{"// elsewhere"}</span>
+              <span>{"// elsewhere"}</span>
               <a href="https://pieterborremans.com">pieterborremans.com</a>
               <a href="mailto:p@point7.be">p@point7.be</a>
             </div>
@@ -66,7 +66,7 @@ export function Footer() {
         </div>
 
         <div className={styles.bottom}>
-          <span className={styles.copy}>© 2026 Point7 · point7.be</span>
+          <span>© 2026 Point7 · point7.be</span>
           <span className={styles.flags}>
             <Belgium />
             <Taiwan />

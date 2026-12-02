@@ -1,25 +1,22 @@
-/* The wrapper spans the site container and is the query container, so 1cqw
-   is 1% of the container — the same basis as --rule-1 / --rule-2. */
+/* The wrapper spans the container, so labels can sit on its right edge. */
 .wrap {
   position: relative;
   display: block;
-  container-type: inline-size;
 }
 
-/* Lock the two stems (--stem-a, --stem-b, font units) to the two rules:
-   span = rule-2 − rule-1 (cqw); one font unit = span / (stem-b − stem-a). */
+/* The word at the `display` size: one font unit = --display-fs / 1000.
+   Long words shrink to the container on narrow screens. */
 .svg {
-  --span: calc((var(--rule-2-n) - var(--rule-1-n)) * 1cqw);
-  --unit: calc(var(--span) / (var(--stem-b) - var(--stem-a)));
   display: block;
-  width: calc(var(--unit) * var(--glyph-w));
+  width: calc(var(--glyph-w) * var(--display-fs) / 1000);
+  max-width: 100%;
   height: auto;
-  margin-left: calc(var(--rule-1-n) * 1cqw - var(--unit) * var(--stem-a));
   overflow: visible;
 }
 
 .guides {
   pointer-events: none;
+  stroke: var(--guide);
 }
 
 .word {
@@ -31,6 +28,7 @@
 }
 
 .fill {
+  fill: var(--ink-900);
   transition: fill-opacity 0.25s ease;
 }
 
@@ -38,6 +36,24 @@
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.25s ease;
+}
+
+.outline {
+  fill: none;
+  stroke: var(--ink-400);
+}
+
+.handle {
+  stroke: var(--ink-400);
+}
+
+.on {
+  fill: var(--ink-400);
+}
+
+.off {
+  fill: var(--bg);
+  stroke: var(--ink-400);
 }
 
 /* Construction mode only on the hovered letter, and only with a real
@@ -56,9 +72,10 @@
   right: 0;
   transform: translateY(calc(-100% - 4px));
   font-family: var(--font-geist-mono), monospace;
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1;
-  color: #71849a;
+  letter-spacing: 0.02em;
+  color: var(--ink-400);
   white-space: nowrap;
   pointer-events: none;
 }

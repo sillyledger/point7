@@ -1,93 +1,40 @@
-.page {
-  --bg: #0b0d10;
-  --panel: #12161c;
-  --line: #262c35;
-  --muted: #BCC2CA;
-  --text: #E4E6EA;
-  --string: #8fb8e8;
-  --comment: #71849a;
-  --cta: #e5c07b;
-
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
-  min-height: 100dvh;
-  background: var(--bg);
-  color: var(--text);
-  font-family: var(--font-geist), sans-serif;
-  text-rendering: optimizeLegibility;
+.gap {
+  margin-top: 24px;
 }
 
-.main {
-  position: relative;
-  z-index: 2;
-  flex: 1;
-  display: flex;
-  align-items: center;
-  padding-top: clamp(60px, 10vh, 130px);
-  padding-bottom: clamp(60px, 10vh, 130px);
+.facts {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 0 24px;
+  margin: 24px 0 0;
 }
 
-.term {
-  box-sizing: border-box;
-  width: 100%;
-  border: 1px solid var(--line);
-  border-radius: 4px;
-  background: var(--panel);
-  padding: clamp(28px, 5vw, 58px);
-  font-family: var(--font-geist-mono), monospace;
-  font-size: clamp(13px, 1.2vw, 17px);
-  line-height: 2.1;
+.facts dt {
+  color: var(--code-muted);
 }
 
-.cmd {
-  color: var(--text);
+.facts dd {
+  margin: 0;
+  color: var(--code-text);
 }
 
-.label {
-  color: var(--comment);
-}
-
-.value {
-  color: var(--text);
-}
-
-.mail {
-  color: var(--string);
-  text-decoration: underline;
-  text-decoration-color: rgba(143, 184, 232, 0.4);
-  text-underline-offset: 5px;
-}
-
-.qa {
-  margin-top: 26px;
-  color: var(--text);
-}
-
-.cta {
-  display: inline-block;
-  margin-top: 22px;
-  color: var(--cta);
+/* Links inside dark panels: --code-text with a 1px solid underline. */
+.termLink {
+  color: var(--code-text);
   text-decoration: none;
-  border-bottom: 1px solid rgba(229, 192, 123, 0.45);
-  padding-bottom: 3px;
+  border-bottom: 1px solid var(--code-text);
+  padding-bottom: 1px;
 }
 
-.cta:hover {
-  color: #ffffff;
-  border-color: #ffffff;
+.termLink:focus-visible {
+  outline-color: var(--code-text);
 }
 
-.cta:focus-visible,
-.mail:focus-visible {
-  outline: 2px solid var(--text);
-  outline-offset: 4px;
-}
-
-@media (max-width: 760px) {
-  .term {
-    font-size: 12px;
-    padding: 24px;
+@media (max-width: 480px) {
+  .facts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .facts dd + dt {
+    margin-top: 8px;
   }
 }

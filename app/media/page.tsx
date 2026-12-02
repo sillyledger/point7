@@ -4,8 +4,8 @@ import type { ReactNode } from "react";
 import styles from "./media.module.css";
 import { glyphs } from "@/lib/glyphs/media";
 import { Footer } from "@/components/Footer";
-import { GlyphTitle } from "@/components/GlyphTitle";
 import { Nav } from "@/components/Nav";
+import { PageHero } from "@/components/PageHero";
 import { Rule } from "@/components/Rule";
 
 const SITE = "https://point7.be";
@@ -234,8 +234,7 @@ function Waveform({ name }: { name: string }) {
           width="2"
           height={height}
           rx="1"
-          // var() only works through style, not the fill attribute.
-          style={{ fill: i === 3 ? "var(--accent)" : "currentColor" }}
+          className={i === 3 ? styles.barMid : styles.bar}
         />
       ))}
     </svg>
@@ -254,10 +253,10 @@ function Row({ item, icon }: { item: Item; icon: ReactNode }) {
         <span className={styles.icon}>{icon}</span>
         <span className={styles.text}>
           <span className={styles.name}>{item.name}</span>
-          <span className={styles.description}>{item.description}</span>
+          <span className={`small ${styles.description}`}>{item.description}</span>
         </span>
         <span className={styles.meta}>
-          <span className={styles.domain}>{item.meta}</span>
+          <span className={`label ${styles.domain}`}>{item.meta}</span>
           <span className={styles.arrow} aria-hidden="true">
             ↗
           </span>
@@ -271,38 +270,30 @@ function Row({ item, icon }: { item: Item; icon: ReactNode }) {
 
 export default function MediaPage() {
   return (
-    <div className={styles.page}>
+    <div className="page-shell">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
         }}
       />
-      <Rule className={styles.rules} />
+      <Rule />
       <Nav active="media" />
 
-      <main className={`site-container ${styles.main}`}>
-        <section className={styles.hero}>
-          <h1 className={styles.heading}>
-            <span className={styles.srOnly}>Media: blogs and podcasts</span>
-            <GlyphTitle glyphs={glyphs} decorative />
-          </h1>
-          <div className={styles.row}>
-            <div />
-            <p className={styles.intro}>
-              The writing and the audio. Blogs I keep up, and podcasts I record
-              myself, most of them stories for people learning English.
-            </p>
-          </div>
-        </section>
+      <main className="page-main">
+        <PageHero
+          path="point7.be/media"
+          word="media"
+          glyphs={glyphs}
+          title="Media: blogs and podcasts"
+          lead="The writing and the audio. Blogs I keep up, and podcasts I record myself, most of them stories for people learning English."
+        />
 
-        <section className={styles.overview}>
+        <section className={`site-container section ${styles.overview}`}>
           <article className={styles.panel} id="content">
-            <p className={styles.path}>
-              /media/<span className={styles.accent}>content</span>
-            </p>
-            <h2 className={styles.h2}>content</h2>
-            <p className={styles.lead}>
+            <p className="label">/media/content</p>
+            <h2 className={`h2 ${styles.h2}`}>content</h2>
+            <p className={`small ${styles.lead}`}>
               Writing about building alone, life in Taiwan, and whatever
               I&apos;m working on that week.
             </p>
@@ -319,23 +310,23 @@ export default function MediaPage() {
                 />
               ))}
             </ul>
-            <Link className={styles.more} href="/media/content">
-              all content →
-            </Link>
+            <p className={`body ${styles.more}`}>
+              <Link className="link" href="/media/content">
+                all content →
+              </Link>
+            </p>
           </article>
 
           <article className={styles.panel} id="podcasts">
-            <p className={styles.path}>
-              /media/<span className={styles.accent}>podcasts</span>
-            </p>
-            <h2 className={styles.h2}>podcasts</h2>
-            <p className={styles.lead}>
+            <p className="label">/media/podcasts</p>
+            <h2 className={`h2 ${styles.h2}`}>podcasts</h2>
+            <p className={`small ${styles.lead}`}>
               Recorded in Taichung, in my own voice. No AI voices on any of
               them.
             </p>
             {podcastGroups.map((group) => (
               <div key={group.label} className={styles.group}>
-                <h3 className={styles.groupLabel}>{group.label}</h3>
+                <h3 className={`label ${styles.groupLabel}`}>{group.label}</h3>
                 <ul className={styles.list}>
                   {group.shows.map((show) => (
                     <Row
@@ -347,9 +338,11 @@ export default function MediaPage() {
                 </ul>
               </div>
             ))}
-            <Link className={styles.more} href="/media/podcasts">
-              all podcasts →
-            </Link>
+            <p className={`body ${styles.more}`}>
+              <Link className="link" href="/media/podcasts">
+                all podcasts →
+              </Link>
+            </p>
           </article>
         </section>
       </main>

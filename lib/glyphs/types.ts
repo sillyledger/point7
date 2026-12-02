@@ -15,8 +15,8 @@ export type GlyphWord = {
   word: string;
   width: number;
   tracking: number;
-  /** Stem-centre x of the two letters locked to --rule-1 and --rule-2. */
-  stems: [GlyphStem, GlyphStem];
+  /** Stem-centre x of two letters, when the word is locked to the rules. */
+  stems?: GlyphStem[];
   letters: GlyphLetter[];
 };
 

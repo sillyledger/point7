@@ -14,44 +14,33 @@
 .logo {
   display: flex;
   align-items: center;
-  color: #E4E6EA;
+  color: var(--ink-900);
   text-decoration: none;
-  transition: opacity 0.2s ease;
-}
-
-.logo:hover {
-  opacity: 0.7;
 }
 
 .right {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
 }
 
 .link {
+  padding: 8px 12px;
   font-family: var(--font-geist-mono), monospace;
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1;
-  color: #BCC2CA;
+  color: var(--ink-500);
   text-decoration: none;
-  border-radius: 100px;
-  padding: 9px 14px;
   transition: color 0.2s ease;
 }
 
-.link:hover {
-  color: #E4E6EA;
-}
-
+.link:hover,
 .active {
-  color: #E4E6EA;
-  background: #12161c;
-  box-shadow: inset 0 0 0 1px #262c35;
+  color: var(--ink-900);
 }
 
-.nav a:focus-visible {
-  outline: 2px solid #E4E6EA;
-  outline-offset: 4px;
+@media (max-width: 480px) {
+  .link {
+    padding: 8px;
+  }
 }
-
