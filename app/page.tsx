@@ -40,7 +40,11 @@ export default function Home() {
             </span>{" "}
             <span className={styles.line}>Sometimes the ideas are so absurd</span>{" "}
             <span className={styles.line}>
-              they either work or they&apos;re burned toast.
+              they either work or they&apos;re{" "}
+              <Link className={styles.toast} href="/absurd/sourtoast">
+                burned toast
+              </Link>
+              .
             </span>
           </h2>
         </section>

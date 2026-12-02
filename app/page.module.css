@@ -68,6 +68,20 @@
   margin: 0;
 }
 
+/* "burned toast": a link at statement size. Same ink and weight, dotted
+   underline that turns solid on hover. */
+.toast {
+  color: var(--ink-900);
+  text-decoration: none;
+  border-bottom: 3px dotted var(--ink-600);
+  padding-bottom: 4px;
+}
+
+.toast:hover {
+  border-bottom-style: solid;
+  border-bottom-color: var(--ink-900);
+}
+
 /* From 860px up: exactly three lines. Below that it wraps naturally. */
 @media (min-width: 860px) {
   .line {
