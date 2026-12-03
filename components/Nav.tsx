@@ -1,6 +1,7 @@
 import Link from "next/link";
 import styles from "./Nav.module.css";
 import { Mark } from "@/components/Mark";
+import { MobileMenu } from "@/components/MobileMenu";
 
 const links = [
   { key: "about", href: "/about", label: "about" },
@@ -34,6 +35,7 @@ export function Nav({ active }: { active?: NavKey }) {
             );
           })}
         </nav>
+        <MobileMenu links={links} active={active} />
       </div>
     </header>
   );

@@ -216,18 +216,17 @@ body {
   border-bottom-color: var(--ink-900);
 }
 
-/* Big links (the /contact email, the homepage tagline link): a 3px text
-   underline that hugs the words instead of a border below the line box. */
+/* The big /contact email: no underline at rest; a solid 3px text underline
+   on hover so it still reads as a link. */
 .link-lg {
   color: var(--ink-900);
-  text-decoration: underline dotted var(--ink-600);
-  text-decoration-thickness: 3px;
-  text-underline-offset: 0.14em;
+  text-decoration: none;
 }
 
 .link-lg:hover {
-  text-decoration-style: solid;
-  text-decoration-color: var(--ink-900);
+  text-decoration: underline solid var(--ink-900);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.14em;
 }
 
 /* The big email link (homepage and /contact). */
