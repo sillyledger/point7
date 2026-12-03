@@ -109,9 +109,13 @@
   min-width: 0;
 }
 
+/* A box is either a plain panel or (most of them) a whole-box link. */
 .box {
   position: relative;
+  display: block;
   height: 100%;
+  color: var(--code-text);
+  text-decoration: none;
   min-height: 300px;
   padding: 24px;
   background: var(--code-bg);

@@ -4,6 +4,7 @@ import { Mark } from "@/components/Mark";
 
 const links = [
   { key: "about", href: "/about", label: "about" },
+  { key: "studio", href: "/studio", label: "studio" },
   { key: "media", href: "/media", label: "media" },
   { key: "absurd", href: "/absurd", label: "absurd" },
   { key: "contact", href: "/contact", label: "contact" },

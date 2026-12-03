@@ -39,8 +39,20 @@
   color: var(--ink-900);
 }
 
-@media (max-width: 480px) {
+/* Phones: five links need tighter padding to stay on one line at 390px.
+   On narrower screens they wrap below the logo instead of being cut off. */
+@media (max-width: 520px) {
+  .inner {
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    height: auto;
+    min-height: 96px;
+    padding: 24px 0;
+  }
+  .right {
+    gap: 0;
+  }
   .link {
-    padding: 8px;
+    padding: 8px 4px;
   }
 }

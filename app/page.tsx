@@ -50,8 +50,8 @@ export default function Home() {
         </section>
 
         <section className={`site-container ${styles.boxes}`}>
-          <article className={styles.item} id="studio">
-            <div className={styles.box}>
+          <article className={styles.item}>
+            <Link className={styles.box} href="/studio">
               <div className={`code ${styles.code}`}>
                 <div>
                   <span className={styles.prompt}>$</span> mkdir point7
@@ -68,19 +68,17 @@ export default function Home() {
                   <span className={styles.cursor} />
                 </div>
                 <div className={styles.ctaLine}>
-                  <a className={styles.codeCta} href="#studio">
-                    &gt; open.studio()
-                  </a>
+                  <span className={styles.codeCta}>&gt; open.studio()</span>
                 </div>
               </div>
-            </div>
+            </Link>
           </article>
 
-          <article className={styles.item} id="media">
-            <div className={styles.box}>
+          <article className={styles.item}>
+            <Link className={styles.box} href="/media/podcasts">
               <div className={`code ${styles.code}`}>
                 <div>
-                  <span className={styles.keyword}>import</span> {"{ readAudio }"}
+                  <span className={styles.keyword}>import</span> {"{ podcasts }"}
                 </div>
                 <div>
                   {"\u00a0"} <span className={styles.keyword}>from</span>{" "}
@@ -88,28 +86,25 @@ export default function Home() {
                 </div>
                 <br />
                 <div>
-                  <span className={styles.keyword}>const</span> echo ={" "}
+                  <span className={styles.keyword}>const</span> shows ={" "}
                   <span className={styles.keyword}>await</span>
                 </div>
-                <div>
-                  {"\u00a0"} readAudio(
-                  <span className={styles.string}>&quot;echo-room-05.wav&quot;</span>)
-                </div>
+                <div>{"\u00a0"} podcasts.all()</div>
                 <br />
                 <div>
-                  echo.duration <span className={styles.comment}>{"// 08:04"}</span>
+                  shows.voice{"\u00a0\u00a0"}
+                  <span className={styles.comment}>{"// human"}</span>
                 </div>
                 <div>
-                  echo.level <span className={styles.comment}>{"// B2"}</span>
+                  shows.lang{"\u00a0\u00a0\u00a0"}
+                  <span className={styles.comment}>{"// en"}</span>
                 </div>
                 <div className={styles.ctaLine}>
-                  <a className={styles.codeCta} href="#media">
-                    play
-                  </a>
-                  (<span className={styles.string}>&quot;echo-room&quot;</span>)
+                  <span className={styles.codeCta}>listen</span>(
+                  <span className={styles.string}>&quot;podcasts&quot;</span>)
                 </div>
               </div>
-            </div>
+            </Link>
           </article>
 
           <article className={styles.item} id="software">
@@ -141,8 +136,8 @@ export default function Home() {
             </div>
           </article>
 
-          <article className={styles.item} id="experiments">
-            <div className={styles.box}>
+          <article className={styles.item}>
+            <Link className={styles.box} href="/absurd">
               <div className={`code ${styles.code}`}>
                 <div>
                   <span className={styles.keyword}>.experiment</span> {"{"}
@@ -165,12 +160,10 @@ export default function Home() {
                 <div className={styles.comment}>{"\u00a0 /* make it move */"}</div>
                 <div>{"}"}</div>
                 <div className={styles.ctaLine}>
-                  <Link className={styles.codeCta} href="/absurd">
-                    git checkout absurdity
-                  </Link>
+                  <span className={styles.codeCta}>git checkout absurdity</span>
                 </div>
               </div>
-            </div>
+            </Link>
           </article>
         </section>
       </main>

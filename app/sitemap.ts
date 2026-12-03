@@ -7,7 +7,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: SITE, changeFrequency: "monthly", priority: 1 },
     { url: `${SITE}/about`, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${SITE}/studio`, changeFrequency: "monthly", priority: 0.7 },
     { url: `${SITE}/media`, changeFrequency: "weekly", priority: 0.7 },
+    { url: `${SITE}/media/content`, changeFrequency: "weekly", priority: 0.6 },
+    { url: `${SITE}/media/podcasts`, changeFrequency: "weekly", priority: 0.6 },
     { url: `${SITE}/absurd`, changeFrequency: "monthly", priority: 0.7 },
     ...absurd.map((project) => ({
       url: `${SITE}/absurd/${project.slug}`,
