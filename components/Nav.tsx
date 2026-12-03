@@ -13,9 +13,19 @@ const links = [
 
 export type NavKey = (typeof links)[number]["key"];
 
-export function Nav({ active }: { active?: NavKey }) {
+/**
+ * `menuOnly` (homepage) hides the inline links at every width and always
+ * shows the menu button and overlay instead.
+ */
+export function Nav({
+  active,
+  menuOnly = false,
+}: {
+  active?: NavKey;
+  menuOnly?: boolean;
+}) {
   return (
-    <header className={styles.nav}>
+    <header className={menuOnly ? `${styles.nav} ${styles.menuOnly}` : styles.nav}>
       <div className={`site-container ${styles.inner}`}>
         <Link className={styles.logo} href="/" aria-label="Point 7 home">
           <Mark size={34} />
@@ -35,7 +45,7 @@ export function Nav({ active }: { active?: NavKey }) {
             );
           })}
         </nav>
-        <MobileMenu links={links} active={active} />
+        <MobileMenu links={links} active={active} always={menuOnly} />
       </div>
     </header>
   );

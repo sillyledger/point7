@@ -1,170 +1,127 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
-import styles from "./page.module.css";
+import { IBM_Plex_Sans } from "next/font/google";
+import styles from "./_home/home.module.css";
+import { PointSeven } from "./_home/PointSeven";
 import { Rule } from "@/components/Rule";
 import { Footer } from "@/components/Footer";
 import { Nav } from "@/components/Nav";
 
-/* Guide positions inside the POINT 7 line box (line-height 1), from Geist
-   Bold's metrics: baseline 0.855em below the top (hhea 1005 / 295), cap
-   height 710 and x-height 536 units above it. */
-const GUIDES = [
-  { label: "cap height", top: "14.5%" },
-  { label: "x-height", top: "31.9%" },
-  { label: "baseline", top: "85.5%" },
+// The tagline face. Loaded here, so only the homepage downloads it.
+const plex = IBM_Plex_Sans({ weight: "400", subsets: ["latin"] });
+
+const S = ({ children }: { children: ReactNode }) => (
+  <span className={styles.string}>{children}</span>
+);
+const C = ({ children }: { children: ReactNode }) => (
+  <span className={styles.comment}>{children}</span>
+);
+const nb = "  ";
+
+const cells: {
+  name: string;
+  command: string;
+  href?: string;
+  snippet: ReactNode[];
+}[] = [
+  {
+    name: "studio",
+    command: "> open.studio()",
+    href: "/studio",
+    snippet: ["$ mkdir point7", "$ point7 init --studio", <C key="c">✓ workspace ready</C>],
+  },
+  {
+    name: "podcasts",
+    command: 'listen("podcasts")',
+    href: "/media/podcasts",
+    snippet: [
+      "const shows = await",
+      `${nb}podcasts.all()`,
+      <>
+        shows.voice <C>{"// human"}</C>
+      </>,
+    ],
+  },
+  {
+    name: "docs",
+    command: 'read("@point7/docs")',
+    snippet: [
+      "import { Point7 }",
+      <>
+        {nb}from <S>&quot;@point7/sdk&quot;</S>
+      </>,
+      "await Point7.create()",
+    ],
+  },
+  {
+    name: "absurd",
+    command: "git checkout absurdity",
+    href: "/absurd",
+    snippet: [
+      ".experiment {",
+      <>
+        {nb}animation: <S>drift</S>
+      </>,
+      `${nb}${nb}8s infinite;`,
+      "}",
+    ],
+  },
 ];
 
 export default function Home() {
   return (
     <div className="page-shell">
       <Rule />
-      <Nav />
+      <Nav menuOnly />
 
       <main className="page-main">
-        <section className={`site-container ${styles.stage}`} id="top">
-          <div className={styles.metric}>
-            {GUIDES.map((g) => (
-              <span key={g.label} className={styles.guide} style={{ top: g.top }} aria-hidden="true">
-                <span className={styles.guideLabel} data-label={g.label} />
+        <PointSeven />
+
+        <section className={`${plex.className} ${styles.intro}`}>
+          <div className="site-container">
+            <p className={styles.tagline}>
+              <span className={styles.line}>
+                Building internet brands and software.
+              </span>{" "}
+              <span className={styles.line}>
+                Some ideas are so absurd, they just work, or they&apos;re{" "}
+                <Link className={styles.toast} href="/absurd/sourtoast">
+                  burned toast
+                </Link>
+                .
               </span>
-            ))}
-            <h1 className={styles.title}>
-              PO<span data-rule="i">I</span>NT <span data-rule="seven">7</span>
-            </h1>
+            </p>
           </div>
         </section>
 
-        <section className={`site-container ${styles.intro}`}>
-          <h2 className="statement">
-            <span className={styles.line}>
-              Building internet brands and software.
-            </span>{" "}
-            <span className={styles.line}>Sometimes the ideas are so absurd</span>{" "}
-            <span className={styles.line}>
-              they either work or they&apos;re{" "}
-              <Link className={styles.toast} href="/absurd/sourtoast">
-                burned toast
+        <section className={styles.row} aria-label="Point 7">
+          {cells.map((cell) => {
+            const inner = (
+              <>
+                <span className={styles.arrow} aria-hidden="true">
+                  ↗
+                </span>
+                <span className={styles.snippet} aria-hidden="true">
+                  {cell.snippet.map((line, i) => (
+                    <span key={i} className={styles.snippetLine}>
+                      {line}
+                    </span>
+                  ))}
+                </span>
+                <span className={styles.name}>{cell.name}</span>
+                <span className={styles.command}>{cell.command}</span>
+              </>
+            );
+            return cell.href ? (
+              <Link key={cell.name} className={styles.cell} href={cell.href}>
+                {inner}
               </Link>
-              .
-            </span>
-          </h2>
-        </section>
-
-        <section className={`site-container ${styles.boxes}`}>
-          <article className={styles.item}>
-            <Link className={styles.box} href="/studio">
-              <div className={`code ${styles.code}`}>
-                <div>
-                  <span className={styles.prompt}>$</span> mkdir point7
-                </div>
-                <div>
-                  <span className={styles.prompt}>$</span> cd point7
-                </div>
-                <div>
-                  <span className={styles.prompt}>$</span> point7 init --studio
-                </div>
-                <div className={styles.comment}>✓ workspace ready</div>
-                <div>
-                  <span className={styles.prompt}>$</span>{" "}
-                  <span className={styles.cursor} />
-                </div>
-                <div className={styles.ctaLine}>
-                  <span className={styles.codeCta}>&gt; open.studio()</span>
-                </div>
+            ) : (
+              <div key={cell.name} className={styles.cell}>
+                {inner}
               </div>
-            </Link>
-          </article>
-
-          <article className={styles.item}>
-            <Link className={styles.box} href="/media/podcasts">
-              <div className={`code ${styles.code}`}>
-                <div>
-                  <span className={styles.keyword}>import</span> {"{ podcasts }"}
-                </div>
-                <div>
-                  {"\u00a0"} <span className={styles.keyword}>from</span>{" "}
-                  <span className={styles.string}>&quot;@point7/media&quot;</span>
-                </div>
-                <br />
-                <div>
-                  <span className={styles.keyword}>const</span> shows ={" "}
-                  <span className={styles.keyword}>await</span>
-                </div>
-                <div>{"\u00a0"} podcasts.all()</div>
-                <br />
-                <div>
-                  shows.voice{"\u00a0\u00a0"}
-                  <span className={styles.comment}>{"// human"}</span>
-                </div>
-                <div>
-                  shows.lang{"\u00a0\u00a0\u00a0"}
-                  <span className={styles.comment}>{"// en"}</span>
-                </div>
-                <div className={styles.ctaLine}>
-                  <span className={styles.codeCta}>listen</span>(
-                  <span className={styles.string}>&quot;podcasts&quot;</span>)
-                </div>
-              </div>
-            </Link>
-          </article>
-
-          <article className={styles.item} id="software">
-            <div className={styles.box}>
-              <div className={`code ${styles.code}`}>
-                <div>
-                  <span className={styles.keyword}>import</span> {"{ Point7 }"}{" "}
-                  <span className={styles.keyword}>from</span>
-                </div>
-                <div>
-                  {"\u00a0"} <span className={styles.string}>&quot;@point7/sdk&quot;</span>
-                </div>
-                <br />
-                <div>
-                  <span className={styles.keyword}>await using</span> studio =
-                </div>
-                <div>
-                  {"\u00a0"} <span className={styles.keyword}>await</span> Point7.
-                  <span className={styles.keyword}>create</span>()
-                  <span className={styles.cursor} />
-                </div>
-                <div className={styles.ctaLine}>
-                  <a className={styles.codeCta} href="#software">
-                    read
-                  </a>
-                  (<span className={styles.string}>&quot;@point7/docs&quot;</span>)
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <article className={styles.item}>
-            <Link className={styles.box} href="/absurd">
-              <div className={`code ${styles.code}`}>
-                <div>
-                  <span className={styles.keyword}>.experiment</span> {"{"}
-                </div>
-                <div>
-                  {"\u00a0"} display: <span className={styles.string}>grid</span>;
-                </div>
-                <div>
-                  {"\u00a0"} place-items: <span className={styles.string}>center</span>;
-                </div>
-                <div>
-                  {"\u00a0"} animation: <span className={styles.string}>drift</span>
-                </div>
-                <div>{"\u00a0\u00a0"} 8s infinite;</div>
-                <div>{"}"}</div>
-                <br />
-                <div>
-                  <span className={styles.keyword}>@keyframes</span> drift {"{"}
-                </div>
-                <div className={styles.comment}>{"\u00a0 /* make it move */"}</div>
-                <div>{"}"}</div>
-                <div className={styles.ctaLine}>
-                  <span className={styles.codeCta}>git checkout absurdity</span>
-                </div>
-              </div>
-            </Link>
-          </article>
+            );
+          })}
         </section>
       </main>
 

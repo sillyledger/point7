@@ -10,14 +10,17 @@ type MenuLink = { key: string; href: string; label: string };
 /**
  * The menu below 860px: a two-line button that opens a full-screen overlay
  * under the header bar. Closes on a link tap, the × button, Escape, a route
- * change, or when the window grows to the desktop layout.
+ * change, or when the window grows to the desktop layout (unless `always`,
+ * where the menu is the nav at every width).
  */
 export function MobileMenu({
   links,
   active,
+  always = false,
 }: {
   links: readonly MenuLink[];
   active?: string;
+  always?: boolean;
 }) {
   const pathname = usePathname();
   // Open only for the path it was opened on, so any route change closes it.
@@ -58,14 +61,14 @@ export function MobileMenu({
     const desktop = window.matchMedia("(min-width: 860px)");
     const onResize = () => desktop.matches && setOpenPath(null);
     document.addEventListener("keydown", onKey);
-    desktop.addEventListener("change", onResize);
+    if (!always) desktop.addEventListener("change", onResize);
 
     return () => {
       html.style.overflow = previous;
       document.removeEventListener("keydown", onKey);
       desktop.removeEventListener("change", onResize);
     };
-  }, [open]);
+  }, [open, always]);
 
   return (
     <>

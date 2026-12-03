@@ -1,0 +1,309 @@
+/* Homepage only. Nothing here is shared with other pages. */
+
+/* ---------- POINT 7 ----------
+   Sized from the viewport by PointSeven.tsx. The values below are its first
+   guess from Geist Bold's metrics (ink 3.435em wide with -0.06em tracking,
+   P side bearing 0.074em; baseline 0.755em into a 0.8 line box, cap height
+   0.710em, x-height 0.536em) so the first paint is already in place. */
+
+.stage {
+  position: relative;
+  z-index: 2;
+  padding-top: 12vh;
+}
+
+.metric {
+  position: relative;
+  font-size: 24.4541vw;
+}
+
+.title {
+  position: relative;
+  z-index: 1;
+  margin: 0 0 -0.045em 0.1904vw;
+  font-family: var(--font-geist), sans-serif;
+  font-size: inherit;
+  font-weight: 700;
+  line-height: 0.8;
+  letter-spacing: -0.06em;
+  color: #111113;
+  white-space: nowrap;
+}
+
+/* Zero-size inline block whose top sits on the baseline. */
+.baseline {
+  display: inline-block;
+  width: 0;
+  height: 0;
+}
+
+/* Dashed guides, edge to edge. */
+.guide {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: repeating-linear-gradient(
+    to right,
+    var(--guide) 0 4px,
+    transparent 4px 9px
+  );
+  pointer-events: none;
+}
+
+.guide[data-guide="cap height"] {
+  top: 0.045em;
+}
+
+.guide[data-guide="x-height"] {
+  top: 0.219em;
+}
+
+.guide[data-guide="baseline"] {
+  top: 0.755em;
+}
+
+/* Label just above its line, 2vw in from the right edge (mirroring POINT 7's
+   2vw on the left), so it stays clear of the 7, which ends at 86vw. */
+.guideLabel {
+  position: absolute;
+  right: 2vw;
+  bottom: 4px;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: var(--ink-400);
+  white-space: nowrap;
+}
+
+.guideLabel::before {
+  content: attr(data-label);
+}
+
+/* ---------- Tagline (IBM Plex Sans, set by the page) ---------- */
+
+.intro {
+  position: relative;
+  z-index: 2;
+  /* .stage ends on POINT 7's baseline. */
+  margin-top: 11vh;
+}
+
+/* Hugs its longest line and sits against the container's right edge. */
+.tagline {
+  width: max-content;
+  margin: 0 0 0 auto;
+  font-weight: 400;
+  font-size: 22px;
+  line-height: 1.55;
+  color: #2D2D32;
+  text-align: left;
+}
+
+.toast {
+  color: inherit;
+  white-space: nowrap;
+  text-decoration: underline solid #111113;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.toast:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* From 860px up: exactly two lines. */
+@media (min-width: 860px) {
+  .line {
+    display: block;
+    white-space: nowrap;
+  }
+}
+
+/* ---------- The row of four ----------
+   Full viewport width. The dividers fall on rule-1, halfway, and rule-2:
+   side = (row - container) / 2, columns side + 0.310293c, 0.209713c,
+   0.209713c, 0.270281c + side. */
+
+.row {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns:
+    calc((100% - var(--container)) / 2 + var(--container) * 0.310293)
+    calc(var(--container) * 0.209713)
+    calc(var(--container) * 0.209713)
+    minmax(0, 1fr);
+  margin-top: 13vh;
+  margin-bottom: 16vh;
+  border-top: 2px solid #111113;
+  border-bottom: 2px solid #111113;
+}
+
+.cell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-width: 0;
+  min-height: 30vh;
+  padding: 24px 24px 28px;
+  color: #111113;
+  text-decoration: none;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+/* Grid-item padding resolves against the cell's own width, so this is the
+   side margin: the text starts on the container edge. */
+.cell:first-child {
+  padding-left: calc(100% - var(--container) * 0.310293);
+}
+
+/* 1px divider centred on the cell boundary, as the rules are centred on
+   their x. */
+.cell + .cell::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -0.5px;
+  width: 1px;
+  background: #111113;
+}
+
+.arrow {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  font-family: var(--font-geist), sans-serif;
+  font-size: 22px;
+  line-height: 1;
+  transition: transform 0.2s ease;
+}
+
+.name {
+  display: block;
+  font-family: var(--font-geist), sans-serif;
+  font-weight: 600;
+  font-size: clamp(26px, 2.5vw, 38px);
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+
+.command {
+  display: block;
+  margin-top: 8px;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #55524C;
+  transition: color 0.2s ease;
+}
+
+/* Code that slides in above the name on hover. */
+.snippet {
+  display: block;
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #E4E6EA;
+  overflow-wrap: anywhere;
+  transition:
+    max-height 0.3s ease,
+    margin-bottom 0.3s ease,
+    opacity 0.2s ease;
+}
+
+.snippetLine {
+  display: block;
+}
+
+.string {
+  color: #8FB8E8;
+}
+
+.comment {
+  color: #8C96A3;
+}
+
+.cell:focus-visible {
+  outline: 2px solid #111113;
+  outline-offset: -4px;
+}
+
+@media (hover: hover) {
+  .cell:hover {
+    background-color: #0B0D10;
+    color: #E4E6EA;
+  }
+
+  .cell:hover .command {
+    color: #8C96A3;
+  }
+
+  .cell:hover .arrow {
+    transform: translate(3px, -3px);
+  }
+
+  .cell:hover .snippet {
+    max-height: 12em;
+    margin-bottom: 16px;
+    opacity: 1;
+  }
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 760px) {
+  .guideLabel {
+    display: none;
+  }
+}
+
+
+
+@media (max-width: 859.98px) {
+  .tagline {
+    width: auto;
+    margin: 0;
+    font-size: 20px;
+  }
+
+  /* 2 × 2 inside the viewport. */
+  .row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cell,
+  .cell:first-child {
+    min-height: 180px;
+    padding-left: 5vw;
+  }
+
+  .cell + .cell::before {
+    content: none;
+  }
+
+  .cell:nth-child(even)::before {
+    content: "";
+  }
+
+  .cell:nth-child(n + 3) {
+    border-top: 1px solid #111113;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cell,
+  .arrow,
+  .command,
+  .snippet {
+    transition: none;
+  }
+}

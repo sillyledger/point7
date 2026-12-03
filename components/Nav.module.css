@@ -39,7 +39,113 @@
   color: var(--ink-900);
 }
 
-/* ---------- Menu below 860px ---------- */
+/* ---------- Menu: below 860px on every page, at every width on the
+   homepage (Nav menuOnly) ---------- */
+/* 44×44 tap area; the 20px lines sit flush with the container edge. */
+.menuButton {
+  position: relative;
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+  margin-right: -12px;
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.menuButton:focus-visible {
+  outline: 2px solid var(--ink-900);
+  outline-offset: 0;
+}
+
+.bar {
+  position: absolute;
+  left: 12px;
+  width: 20px;
+  height: 1.5px;
+  background: var(--ink-900);
+  transition: transform 0.15s ease;
+}
+
+/* Two lines 6px apart, centred in the button. */
+.bar:first-child {
+  top: calc(50% - 3.75px);
+}
+
+.bar:last-child {
+  top: calc(50% + 2.25px);
+}
+
+.menuButton[data-open] .bar:first-child {
+  transform: translateY(3px) rotate(45deg);
+}
+
+.menuButton[data-open] .bar:last-child {
+  transform: translateY(-3px) rotate(-45deg);
+}
+
+/* Full-screen overlay under the header bar (top is set on open). */
+.overlay {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1;
+  overflow-y: auto;
+  background: var(--bg);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.15s ease,
+    visibility 0s linear 0.15s;
+}
+
+.overlay[data-open] {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.15s ease;
+}
+
+.overlayInner {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 48px;
+  min-height: 100%;
+  padding: 24px 0;
+}
+
+.menuList {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menuLink {
+  font-family: var(--font-geist), sans-serif;
+  font-weight: 600;
+  font-size: 32px;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  color: var(--ink-500);
+  text-decoration: none;
+}
+
+.menuActive {
+  color: var(--ink-900);
+}
+
+.places {
+  margin: 0;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 12px;
+  text-transform: uppercase;
+  color: var(--ink-400);
+}
 
 .menuButton,
 .overlay {
@@ -51,113 +157,19 @@
     display: none;
   }
 
-  /* 44×44 tap area; the 20px lines sit flush with the container edge. */
-  .menuButton {
-    position: relative;
-    z-index: 2;
-    display: block;
-    width: 44px;
-    height: 44px;
-    margin-right: -12px;
-    padding: 0;
-    background: none;
-    border: 0;
-    cursor: pointer;
-  }
-
-  .menuButton:focus-visible {
-    outline: 2px solid var(--ink-900);
-    outline-offset: 0;
-  }
-
-  .bar {
-    position: absolute;
-    left: 12px;
-    width: 20px;
-    height: 1.5px;
-    background: var(--ink-900);
-    transition: transform 0.15s ease;
-  }
-
-  /* Two lines 6px apart, centred in the button. */
-  .bar:first-child {
-    top: calc(50% - 3.75px);
-  }
-
-  .bar:last-child {
-    top: calc(50% + 2.25px);
-  }
-
-  .menuButton[data-open] .bar:first-child {
-    transform: translateY(3px) rotate(45deg);
-  }
-
-  .menuButton[data-open] .bar:last-child {
-    transform: translateY(-3px) rotate(-45deg);
-  }
-
-  /* Full-screen overlay under the header bar (top is set on open). */
+  .menuButton,
   .overlay {
-    position: fixed;
-    right: 0;
-    bottom: 0;
-    left: 0;
-    z-index: 1;
     display: block;
-    overflow-y: auto;
-    background: var(--bg);
-    opacity: 0;
-    visibility: hidden;
-    transition:
-      opacity 0.15s ease,
-      visibility 0s linear 0.15s;
   }
+}
 
-  .overlay[data-open] {
-    opacity: 1;
-    visibility: visible;
-    transition: opacity 0.15s ease;
-  }
+.menuOnly .right {
+  display: none;
+}
 
-  .overlayInner {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 48px;
-    min-height: 100%;
-    padding: 24px 0;
-  }
-
-  .menuList {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .menuLink {
-    font-family: var(--font-geist), sans-serif;
-    font-weight: 600;
-    font-size: 32px;
-    line-height: 1.2;
-    letter-spacing: -0.03em;
-    color: var(--ink-500);
-    text-decoration: none;
-  }
-
-  .menuActive {
-    color: var(--ink-900);
-  }
-
-  .places {
-    margin: 0;
-    font-family: var(--font-geist-mono), monospace;
-    font-size: 12px;
-    text-transform: uppercase;
-    color: var(--ink-400);
-  }
+.menuOnly .menuButton,
+.menuOnly .overlay {
+  display: block;
 }
 
 @media (prefers-reduced-motion: reduce) {
