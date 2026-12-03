@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import type { Viewport } from "next";
 import Link from "next/link";
+import { ArrowUpRight } from "@/components/ArrowUpRight";
 import { IBM_Plex_Sans } from "next/font/google";
 import styles from "./_home/home.module.css";
 import { PointSeven } from "./_home/PointSeven";
@@ -108,7 +109,7 @@ export default function Home() {
               const inner = (
                 <>
                   <span className={styles.arrow} aria-hidden="true">
-                    ↗
+                    <ArrowUpRight />
                   </span>
                   <span className={styles.snippet} aria-hidden="true">
                     {cell.snippet.map((line, i) => (

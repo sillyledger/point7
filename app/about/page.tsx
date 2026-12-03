@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowUpRight } from "@/components/ArrowUpRight";
 import styles from "./about.module.css";
 import photo from "@/public/pieter-borremans.jpeg";
 import { glyphs } from "@/lib/glyphs/about";
@@ -255,7 +256,7 @@ export default function AboutPage() {
                     <span className={`small ${styles.tileSub}`}>{item.sub}</span>
                   </span>
                   <span className={styles.arrow} aria-hidden="true">
-                    ↗
+                    <ArrowUpRight />
                   </span>
                 </a>
               </li>

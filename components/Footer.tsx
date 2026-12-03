@@ -33,7 +33,7 @@ export function Footer() {
         </div>
 
         <div className={styles.bottom}>
-          <span>© 2026 Point7 · point7.be</span>
+          <span>©︎ 2026 Point7 · point7.be</span>
           <span className={styles.places}>🇧🇪 🇬🇧 🇹🇼 TAICHUNG · LONDON</span>
         </div>
       </div>

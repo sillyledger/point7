@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ArrowUpRight } from "@/components/ArrowUpRight";
 import type { ReactNode } from "react";
 import styles from "./media.module.css";
 import { glyphs } from "@/lib/glyphs/media";
@@ -258,7 +259,7 @@ function Row({ item, icon }: { item: Item; icon: ReactNode }) {
         <span className={styles.meta}>
           <span className={`label ${styles.domain}`}>{item.meta}</span>
           <span className={styles.arrow} aria-hidden="true">
-            ↗
+            <ArrowUpRight />
           </span>
         </span>
       </a>
