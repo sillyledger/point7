@@ -7,13 +7,16 @@ import styles from "./home.module.css";
    84% wide. */
 const LEFT = 0.02;
 const SPAN = 0.84;
+/* ...unless that makes the cap height more than 30% of the window height. */
+const MAX_CAP = 0.3;
 const GUIDES = ["cap height", "x-height", "baseline"] as const;
 /* Canvas measurements run at a large size and are scaled, for precision. */
 const PROBE = 1000;
 
 /**
  * POINT 7 on the homepage, sized from the viewport: the ink of the P to the
- * ink of the 7 spans 84vw, starting at 2vw. The CSS ships a close first guess
+ * ink of the 7 spans 84vw, starting at 2vw, capped so the cap height stays at
+ * or under 30% of window.innerHeight (whichever is smaller). The CSS ships a close first guess
  * (from Geist Bold's metrics); after fonts load this measures the real
  * rendered glyphs and refits, again on every resize. The dashed guides are
  * placed from the same measured metrics.
@@ -60,8 +63,12 @@ export function PointSeven() {
       const vw = document.documentElement.clientWidth;
       // Twice: the first pass scales linearly, the second absorbs rounding.
       for (let pass = 0; pass < 2; pass++) {
-        const { fs, inkLeft, inkRight } = measure();
-        const next = (fs * SPAN * vw) / (inkRight - inkLeft);
+        const { fs, k, inkLeft, inkRight } = measure();
+        const cap = ctx.measureText("H").actualBoundingBoxAscent * k;
+        const next = Math.min(
+          (fs * SPAN * vw) / (inkRight - inkLeft),
+          (fs * MAX_CAP * window.innerHeight) / cap,
+        );
         metric.style.fontSize = `${next}px`;
         const shift = LEFT * vw - (inkLeft - title.getBoundingClientRect().left) * (next / fs);
         title.style.marginLeft = `${shift}px`;
@@ -85,20 +92,12 @@ export function PointSeven() {
     let alive = true;
     document.fonts.ready.then(() => alive && fit());
     document.fonts.addEventListener("loadingdone", fit);
-    // Refit when the viewport width changes (not on every height change).
-    let width = document.documentElement.clientWidth;
-    const observer = new ResizeObserver(() => {
-      const now = document.documentElement.clientWidth;
-      if (now !== width) {
-        width = now;
-        fit();
-      }
-    });
-    observer.observe(document.documentElement);
+    // Refit when the window changes size in either direction.
+    window.addEventListener("resize", fit);
     return () => {
       alive = false;
       document.fonts.removeEventListener("loadingdone", fit);
-      observer.disconnect();
+      window.removeEventListener("resize", fit);
     };
   }, []);
 

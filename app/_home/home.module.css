@@ -1,20 +1,52 @@
 /* Homepage only. Nothing here is shared with other pages. */
 
+/* ---------- Blue theme ----------
+   The shared Nav, menu overlay, Rule and Footer draw from the global tokens,
+   so re-pointing them on the homepage root recolours just this page. */
+
+.home {
+  --bg: #1F3FE0;
+  --ink-900: #FAFAFA; /* .7 marks, hamburger lines, focus rings, menu current */
+  --ink-500: #C3CCFF; /* menu links */
+  --ink-400: #C3CCFF; /* footer text, flag lines */
+  --line: #3654E6; /* footer borders */
+  --line-soft: #3654E6; /* the two rules */
+  --guide: #5A73EC;
+}
+
+/* No light strip on overscroll while this page is mounted. */
+html:has(.home),
+html:has(.home) body {
+  background: #1F3FE0;
+}
+
+/* ---------- One screen: POINT 7, tagline, then the row on the bottom ----
+   96px is the Nav bar. */
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - 96px);
+  min-height: calc(100svh - 96px);
+  margin-bottom: 16vh;
+}
+
 /* ---------- POINT 7 ----------
    Sized from the viewport by PointSeven.tsx. The values below are its first
    guess from Geist Bold's metrics (ink 3.435em wide with -0.06em tracking,
    P side bearing 0.074em; baseline 0.755em into a 0.8 line box, cap height
-   0.710em, x-height 0.536em) so the first paint is already in place. */
+   0.710em, x-height 0.536em) so the first paint is already in place. The
+   height cap keeps the cap height at or under 30vh: 30 / 0.710. */
 
 .stage {
   position: relative;
   z-index: 2;
-  padding-top: 12vh;
+  padding-top: 6vh;
 }
 
 .metric {
   position: relative;
-  font-size: 24.4541vw;
+  font-size: min(24.4541vw, 42.2535vh);
 }
 
 .title {
@@ -26,7 +58,7 @@
   font-weight: 700;
   line-height: 0.8;
   letter-spacing: -0.06em;
-  color: #111113;
+  color: #FAFAFA;
   white-space: nowrap;
 }
 
@@ -45,7 +77,7 @@
   height: 1px;
   background: repeating-linear-gradient(
     to right,
-    var(--guide) 0 4px,
+    #5A73EC 0 4px,
     transparent 4px 9px
   );
   pointer-events: none;
@@ -73,7 +105,7 @@
   font-size: 12px;
   line-height: 1;
   letter-spacing: 0.02em;
-  color: var(--ink-400);
+  color: #9FAEFF;
   white-space: nowrap;
 }
 
@@ -87,7 +119,8 @@
   position: relative;
   z-index: 2;
   /* .stage ends on POINT 7's baseline. */
-  margin-top: 11vh;
+  margin-top: 6vh;
+  margin-bottom: 6vh;
 }
 
 /* Hugs its longest line and sits against the container's right edge. */
@@ -97,14 +130,14 @@
   font-weight: 400;
   font-size: 22px;
   line-height: 1.55;
-  color: #2D2D32;
+  color: #E6EAFF;
   text-align: left;
 }
 
 .toast {
-  color: inherit;
+  color: #FAFAFA;
   white-space: nowrap;
-  text-decoration: underline solid #111113;
+  text-decoration: underline solid #FAFAFA;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
 }
@@ -135,10 +168,10 @@
     calc(var(--container) * 0.209713)
     calc(var(--container) * 0.209713)
     minmax(0, 1fr);
-  margin-top: 13vh;
-  margin-bottom: 16vh;
-  border-top: 2px solid #111113;
-  border-bottom: 2px solid #111113;
+  /* Pinned to the bottom of .hero; at least 6vh under the tagline. */
+  margin-top: auto;
+  border-top: 2px solid #FAFAFA;
+  border-bottom: 2px solid #FAFAFA;
 }
 
 .cell {
@@ -147,9 +180,9 @@
   flex-direction: column;
   justify-content: flex-end;
   min-width: 0;
-  min-height: 30vh;
-  padding: 24px 24px 28px;
-  color: #111113;
+  min-height: 24vh;
+  padding: 20px 24px 22px;
+  color: #FAFAFA;
   text-decoration: none;
   transition:
     background-color 0.2s ease,
@@ -171,12 +204,12 @@
   bottom: 0;
   left: -0.5px;
   width: 1px;
-  background: #111113;
+  background: #FAFAFA;
 }
 
 .arrow {
   position: absolute;
-  top: 24px;
+  top: 20px;
   right: 24px;
   font-family: var(--font-geist), sans-serif;
   font-size: 22px;
@@ -188,7 +221,7 @@
   display: block;
   font-family: var(--font-geist), sans-serif;
   font-weight: 600;
-  font-size: clamp(26px, 2.5vw, 38px);
+  font-size: clamp(24px, 2.4vw, 36px);
   line-height: 1.1;
   letter-spacing: -0.04em;
 }
@@ -197,9 +230,9 @@
   display: block;
   margin-top: 8px;
   font-family: var(--font-geist-mono), monospace;
-  font-size: 13px;
+  font-size: 12.5px;
   line-height: 1.5;
-  color: #55524C;
+  color: #C3CCFF;
   transition: color 0.2s ease;
 }
 
@@ -212,7 +245,7 @@
   font-family: var(--font-geist-mono), monospace;
   font-size: 13px;
   line-height: 1.6;
-  color: #E4E6EA;
+  color: #1F3FE0;
   overflow-wrap: anywhere;
   transition:
     max-height 0.3s ease,
@@ -225,26 +258,26 @@
 }
 
 .string {
-  color: #8FB8E8;
+  color: #0B1F99;
 }
 
 .comment {
-  color: #8C96A3;
+  color: #5A6FD6;
 }
 
 .cell:focus-visible {
-  outline: 2px solid #111113;
+  outline: 2px solid #FAFAFA;
   outline-offset: -4px;
 }
 
 @media (hover: hover) {
   .cell:hover {
-    background-color: #0B0D10;
-    color: #E4E6EA;
+    background-color: #FAFAFA;
+    color: #1F3FE0;
   }
 
   .cell:hover .command {
-    color: #8C96A3;
+    color: #5A6FD6;
   }
 
   .cell:hover .arrow {
@@ -265,8 +298,6 @@
     display: none;
   }
 }
-
-
 
 @media (max-width: 859.98px) {
   .tagline {
@@ -295,7 +326,7 @@
   }
 
   .cell:nth-child(n + 3) {
-    border-top: 1px solid #111113;
+    border-top: 1px solid #FAFAFA;
   }
 }
 

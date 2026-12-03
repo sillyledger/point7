@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import type { Viewport } from "next";
 import Link from "next/link";
 import { IBM_Plex_Sans } from "next/font/google";
 import styles from "./_home/home.module.css";
@@ -6,6 +7,9 @@ import { PointSeven } from "./_home/PointSeven";
 import { Rule } from "@/components/Rule";
 import { Footer } from "@/components/Footer";
 import { Nav } from "@/components/Nav";
+
+// The blue theme's browser chrome colour; other pages keep the layout's.
+export const viewport: Viewport = { themeColor: "#1F3FE0" };
 
 // The tagline face. Loaded here, so only the homepage downloads it.
 const plex = IBM_Plex_Sans({ weight: "400", subsets: ["latin"] });
@@ -28,7 +32,11 @@ const cells: {
     name: "studio",
     command: "> open.studio()",
     href: "/studio",
-    snippet: ["$ mkdir point7", "$ point7 init --studio", <C key="c">✓ workspace ready</C>],
+    snippet: [
+      "$ mkdir point7",
+      "$ point7 init --studio",
+      <C key="c">✓ workspace ready</C>,
+    ],
   },
   {
     name: "podcasts",
@@ -70,59 +78,61 @@ const cells: {
 
 export default function Home() {
   return (
-    <div className="page-shell">
+    <div className={`page-shell ${styles.home}`}>
       <Rule />
       <Nav menuOnly />
 
       <main className="page-main">
-        <PointSeven />
+        <div className={styles.hero}>
+          <PointSeven />
 
-        <section className={`${plex.className} ${styles.intro}`}>
-          <div className="site-container">
-            <p className={styles.tagline}>
-              <span className={styles.line}>
-                Building internet brands and software.
-              </span>{" "}
-              <span className={styles.line}>
-                Some ideas are so absurd, they just work, or they&apos;re{" "}
-                <Link className={styles.toast} href="/absurd/sourtoast">
-                  burned toast
+          <section className={`${plex.className} ${styles.intro}`}>
+            <div className="site-container">
+              <p className={styles.tagline}>
+                <span className={styles.line}>
+                  Building internet brands and software.
+                </span>{" "}
+                <span className={styles.line}>
+                  Some ideas are so absurd, they just work, or they&apos;re{" "}
+                  <Link className={styles.toast} href="/absurd/sourtoast">
+                    burned toast
+                  </Link>
+                  .
+                </span>
+              </p>
+            </div>
+          </section>
+
+          <section className={styles.row} aria-label="Point 7">
+            {cells.map((cell) => {
+              const inner = (
+                <>
+                  <span className={styles.arrow} aria-hidden="true">
+                    ↗
+                  </span>
+                  <span className={styles.snippet} aria-hidden="true">
+                    {cell.snippet.map((line, i) => (
+                      <span key={i} className={styles.snippetLine}>
+                        {line}
+                      </span>
+                    ))}
+                  </span>
+                  <span className={styles.name}>{cell.name}</span>
+                  <span className={styles.command}>{cell.command}</span>
+                </>
+              );
+              return cell.href ? (
+                <Link key={cell.name} className={styles.cell} href={cell.href}>
+                  {inner}
                 </Link>
-                .
-              </span>
-            </p>
-          </div>
-        </section>
-
-        <section className={styles.row} aria-label="Point 7">
-          {cells.map((cell) => {
-            const inner = (
-              <>
-                <span className={styles.arrow} aria-hidden="true">
-                  ↗
-                </span>
-                <span className={styles.snippet} aria-hidden="true">
-                  {cell.snippet.map((line, i) => (
-                    <span key={i} className={styles.snippetLine}>
-                      {line}
-                    </span>
-                  ))}
-                </span>
-                <span className={styles.name}>{cell.name}</span>
-                <span className={styles.command}>{cell.command}</span>
-              </>
-            );
-            return cell.href ? (
-              <Link key={cell.name} className={styles.cell} href={cell.href}>
-                {inner}
-              </Link>
-            ) : (
-              <div key={cell.name} className={styles.cell}>
-                {inner}
-              </div>
-            );
-          })}
-        </section>
+              ) : (
+                <div key={cell.name} className={styles.cell}>
+                  {inner}
+                </div>
+              );
+            })}
+          </section>
+        </div>
       </main>
 
       <Footer />
