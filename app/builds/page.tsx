@@ -36,7 +36,10 @@ export const metadata: Metadata = {
 const plex = IBM_Plex_Sans({ weight: "400", subsets: ["latin"] });
 
 type Build = {
+  /** As set on the page: the site is lowercase everywhere. */
   name: string;
+  /** The product's own casing, for the structured data only. */
+  proper?: string;
   href: string;
   domain: string;
   description: string;
@@ -48,7 +51,8 @@ type Build = {
 
 const builds: Build[] = [
   {
-    name: "TWO",
+    name: "two",
+    proper: "TWO",
     href: "https://www.two.so",
     domain: "two.so",
     description:
@@ -57,13 +61,13 @@ const builds: Build[] = [
     main: true,
   },
   {
-    name: "Study Brew",
+    name: "study brew",
     href: "https://studybrew.co",
     domain: "studybrew.co",
     description: "The notebook for English learners.",
   },
   {
-    name: "Sorano",
+    name: "sorano",
     href: "https://www.sorano.space",
     domain: "sorano.space",
     description: "Roadmap, changelog and community votes.",
@@ -86,7 +90,7 @@ const jsonLd = {
       position: i + 1,
       item: {
         "@type": "SoftwareApplication",
-        name: build.name,
+        name: build.proper ?? build.name,
         url: build.href,
         description: build.description,
         applicationCategory: "WebApplication",

@@ -62,7 +62,9 @@
 
   display: flex;
   flex-direction: column;
-  padding: 26px 24px 24px;
+  /* The name hangs a fifth of the way down the panel rather than sitting on
+     the top edge; the void below it shrinks to compensate. */
+  padding: clamp(56px, 10vh, 110px) 24px 24px;
   background: var(--panel-bg);
   color: var(--panel-body);
   text-decoration: none;
