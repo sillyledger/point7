@@ -1,0 +1,258 @@
+/* /media/content — three blogs as unequal panels with a moving light. */
+
+.page {
+  --bg: #f6f6f4;
+  --blue: #1d3df2;
+  background: var(--bg);
+}
+
+/* The rules only run behind the hero; the panels draw their own edges. */
+.top {
+  position: relative;
+  z-index: 2;
+}
+
+.hero {
+  position: relative;
+  padding: 22px 0 30px;
+}
+
+.heading {
+  margin: 0;
+  font: inherit;
+  line-height: 0;
+  --display-fs: min(calc(var(--container) / 6.4), 15.5vh);
+}
+
+.lead {
+  max-width: 44ch;
+  margin: 22px 0 0 auto;
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--ink-600);
+  text-align: left;
+  text-wrap: pretty;
+}
+
+/* ---------- the three panels ---------- */
+
+.field {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex: 1;
+  /* Tall enough that the gap between name and description is the point. */
+  min-height: min(58vh, 540px);
+  border-top: 1px solid var(--line);
+}
+
+.panels {
+  display: grid;
+  /* Unequal widths: the main blog carries the page. */
+  grid-template-columns: 44fr 32fr 24fr;
+}
+
+/* Every panel reads its colours from these, so the lit state is one switch. */
+.panel {
+  --panel-bg: transparent;
+  --panel-name: var(--ink-900);
+  --panel-body: var(--ink-600);
+  --panel-meta: var(--ink-500);
+  --panel-line: var(--line);
+
+  display: flex;
+  flex-direction: column;
+  padding: 26px 24px 24px;
+  background: var(--panel-bg);
+  color: var(--panel-body);
+  text-decoration: none;
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+.panel + .panel {
+  border-left: 1px solid var(--line);
+}
+
+/* The main blog is lit by default; hovering or focusing any panel moves it. */
+.main,
+.panel:hover,
+.panel:focus-visible {
+  --panel-bg: var(--blue);
+  --panel-name: #ffffff;
+  --panel-body: #dbe1ff;
+  --panel-meta: rgba(255, 255, 255, 0.7);
+  --panel-line: rgba(255, 255, 255, 0.3);
+}
+
+/* Once the pointer is on the grid, only the hovered panel stays lit. */
+.panels:has(.panel:hover) .panel:not(:hover),
+.panels:has(.panel:focus-visible) .panel:not(:focus-visible) {
+  --panel-bg: transparent;
+  --panel-name: var(--ink-900);
+  --panel-body: var(--ink-600);
+  --panel-meta: var(--ink-500);
+  --panel-line: var(--line);
+}
+
+.panel:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: -2px;
+}
+
+.name {
+  display: block;
+  font-family: var(--font-geist), sans-serif;
+  font-weight: 600;
+  font-size: clamp(38px, 4.4vw, 64px);
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+  color: var(--panel-name);
+  transition: color 0.35s ease;
+}
+
+.panel:nth-child(2) .name {
+  font-size: clamp(32px, 3.5vw, 50px);
+}
+
+.panel:nth-child(3) .name {
+  font-size: clamp(30px, 3.2vw, 46px);
+}
+
+/* The void is the design: names up here, everything else on the floor. */
+.void {
+  flex: 1;
+  min-height: 60px;
+}
+
+.desc {
+  display: block;
+  max-width: 34ch;
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.55;
+  color: var(--panel-body);
+  text-align: left;
+  text-wrap: pretty;
+  transition: color 0.35s ease;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 20px;
+  padding-top: 12px;
+  border-top: 1px solid var(--panel-line);
+  transition: border-color 0.35s ease;
+}
+
+.domain {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--panel-meta);
+  overflow-wrap: anywhere;
+  transition: color 0.35s ease;
+}
+
+.arrow {
+  display: block;
+  flex: none;
+  color: var(--panel-meta);
+  transition: transform 0.25s ease, color 0.35s ease;
+}
+
+.panel:hover .arrow {
+  transform: translate(3px, -3px);
+}
+
+/* ---------- short laptops ---------- */
+
+/* Tighten the hero so the field still ends at the fold on a 1280x800. */
+@media (min-width: 860px) and (max-height: 860px) {
+  .hero {
+    padding: 14px 0 22px;
+  }
+
+  .lead {
+    margin-top: 16px;
+    font-size: 17px;
+  }
+
+  .field {
+    min-height: min(54vh, 500px);
+  }
+}
+
+/* ---------- stacked ---------- */
+
+@media (max-width: 859.98px) {
+  .hero {
+    padding: 20px 0 26px;
+  }
+
+  .lead {
+    max-width: none;
+    margin: 18px 0 0;
+    font-size: 17px;
+  }
+
+  .field {
+    min-height: 0;
+  }
+
+  .panels {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .panel {
+    padding: 22px 0 24px;
+    border-top: 1px solid var(--line);
+  }
+
+  .panel + .panel {
+    border-left: 0;
+  }
+
+  .panel:first-child {
+    border-top: 0;
+  }
+
+  .name,
+  .panel:nth-child(2) .name,
+  .panel:nth-child(3) .name {
+    font-size: clamp(34px, 10vw, 52px);
+  }
+
+  .void {
+    display: none;
+  }
+
+  .desc {
+    max-width: 46ch;
+    margin-top: 12px;
+    font-size: 16px;
+  }
+
+  .meta {
+    margin-top: 16px;
+  }
+
+  /* The lit panel bleeds to the screen edges. */
+  .main {
+    padding: 22px calc((100vw - var(--container)) / 2) 24px;
+    margin-inline: calc((var(--container) - 100vw) / 2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel,
+  .name,
+  .desc,
+  .meta,
+  .domain,
+  .arrow {
+    transition: none;
+  }
+}
