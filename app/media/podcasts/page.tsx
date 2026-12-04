@@ -150,8 +150,8 @@ export default function PodcastsPage() {
 
           <p className={`${plex.className} ${styles.lead}`}>
             Five shows, one microphone. Four of them are built for people
-            learning English — from picture-book simple to almost native. The
-            fifth is just me thinking out loud.
+            learning English — from picture-book simple to fluent B2. The fifth
+            is just me thinking out loud.
           </p>
         </div>
       </div>
