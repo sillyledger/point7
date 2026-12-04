@@ -1,40 +1,202 @@
-.gap {
-  margin-top: 24px;
-}
+/* /contact — a full-height 50/50 split. No page shell or site container. */
 
-.facts {
+.split {
   display: grid;
-  grid-template-columns: max-content minmax(0, 1fr);
-  gap: 0 24px;
-  margin: 24px 0 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  min-height: 100vh;
+  min-height: 100svh;
 }
 
-.facts dt {
-  color: var(--code-muted);
+/* ---------- left: blue half ---------- */
+
+.blue {
+  /* Homepage blue theme, scoped to this half. The reused Nav and mobile
+     overlay are children, so they pick these up too. */
+  --bg: #1f3fe0;
+  --ink-900: #fafafa;
+  --ink-500: #c3ccff;
+  --ink-400: #9faeff;
+  --guide: #5a73ec;
+  --line: #3654e6;
+  --display-fs: clamp(96px, 11.5vw, 168px);
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+  padding: 32px 48px 48px;
+  background: #1f3fe0;
+  color: #fafafa;
 }
 
-.facts dd {
+/* Decorative full-height rule at 62% of the half. */
+.blue::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 62%;
+  width: 1px;
+  background: #3654e6;
+  pointer-events: none;
+}
+
+/* The homepage Nav is menu-only here, but sits inside this half rather than
+   a page-wide container: a 40px bar at the 32px/48px padding. */
+.blue :global(.site-container) {
+  width: auto;
   margin: 0;
-  color: var(--code-text);
 }
 
-/* Links inside dark panels: --code-text with a 1px solid underline. */
-.termLink {
-  color: var(--code-text);
-  text-decoration: none;
-  border-bottom: 1px solid var(--code-text);
-  padding-bottom: 1px;
+.blue :global(header > div) {
+  height: 40px;
 }
 
-.termLink:focus-visible {
-  outline-color: var(--code-text);
+.blue :global(header button) {
+  margin-right: 0;
 }
 
-@media (max-width: 480px) {
-  .facts {
+/* The homepage overlay starts below its full-width header. Here the header
+   belongs to the left half only, so start at the top edge instead and inset
+   its contents to the same 48px as the blue half. */
+.blue :global(header [id]) {
+  top: 0 !important;
+}
+
+.blue :global(header [id] > div) {
+  padding: 48px;
+}
+
+.hero {
+  position: relative;
+  z-index: 2;
+  margin-top: auto;
+}
+
+.heading {
+  margin: 0;
+  font: inherit;
+}
+
+.tagline {
+  margin-top: 32px;
+  font-size: 22px;
+  line-height: 1.5;
+  color: #e6eaff;
+}
+
+/* ---------- right: light half ---------- */
+
+.light {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 32px 48px 0;
+  background: #fafafa;
+}
+
+.links {
+  display: flex;
+  gap: 24px;
+  justify-content: flex-end;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 14px;
+  line-height: 40px;
+  color: #6f6f78;
+}
+
+.links a:hover,
+.current {
+  color: #111113;
+}
+
+.center {
+  margin: auto 0;
+  padding: 72px 0;
+}
+
+.body {
+  font-size: 18px;
+  line-height: 1.65;
+  color: #2d2d32;
+  max-width: 40ch;
+}
+
+/* Solid underline at this size, like the homepage's burned toast link. */
+.email {
+  display: inline-block;
+  margin-top: 32px;
+  font-family: var(--font-geist), sans-serif;
+  font-weight: 600;
+  font-size: clamp(44px, 4.6vw, 72px);
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  color: #111113;
+  text-decoration: underline solid #111113;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 8px;
+  overflow-wrap: anywhere;
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 16px;
+  border-top: 1px solid #e4e4e7;
+  padding: 24px 0;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #9a9aa3;
+}
+
+.flags {
+  font-size: 12px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* ---------- small screens ---------- */
+
+@media (max-width: 859.98px) {
+  .split {
     grid-template-columns: minmax(0, 1fr);
   }
-  .facts dd + dt {
-    margin-top: 8px;
+
+  .blue {
+    min-height: 64vh;
+    min-height: 64svh;
+    padding: 24px;
+  }
+
+  .blue::before {
+    display: none;
+  }
+
+  /* GlyphTitle's guide labels are decorative and unreadable at this size. */
+  .blue [data-label] {
+    display: none;
+  }
+
+  .blue :global(header [id] > div) {
+    padding: 24px;
+  }
+
+  .light {
+    min-height: 0;
+    padding: 48px 24px 0;
+  }
+
+  .links {
+    display: none;
+  }
+
+  .email {
+    font-size: clamp(30px, 8vw, 44px);
   }
 }
