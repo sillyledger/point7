@@ -104,34 +104,36 @@ export default function Home() {
             </div>
           </section>
 
-          <section className={`site-container ${styles.row}`} aria-label="Point 7">
-            {cells.map((cell) => {
-              const inner = (
-                <>
-                  <span className={styles.arrow} aria-hidden="true">
-                    <ArrowUpRight />
-                  </span>
-                  <span className={styles.snippet} aria-hidden="true">
-                    {cell.snippet.map((line, i) => (
-                      <span key={i} className={styles.snippetLine}>
-                        {line}
-                      </span>
-                    ))}
-                  </span>
-                  <span className={styles.name}>{cell.name}</span>
-                  <span className={styles.command}>{cell.command}</span>
-                </>
-              );
-              return cell.href ? (
-                <Link key={cell.name} className={styles.cell} href={cell.href}>
-                  {inner}
-                </Link>
-              ) : (
-                <div key={cell.name} id={cell.name} className={styles.cell}>
-                  {inner}
-                </div>
-              );
-            })}
+          <section className={styles.rowSection} aria-label="Point 7">
+            <div className={`site-container ${styles.row}`}>
+              {cells.map((cell) => {
+                const inner = (
+                  <>
+                    <span className={styles.arrow} aria-hidden="true">
+                      <ArrowUpRight />
+                    </span>
+                    <span className={styles.snippet} aria-hidden="true">
+                      {cell.snippet.map((line, i) => (
+                        <span key={i} className={styles.snippetLine}>
+                          {line}
+                        </span>
+                      ))}
+                    </span>
+                    <span className={styles.name}>{cell.name}</span>
+                    <span className={styles.command}>{cell.command}</span>
+                  </>
+                );
+                return cell.href ? (
+                  <Link key={cell.name} className={styles.cell} href={cell.href}>
+                    {inner}
+                  </Link>
+                ) : (
+                  <div key={cell.name} id={cell.name} className={styles.cell}>
+                    {inner}
+                  </div>
+                );
+              })}
+            </div>
           </section>
         </div>
       </main>
@@ -161,7 +163,9 @@ export default function Home() {
 
           <div className={styles.footerBottom}>
             <span>© 2026 Point 7 · point7.be</span>
-            <span>TAICHUNG · LONDON</span>
+            <span className={styles.footerPlaces}>
+              🇧🇪 🇬🇧 🇹🇼 TAICHUNG · LONDON
+            </span>
           </div>
         </div>
       </footer>

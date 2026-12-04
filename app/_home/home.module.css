@@ -155,17 +155,21 @@ html:has(.home) body {
 }
 
 /* ---------- The row of four ----------
-   Four equal cards inside the shared container. One hairline above the row
-   separates it from the hero; the footer's top hairline separates it below. */
+   Full-bleed hairlines above and below; four equal cards stay centred in
+   the shared container. */
 
-.row {
+.rowSection {
   position: relative;
   z-index: 2;
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
   /* Pinned to the bottom of .hero; at least 6vh under the tagline. */
   margin-top: auto;
   border-top: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
 .cell {
@@ -279,12 +283,11 @@ html:has(.home) body {
 }
 
 /* ---------- Footer ----------
-   Two columns begin on the site's rule-1 and rule-2 lines. */
+   Left column starts on the container edge; // site starts on rule-2. */
 
 .footer {
   position: relative;
   z-index: 2;
-  border-top: 1px solid var(--hairline);
   font-family: var(--font-geist-mono), monospace;
   font-size: 13px;
   line-height: 1.55;
@@ -304,7 +307,7 @@ html:has(.home) body {
 }
 
 .footerAbout {
-  grid-column: 2;
+  grid-column: 1;
   padding-right: 24px;
 }
 
@@ -349,6 +352,12 @@ html:has(.home) body {
   margin-top: 48px;
   padding-top: 24px;
   border-top: 1px solid var(--hairline);
+}
+
+.footerPlaces {
+  font-size: 12px;
+  text-transform: uppercase;
+  white-space: nowrap;
 }
 
 /* ---------- Small screens ---------- */
