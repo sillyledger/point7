@@ -5,7 +5,7 @@ import { MobileMenu } from "@/components/MobileMenu";
 
 const links = [
   { key: "about", href: "/about", label: "about" },
-  { key: "studio", href: "/studio", label: "studio" },
+  { key: "builds", href: "/builds", label: "builds" },
   { key: "media", href: "/media", label: "media" },
   { key: "absurd", href: "/absurd", label: "absurd" },
   { key: "contact", href: "/contact", label: "contact" },

@@ -30,13 +30,13 @@ const cells: {
   snippet: ReactNode[];
 }[] = [
   {
-    name: "studio",
-    command: "> open.studio()",
-    href: "/studio",
+    name: "builds",
+    command: "> list.builds()",
+    href: "/builds",
     snippet: [
-      "$ mkdir point7",
-      "$ point7 init --studio",
-      <C key="c">✓ workspace ready</C>,
+      "$ ls -la ./builds",
+      "$ point7 status --all",
+      <C key="c">✓︎ built &amp; owned</C>,
     ],
   },
   {
