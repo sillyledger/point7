@@ -1,0 +1,391 @@
+/* /media/podcasts — the shows as spines standing on a shelf. */
+
+.page {
+  --bg: #f6f6f4;
+  --blue: #1d3df2;
+  --edge: calc((100vw - var(--container)) / 2);
+  background: var(--bg);
+}
+
+/* The rules only run behind the hero; below it the shelf draws its own
+   column separators. */
+.top {
+  position: relative;
+  z-index: 2;
+}
+
+.hero {
+  position: relative;
+  padding: 22px 0 30px;
+}
+
+.heading {
+  margin: 0;
+  font: inherit;
+  line-height: 0;
+  /* Long word: size it against the container so it never overflows. */
+  --display-fs: min(calc(var(--container) / 6.4), 15.5vh);
+}
+
+.lead {
+  max-width: 44ch;
+  margin: 22px 0 0 auto;
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--ink-600);
+  text-align: left;
+  text-wrap: pretty;
+}
+
+/* ---------- the shelf ---------- */
+
+.shelf {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 300px;
+  border-top: 1px solid var(--line);
+}
+
+.grid {
+  display: grid;
+  flex: 1;
+  /* Four equal spines, then the exception as a thicker volume. */
+  grid-template-columns: repeat(4, minmax(0, 1fr)) 1.34fr;
+  align-items: stretch;
+}
+
+.spine {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 0 24px;
+  color: var(--ink-600);
+  text-decoration: none;
+  transition: background-color 0.3s ease;
+}
+
+.spine + .spine {
+  border-left: 1px solid var(--line-soft);
+}
+
+.spine:hover {
+  background: rgba(29, 61, 242, 0.04);
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px 0 0;
+}
+
+.meter {
+  display: flex;
+  gap: 5px;
+}
+
+.meter i {
+  display: block;
+  width: 13px;
+  height: 2px;
+  background: rgba(17, 17, 17, 0.14);
+  transition: background-color 0.25s ease;
+}
+
+.meter i.on {
+  background: var(--ink-900);
+}
+
+.level {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--ink-500);
+  transition: color 0.25s ease;
+}
+
+/* The name stands on the floor line, with a little air beneath it. */
+.body {
+  display: flex;
+  flex: 1;
+  align-items: flex-end;
+  min-height: 0;
+  padding: 20px 0 14px;
+}
+
+.name {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  font-family: var(--font-geist), sans-serif;
+  font-size: clamp(30px, min(3.7vw, 5.4vh), 52px);
+  font-weight: 600;
+  line-height: 0.94;
+  letter-spacing: -0.035em;
+  color: var(--ink-900);
+  white-space: nowrap;
+  transition: color 0.25s ease;
+}
+
+/* Only shown once the spines lie down. */
+.desc {
+  display: none;
+}
+
+.foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 0 14px;
+  /* Heavier than a hairline: this is the shelf edge itself. */
+  border-top: 1px solid rgba(17, 17, 17, 0.28);
+}
+
+.tag {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--ink-400);
+  transition: color 0.25s ease;
+}
+
+.arrow {
+  display: block;
+  color: var(--ink-400);
+  transition: transform 0.25s ease, color 0.2s ease;
+}
+
+.spine:hover .name,
+.spine:hover .level {
+  color: var(--blue);
+}
+
+.spine:hover .meter i.on {
+  background: var(--blue);
+}
+
+.spine:hover .tag {
+  color: var(--ink-600);
+}
+
+.spine:hover .arrow {
+  transform: translate(2px, -2px);
+  color: var(--blue);
+}
+
+/* ---------- the exception ---------- */
+
+.exception {
+  background: var(--blue);
+  color: #ffffff;
+}
+
+.exception .name,
+.exception .tag,
+.exception .arrow {
+  color: #ffffff;
+}
+
+.exception .level {
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.exception .meter i {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.exception .foot {
+  border-top-color: rgba(255, 255, 255, 0.28);
+}
+
+.exception:hover {
+  background: var(--blue);
+}
+
+.exception:hover .name,
+.exception:hover .tag,
+.exception:hover .arrow {
+  color: #ffffff;
+}
+
+/* ---------- caption ---------- */
+
+.caption {
+  border-top: 1px solid var(--line);
+}
+
+.captionInner {
+  display: grid;
+  grid-template-columns: var(--rule-1) minmax(0, 1fr);
+  align-items: baseline;
+  gap: 16px;
+  padding: 14px 0 16px;
+}
+
+.captionMeta {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--ink-400);
+}
+
+.captionText {
+  max-width: 62ch;
+  margin: 0;
+  padding-left: var(--gutter);
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--ink-600);
+  text-align: left;
+  /* Reserve two lines so hovering never reflows the shelf. */
+  min-height: 3em;
+}
+
+/* ---------- narrow desktops ---------- */
+
+/* Five columns still fit, but the spines need tighter edges for the tags. */
+@media (min-width: 860px) and (max-width: 1200px) {
+  .spine {
+    padding: 0 16px;
+  }
+
+  .foot {
+    gap: 8px;
+  }
+
+  .tag {
+    font-size: 10px;
+    letter-spacing: 0.04em;
+  }
+}
+
+/* ---------- short laptops ---------- */
+
+@media (min-width: 860px) and (max-height: 860px) {
+  .hero {
+    padding: 14px 0 22px;
+  }
+
+  .lead {
+    margin-top: 16px;
+    font-size: 17px;
+  }
+
+  .name {
+    font-size: clamp(28px, min(3.7vw, 5vh), 48px);
+  }
+}
+
+/* ---------- stacked ---------- */
+
+@media (max-width: 859.98px) {
+  .hero {
+    padding: 20px 0 26px;
+  }
+
+  .lead {
+    max-width: none;
+    margin: 18px 0 0;
+    font-size: 17px;
+  }
+
+  .shelf {
+    min-height: 0;
+  }
+
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .spine {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    padding: 18px 0 20px;
+    border-top: 1px solid var(--line);
+  }
+
+  .spine + .spine {
+    border-left: 0;
+  }
+
+  .spine:first-child {
+    border-top: 0;
+  }
+
+  .head {
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    margin-bottom: 12px;
+    padding: 0;
+  }
+
+  .body {
+    display: block;
+    flex: 0 0 100%;
+    padding: 0;
+  }
+
+  .name {
+    writing-mode: horizontal-tb;
+    font-size: clamp(30px, 9vw, 44px);
+    line-height: 1;
+    white-space: normal;
+  }
+
+  .desc {
+    display: block;
+    max-width: 46ch;
+    margin-top: 10px;
+    font-size: 16px;
+    line-height: 1.55;
+    color: var(--ink-600);
+  }
+
+  .foot {
+    width: 100%;
+    padding: 12px 0 0;
+    border-top: 0;
+  }
+
+  /* The exception bleeds to the screen edges, out of the container. */
+  .exception {
+    position: relative;
+    padding: 18px 0 20px;
+    background: transparent;
+  }
+
+  .exception::before {
+    content: "";
+    position: absolute;
+    inset: 0 calc(var(--edge) * -1);
+    background: var(--blue);
+    z-index: -1;
+  }
+
+  .captionInner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .captionText {
+    padding-left: 0;
+    font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spine,
+  .name,
+  .level,
+  .tag,
+  .arrow,
+  .meter i {
+    transition: none;
+  }
+}
