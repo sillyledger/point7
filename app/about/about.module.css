@@ -131,6 +131,11 @@
 
 /* ---------- route ---------- */
 
+.routeSection {
+  padding: 48px 0;
+  border-top: 1px solid var(--paper-line);
+}
+
 .routeStrip,
 .elsewhereGrid {
   display: grid;
@@ -144,15 +149,17 @@
 }
 
 .routeStrip {
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-right: 1px solid var(--paper-line);
+  border-left: 1px solid var(--paper-line);
 }
 
 .stop {
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  min-height: 200px;
-  padding: 32px;
+  min-height: 140px;
+  padding: 20px;
   background: #f6f6f4;
   color: var(--ink-900);
 }
@@ -164,7 +171,7 @@
 
 .stopLabel {
   font-family: var(--font-geist-mono), monospace;
-  font-size: 12px;
+  font-size: 11px;
   line-height: 1.5;
   letter-spacing: 0.02em;
   color: var(--ink-500);
@@ -175,14 +182,14 @@
 }
 
 .city {
-  margin: 12px 0 4px;
-  font-size: clamp(24px, 2.2vw, 32px);
+  margin: 8px 0 2px;
+  font-size: clamp(20px, 1.8vw, 26px);
   line-height: 1.1;
   letter-spacing: -0.03em;
 }
 
 .country {
-  font-size: 14px;
+  font-size: 13px;
   line-height: 1.5;
   color: var(--ink-500);
 }
@@ -274,24 +281,8 @@
   color: #ffffff;
 }
 
-.leadTile .tileSub {
-  color: #c3ccff;
-}
-
 .leadTile .arrow {
   color: #ffffff;
-}
-
-.tileSub {
-  display: block;
-  margin-top: 4px;
-  font-size: 14px;
-  line-height: 1.5;
-  color: var(--ink-500);
-}
-
-.tile:hover .tileSub {
-  color: #e6eaff;
 }
 
 .arrow {
@@ -341,7 +332,7 @@
   }
 
   .routeStrip {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .elsewhereGrid {

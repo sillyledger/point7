@@ -130,12 +130,12 @@ const route = [
 ];
 
 const elsewhere = [
-  { name: "pieterborremans.com", sub: "writing and the blog", href: "https://pieterborremans.com" },
-  { name: "pieter.tw", sub: "life in Taiwan", href: "https://pieter.tw" },
-  { name: "indiehacker.blog", sub: "notes on building alone", href: "https://www.indiehacker.blog" },
-  { name: "F6S", sub: "founder profile", href: "https://www.f6s.com/member/pieterborremans" },
-  { name: "BENCHMARK Podcast", sub: "on Spotify", href: "https://open.spotify.com/show/765k4LuyZrS2sYEkXHOZ47" },
-  { name: "LinkedIn", sub: "pieter-borremans", href: "https://www.linkedin.com/in/pieter-borremans/" },
+  { name: "personal blog", href: "https://pieterborremans.com" },
+  { name: "my life in taiwan", href: "https://pieter.tw" },
+  { name: "notes on building alone", href: "https://www.indiehacker.blog" },
+  { name: "F6S", href: "https://www.f6s.com/member/pieterborremans" },
+  { name: "BENCHMARK Podcast", href: "https://open.spotify.com/show/765k4LuyZrS2sYEkXHOZ47" },
+  { name: "LinkedIn", href: "https://www.linkedin.com/in/pieter-borremans/" },
 ];
 
 export default function AboutPage() {
@@ -207,10 +207,7 @@ export default function AboutPage() {
           </div>
         </section>
 
-        <section className={styles.fullSection}>
-          <div className="site-container">
-            <h2 className="h2">Route</h2>
-          </div>
+        <section className={`site-container ${styles.routeSection}`}>
           <ol className={styles.routeStrip}>
             {route.map((stop) => (
               <li
@@ -268,13 +265,8 @@ export default function AboutPage() {
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    <span>
-                      <span className={`h3 ${styles.tileName}`}>
-                        {item.name}
-                      </span>
-                      <span className={`${plex.className} ${styles.tileSub}`}>
-                        {item.sub}
-                      </span>
+                    <span className={`h3 ${styles.tileName}`}>
+                      {item.name}
                     </span>
                     <span className={styles.arrow} aria-hidden="true">
                       <ArrowUpRight size={i === 0 ? 28 : 20} />
