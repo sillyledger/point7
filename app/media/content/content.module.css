@@ -94,8 +94,9 @@
   --panel-line: var(--line);
 }
 
+/* The focused panel is the blue one, so the ring has to be white. */
 .panel:focus-visible {
-  outline: 2px solid var(--blue);
+  outline: 2px solid #ffffff;
   outline-offset: -2px;
 }
 

@@ -1,0 +1,283 @@
+/* /builds — the /media/content triptych with the colours reversed: the field
+   is Point 7 blue and the light is paper. */
+
+.page {
+  --bg: #1d3df2;
+  --blue: #1d3df2;
+  --paper: #f6f6f4;
+
+  /* Inverted ink. Everything the field draws reads from these, so the Nav,
+     the footer and the specimen all flip with the page. */
+  --ink-900: #ffffff;
+  --ink-600: #dbe1ff;
+  --ink-500: #d5dcff;
+  --ink-400: #c3ccff;
+
+  --line: rgba(255, 255, 255, 0.25);
+  --line-soft: rgba(255, 255, 255, 0.14);
+  --hairline: rgba(255, 255, 255, 0.25);
+  --footer-line: var(--hairline);
+  --guide: rgba(255, 255, 255, 0.18);
+
+  background: var(--bg);
+  color: var(--ink-600);
+}
+
+/* The rules only run behind the hero; the panels draw their own edges. */
+.top {
+  position: relative;
+  z-index: 2;
+}
+
+.hero {
+  position: relative;
+  padding: 22px 0 30px;
+}
+
+.heading {
+  margin: 0;
+  font: inherit;
+  line-height: 0;
+  /* "builds" is a short word: it needs a larger size than "content" to
+     carry the same mass. */
+  --display-fs: min(calc(var(--container) / 5.6), 20vh);
+}
+
+.lead {
+  max-width: 44ch;
+  margin: 22px 0 0 auto;
+  font-size: 18px;
+  line-height: 1.55;
+  color: #e6eaff;
+  text-align: left;
+  text-wrap: pretty;
+}
+
+/* ---------- the three products ---------- */
+
+.field {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex: 1;
+  /* Tall enough that the gap between name and description is the point. */
+  min-height: min(53vh, 530px);
+  border-top: 1px solid var(--line);
+}
+
+.panels {
+  display: grid;
+  /* Unequal widths: the lead product carries the page. */
+  grid-template-columns: 44fr 32fr 24fr;
+}
+
+/* On blue the light inverts: one panel is paper, the rest are the field. */
+.panel {
+  --panel-bg: transparent;
+  --panel-name: #ffffff;
+  --panel-body: #dbe1ff;
+  --panel-meta: #d5dcff;
+  --panel-line: rgba(255, 255, 255, 0.25);
+
+  display: flex;
+  flex-direction: column;
+  padding: 26px 24px 24px;
+  background: var(--panel-bg);
+  color: var(--panel-body);
+  text-decoration: none;
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+.panel + .panel {
+  border-left: 1px solid var(--panel-line);
+}
+
+/* The lead product is paper by default; hovering or focusing any panel
+   moves the light. */
+.main,
+.panel:hover,
+.panel:focus-visible {
+  --panel-bg: var(--paper);
+  --panel-name: #111113;
+  --panel-body: #2d2d32;
+  --panel-meta: #6f6f78;
+  --panel-line: rgba(17, 17, 17, 0.12);
+}
+
+/* Once the pointer is on the grid, only the hovered panel stays lit. */
+.panels:has(.panel:hover) .panel:not(:hover),
+.panels:has(.panel:focus-visible) .panel:not(:focus-visible) {
+  --panel-bg: transparent;
+  --panel-name: #ffffff;
+  --panel-body: #dbe1ff;
+  --panel-meta: #d5dcff;
+  --panel-line: rgba(255, 255, 255, 0.25);
+}
+
+/* The focused panel is the paper one, so the ring has to be blue. */
+.panel:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: -4px;
+}
+
+.name {
+  display: block;
+  font-family: var(--font-geist), sans-serif;
+  font-weight: 600;
+  font-size: clamp(48px, 6.2vw, 88px);
+  line-height: 0.96;
+  letter-spacing: -0.05em;
+  color: var(--panel-name);
+  transition: color 0.35s ease;
+}
+
+.panel:nth-child(2) .name {
+  font-size: clamp(30px, 3.9vw, 56px);
+}
+
+.panel:nth-child(3) .name {
+  font-size: clamp(28px, 3.3vw, 46px);
+}
+
+/* The void is the design: names up here, everything else on the floor. */
+.void {
+  flex: 1;
+  min-height: 60px;
+}
+
+.desc {
+  display: block;
+  max-width: 34ch;
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.55;
+  color: var(--panel-body);
+  text-align: left;
+  text-wrap: pretty;
+  transition: color 0.35s ease;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 20px;
+  padding-top: 12px;
+  border-top: 1px solid var(--panel-line);
+  transition: border-color 0.35s ease;
+}
+
+.domain {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--panel-meta);
+  overflow-wrap: anywhere;
+  transition: color 0.35s ease;
+}
+
+.arrow {
+  display: block;
+  flex: none;
+  color: var(--panel-meta);
+  transition: transform 0.25s ease, color 0.35s ease;
+}
+
+.panel:hover .arrow {
+  transform: translate(3px, -3px);
+}
+
+/* ---------- short laptops ---------- */
+
+/* Tighten the hero so the field still ends at the fold on a 1280x800. */
+@media (min-width: 860px) and (max-height: 860px) {
+  .hero {
+    padding: 14px 0 20px;
+  }
+
+  .heading {
+    --display-fs: min(calc(var(--container) / 5.6), 16vh);
+  }
+
+  .lead {
+    margin-top: 16px;
+    font-size: 17px;
+  }
+
+  .field {
+    min-height: min(57vh, 500px);
+  }
+}
+
+/* ---------- stacked ---------- */
+
+@media (max-width: 859.98px) {
+  .hero {
+    padding: 20px 0 26px;
+  }
+
+  .lead {
+    max-width: none;
+    margin: 18px 0 0;
+    font-size: 17px;
+  }
+
+  .field {
+    min-height: 0;
+  }
+
+  .panels {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .panel {
+    padding: 22px 0 24px;
+    border-top: 1px solid var(--line);
+  }
+
+  .panel + .panel {
+    border-left: 0;
+  }
+
+  .panel:first-child {
+    border-top: 0;
+  }
+
+  .name,
+  .panel:nth-child(2) .name,
+  .panel:nth-child(3) .name {
+    font-size: clamp(36px, 11vw, 56px);
+  }
+
+  .void {
+    display: none;
+  }
+
+  .desc {
+    max-width: 46ch;
+    margin-top: 12px;
+    font-size: 16px;
+  }
+
+  .meta {
+    margin-top: 16px;
+  }
+
+  /* The paper panel bleeds to the screen edges. */
+  .main {
+    padding: 22px calc((100vw - var(--container)) / 2) 24px;
+    margin-inline: calc((var(--container) - 100vw) / 2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel,
+  .name,
+  .desc,
+  .meta,
+  .domain,
+  .arrow {
+    transition: none;
+  }
+}
