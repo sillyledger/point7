@@ -22,11 +22,14 @@
 }
 
 .tagline {
-  margin-top: 24px;
+  /* Sits in the right-hand column, lines flush to a shared left edge. */
+  width: fit-content;
+  max-width: 100%;
+  margin: 24px 0 0 auto;
   font-size: 22px;
   line-height: 1.5;
   color: #2d2d32;
-  text-align: right;
+  text-align: left;
 }
 
 @media (min-width: 860px) {

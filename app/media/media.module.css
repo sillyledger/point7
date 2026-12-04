@@ -37,7 +37,9 @@
   font-size: 22px;
   line-height: 1.5;
   color: #e6eaff;
-  text-align: right;
+  /* The block stays anchored to the right column, but the lines share a
+     common left edge instead of a ragged one. */
+  text-align: left;
 }
 
 /* ---------- two unboxed sections ---------- */

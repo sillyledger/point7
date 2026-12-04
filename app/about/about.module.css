@@ -45,7 +45,8 @@
   font-size: 22px;
   line-height: 1.5;
   color: #2d2d32;
-  text-align: right;
+  /* Right-hand block, left-aligned lines. */
+  text-align: left;
 }
 
 /* ---------- shared section scaffolding ---------- */
