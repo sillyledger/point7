@@ -60,7 +60,7 @@ export default function AbsurdPage() {
           </h1>
           <p className={`${plex.className} ${styles.tagline}`}>
             <span>Projects that don&apos;t fit a pitch deck.</span>{" "}
-            <span>No sane person would approve them. They exist anyway.</span>
+            <span>No sane person would approve them.</span>
           </p>
         </section>
 
