@@ -12,6 +12,7 @@
   --line: #3654E6; /* footer borders */
   --line-soft: #3654E6; /* the two rules */
   --guide: #5A73EC;
+  --hairline: rgba(255, 255, 255, 0.25);
 }
 
 /* No light strip on overscroll while this page is mounted. */
@@ -28,7 +29,6 @@ html:has(.home) body {
   flex-direction: column;
   min-height: calc(100vh - 96px);
   min-height: calc(100svh - 96px);
-  margin-bottom: 16vh;
 }
 
 /* ---------- POINT 7 ----------
@@ -155,23 +155,17 @@ html:has(.home) body {
 }
 
 /* ---------- The row of four ----------
-   Full viewport width. The dividers fall on rule-1, halfway, and rule-2:
-   side = (row - container) / 2, columns side + 0.310293c, 0.209713c,
-   0.209713c, 0.270281c + side. */
+   Four equal cards inside the shared container. One hairline above the row
+   separates it from the hero; the footer's top hairline separates it below. */
 
 .row {
   position: relative;
   z-index: 2;
   display: grid;
-  grid-template-columns:
-    calc((100% - var(--container)) / 2 + var(--container) * 0.310293)
-    calc(var(--container) * 0.209713)
-    calc(var(--container) * 0.209713)
-    minmax(0, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   /* Pinned to the bottom of .hero; at least 6vh under the tagline. */
   margin-top: auto;
-  border-top: 2px solid #FAFAFA;
-  border-bottom: 2px solid #FAFAFA;
+  border-top: 1px solid var(--hairline);
 }
 
 .cell {
@@ -181,7 +175,7 @@ html:has(.home) body {
   justify-content: flex-end;
   min-width: 0;
   min-height: 24vh;
-  padding: 20px 24px 22px;
+  padding: 28px;
   color: #FAFAFA;
   text-decoration: none;
   transition:
@@ -189,14 +183,7 @@ html:has(.home) body {
     color 0.2s ease;
 }
 
-/* Grid-item padding resolves against the cell's own width, so this is the
-   side margin: the text starts on the container edge. */
-.cell:first-child {
-  padding-left: calc(100% - var(--container) * 0.310293);
-}
-
-/* 1px divider centred on the cell boundary, as the rules are centred on
-   their x. */
+/* 1px hairline centred on each cell boundary. */
 .cell + .cell::before {
   content: "";
   position: absolute;
@@ -204,13 +191,13 @@ html:has(.home) body {
   bottom: 0;
   left: -0.5px;
   width: 1px;
-  background: #FAFAFA;
+  background: var(--hairline);
 }
 
 .arrow {
   position: absolute;
-  top: 20px;
-  right: 24px;
+  top: 28px;
+  right: 28px;
   font-family: var(--font-geist), sans-serif;
   font-size: 22px;
   line-height: 1;
@@ -291,6 +278,79 @@ html:has(.home) body {
   }
 }
 
+/* ---------- Footer ----------
+   Two columns begin on the site's rule-1 and rule-2 lines. */
+
+.footer {
+  position: relative;
+  z-index: 2;
+  border-top: 1px solid var(--hairline);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--ink-400);
+}
+
+.footerInner {
+  padding: 48px 0 24px;
+}
+
+.footerTop {
+  display: grid;
+  grid-template-columns:
+    var(--rule-1)
+    calc(var(--rule-2) - var(--rule-1))
+    minmax(0, 1fr);
+}
+
+.footerAbout {
+  grid-column: 2;
+  padding-right: 24px;
+}
+
+.footerMark {
+  display: inline-flex;
+  color: var(--ink-900);
+}
+
+.footerAbout p {
+  max-width: 40ch;
+  margin: 16px 0 0;
+}
+
+.footerSite {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  grid-column: 3;
+}
+
+.footerSite span {
+  color: var(--ink-500);
+}
+
+.footerSite a {
+  color: var(--ink-400);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.footerSite a:hover {
+  color: var(--ink-900);
+}
+
+.footerBottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 16px;
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 1px solid var(--hairline);
+}
+
 /* ---------- Small screens ---------- */
 
 @media (max-width: 760px) {
@@ -306,15 +366,13 @@ html:has(.home) body {
     font-size: 20px;
   }
 
-  /* 2 × 2 inside the viewport. */
+  /* 2 × 2 inside the container; the site rules are hidden here. */
   .row {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .cell,
-  .cell:first-child {
+  .cell {
     min-height: 180px;
-    padding-left: 5vw;
   }
 
   .cell + .cell::before {
@@ -326,7 +384,34 @@ html:has(.home) body {
   }
 
   .cell:nth-child(n + 3) {
-    border-top: 1px solid #FAFAFA;
+    border-top: 1px solid var(--hairline);
+  }
+
+  .footerTop {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .footerAbout,
+  .footerSite {
+    grid-column: 1;
+  }
+
+  .footerSite {
+    margin-top: 40px;
+  }
+}
+
+@media (max-width: 640px) {
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cell:nth-child(even)::before {
+    content: none;
+  }
+
+  .cell + .cell {
+    border-top: 1px solid var(--hairline);
   }
 }
 

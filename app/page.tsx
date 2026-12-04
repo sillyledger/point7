@@ -5,8 +5,8 @@ import { ArrowUpRight } from "@/components/ArrowUpRight";
 import { IBM_Plex_Sans } from "next/font/google";
 import styles from "./_home/home.module.css";
 import { PointSeven } from "./_home/PointSeven";
+import { Mark } from "@/components/Mark";
 import { Rule } from "@/components/Rule";
-import { Footer } from "@/components/Footer";
 import { Nav } from "@/components/Nav";
 
 // The blue theme's browser chrome colour; other pages keep the layout's.
@@ -104,7 +104,7 @@ export default function Home() {
             </div>
           </section>
 
-          <section className={styles.row} aria-label="Point 7">
+          <section className={`site-container ${styles.row}`} aria-label="Point 7">
             {cells.map((cell) => {
               const inner = (
                 <>
@@ -127,7 +127,7 @@ export default function Home() {
                   {inner}
                 </Link>
               ) : (
-                <div key={cell.name} className={styles.cell}>
+                <div key={cell.name} id={cell.name} className={styles.cell}>
                   {inner}
                 </div>
               );
@@ -136,7 +136,35 @@ export default function Home() {
         </div>
       </main>
 
-      <Footer />
+      <footer className={styles.footer}>
+        <div className={`site-container ${styles.footerInner}`}>
+          <div className={styles.footerTop}>
+            <div className={styles.footerAbout}>
+              <Link className={styles.footerMark} href="/" aria-label="Point 7 home">
+                <Mark size={32} />
+              </Link>
+              <p>
+                Independent software, educational media, and internet
+                experiments. Built from Taiwan with Belgian roots.
+              </p>
+            </div>
+
+            <nav className={styles.footerSite} aria-label="Footer">
+              <span>{"// site"}</span>
+              <Link href="/builds">builds</Link>
+              <Link href="/media/podcasts">podcasts</Link>
+              <Link href="/#docs">docs</Link>
+              <Link href="/absurd">absurd</Link>
+              <Link href="/contact">contact</Link>
+            </nav>
+          </div>
+
+          <div className={styles.footerBottom}>
+            <span>© 2026 Point 7 · point7.be</span>
+            <span>TAICHUNG · LONDON</span>
+          </div>
+        </div>
+      </footer>
     </div>
   );
 }
