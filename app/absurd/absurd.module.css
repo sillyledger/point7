@@ -1,65 +1,252 @@
-.card {
+/* /absurd — oversized type hero, then a full-viewport bento of projects. */
+
+/* ---------- hero ---------- */
+
+.hero {
+  /* Same scaling as the homepage POINT 7, from the shared container. */
+  --display-fs: min(calc(var(--container) / 3.05), 36vh);
+
+  position: relative;
+  z-index: 2;
+  padding: 24px 0 32px;
+}
+
+.heading {
+  margin: 0;
+  font: inherit;
+}
+
+.tagline {
+  margin-top: 24px;
+  font-size: 22px;
+  line-height: 1.5;
+  color: #2d2d32;
+  text-align: right;
+}
+
+@media (min-width: 860px) {
+  .tagline span {
+    display: block;
+    white-space: nowrap;
+  }
+}
+
+/* ---------- bento ---------- */
+
+.bento {
+  /* Distance from the viewport edge to the container's left edge. Used for
+     feature snippets and mobile tile padding, which must not resolve against
+     a tile's own width. */
+  --left-margin: calc((100vw - var(--container)) / 2);
+
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: calc(var(--left-margin) + var(--container) * 0.729719) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+  width: 100%;
+  min-height: min(560px, 62vh);
+  border-top: 2px solid #111113;
+  border-bottom: 2px solid #111113;
+}
+
+.tile {
+  position: relative;
   display: flex;
   flex-direction: column;
-  height: 100%;
+  justify-content: flex-end;
+  gap: 8px;
+  min-width: 0;
   padding: 24px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  color: var(--ink-900);
+  overflow: hidden;
+  background: #fafafa;
+  color: #111113;
   text-decoration: none;
-  transition: border-color 0.2s ease;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
 }
 
-.card:hover {
-  border-color: var(--ink-400);
+.tile:focus-visible {
+  outline: 2px solid #111113;
+  outline-offset: -4px;
 }
 
-/* Dark snippet, like the homepage code boxes. Token colours (text, comments,
-   strings) come from the shared Code component. */
+.feature {
+  grid-column: 1;
+  grid-row: 1 / 3;
+  padding: 24px 48px 24px var(--left-margin);
+  background: #1f3fe0;
+  color: #fafafa;
+}
+
+.side {
+  grid-column: 2;
+}
+
+.side + .side {
+  border-top: 2px solid #111113;
+}
+
+.arrow {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  display: block;
+}
+
+.feature .arrow {
+  top: 32px;
+  right: 32px;
+}
+
+/* ---------- code snippets ---------- */
+
 .snippet {
   margin: 0;
-  min-height: 120px;
-  padding: 16px 20px;
-  background: var(--code-bg);
-  border: 1px solid var(--code-line);
-  border-radius: var(--radius-inner);
+  padding: 12px 16px;
+  overflow: hidden;
+  background: #0b0d10;
+  border: 1px solid #22262d;
+  border-radius: 6px;
+  box-shadow: 0 12px 32px -18px rgba(17, 17, 19, 0.35);
   font-family: var(--font-geist-mono), monospace;
   font-size: 13px;
-  line-height: 1.75;
-  color: var(--code-text);
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
+  line-height: 1.7;
+  color: #e4e6ea;
+  white-space: pre;
 }
 
+.feature .snippet {
+  position: absolute;
+  top: 48px;
+  left: var(--left-margin);
+  transition: transform 0.3s ease;
+}
+
+.feature:hover .snippet {
+  transform: translateY(-4px);
+}
+
+.side .snippet {
+  position: absolute;
+  top: 24px;
+  right: 72px;
+  left: 24px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-12px);
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease;
+}
+
+.side:hover .snippet {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---------- tile copy ---------- */
+
 .name {
-  margin: 24px 0 0;
+  margin: 0;
+  font-family: var(--font-geist), sans-serif;
+  font-weight: 600;
+  font-size: clamp(32px, 3vw, 44px);
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  text-transform: lowercase;
+}
+
+.feature .name {
+  font-size: clamp(56px, 7vw, 104px);
+  line-height: 0.95;
+  letter-spacing: -0.05em;
 }
 
 .description {
-  flex: 1;
-  margin: 8px 0 0;
-}
-
-.meta {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 16px;
-  margin-top: 24px;
-}
-
-.details {
-  font-family: var(--font-geist-mono), monospace;
-  font-size: 12px;
+  margin: 0;
+  max-width: 32ch;
+  min-height: 3em;
+  font-size: 18px;
   line-height: 1.5;
-  letter-spacing: 0.02em;
-  color: var(--ink-900);
-  white-space: nowrap;
-  border-bottom: 1px solid transparent;
-  transition: border-color 0.2s ease;
+  color: #2d2d32;
 }
 
-.card:hover .details {
-  border-bottom-color: var(--ink-900);
+.feature .description {
+  max-width: 30ch;
+  min-height: 0;
+  font-size: 22px;
+  color: #e6eaff;
+}
+
+.domain {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #9a9aa3;
+}
+
+.feature .domain {
+  color: #c3ccff;
+}
+
+.side:hover {
+  background: #1f3fe0;
+  color: #fafafa;
+}
+
+.side:hover .description {
+  color: #e6eaff;
+}
+
+.side:hover .domain {
+  color: #c3ccff;
+}
+
+/* ---------- mobile ---------- */
+
+@media (max-width: 859.98px) {
+  .hero [data-label] {
+    display: none;
+  }
+
+  .tagline {
+    text-align: left;
+  }
+
+  .bento {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+  }
+
+  .tile {
+    padding-left: var(--left-margin);
+  }
+
+  .feature {
+    grid-column: 1;
+    grid-row: auto;
+    min-height: 420px;
+    padding-right: 24px;
+  }
+
+  .side {
+    grid-column: 1;
+    min-height: 240px;
+    border-left: 0;
+  }
+
+  .side .snippet {
+    right: 24px;
+    left: var(--left-margin);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile,
+  .feature .snippet,
+  .side .snippet {
+    transition: none;
+  }
 }

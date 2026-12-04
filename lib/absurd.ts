@@ -22,7 +22,7 @@ export const absurd: AbsurdProject[] = [
     slug: "sourtoast",
     name: "SourToast",
     description:
-      "A graveyard for my dead projects, and the exact moment each one gave up.",
+      "A graveyard for dead projects, and the exact moment each one gave up.",
     domain: "sourtoast.xyz",
     url: "https://sourtoast.xyz",
     code: [

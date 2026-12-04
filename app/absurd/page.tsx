@@ -1,51 +1,74 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import styles from "./absurd.module.css";
-import { absurd } from "@/lib/absurd";
+import { IBM_Plex_Sans } from "next/font/google";
+import { absurd, type AbsurdProject } from "@/lib/absurd";
 import { glyphs } from "@/lib/glyphs/absurd";
+import { ArrowUpRight } from "@/components/ArrowUpRight";
 import { Code } from "@/components/Code";
 import { Footer } from "@/components/Footer";
+import { GlyphTitle } from "@/components/GlyphTitle";
 import { Nav } from "@/components/Nav";
-import { PageHero } from "@/components/PageHero";
 import { Rule } from "@/components/Rule";
+import styles from "./absurd.module.css";
 
 export const metadata: Metadata = {
   title: "Absurd — Point7",
   description: "Ridiculous projects that don't fit a pitch deck.",
 };
 
+// The tagline face, as on the homepage. Loaded on this route only.
+const plex = IBM_Plex_Sans({ weight: "400", subsets: ["latin"] });
+
+function ProjectTile({
+  project,
+  feature = false,
+}: {
+  project: AbsurdProject;
+  feature?: boolean;
+}) {
+  return (
+    <Link
+      className={`${styles.tile} ${feature ? styles.feature : styles.side}`}
+      href={`/absurd/${project.slug}`}
+    >
+      <span className={styles.arrow} aria-hidden="true">
+        <ArrowUpRight size={feature ? 28 : 20} />
+      </span>
+      <Code lines={project.code} className={styles.snippet} />
+      <h2 className={styles.name}>{project.name}</h2>
+      <p className={`${plex.className} ${styles.description}`}>
+        {project.description}
+      </p>
+      <span className={styles.domain}>{project.domain}</span>
+    </Link>
+  );
+}
+
 export default function AbsurdPage() {
+  const [feature, ...sideProjects] = absurd;
+
   return (
     <div className="page-shell">
       <Rule />
       <Nav active="absurd" />
 
       <main className="page-main">
-        <PageHero
-          path="point7.be/absurd"
-          word="absurd"
-          glyphs={glyphs}
-          lead="The ridiculous things. Projects that don't fit a pitch deck, that no sane person would approve, and that are created for no reason."
-        />
+        <section className={`site-container ${styles.hero}`}>
+          <h1 className={styles.heading}>
+            <span className="sr-only">absurd</span>
+            <GlyphTitle glyphs={glyphs} decorative />
+          </h1>
+          <p className={`${plex.className} ${styles.tagline}`}>
+            <span>Projects that don&apos;t fit a pitch deck.</span>{" "}
+            <span>No sane person would approve them. They exist anyway.</span>
+          </p>
+        </section>
 
-        <section className="site-container section">
-          <ul className="card-grid">
-            {absurd.map((project) => (
-              <li key={project.slug}>
-                <Link href={`/absurd/${project.slug}`} className={styles.card}>
-                  <Code lines={project.code} className={styles.snippet} />
-                  <h3 className={`h3 ${styles.name}`}>{project.name}</h3>
-                  <p className={`small ${styles.description}`}>
-                    {project.description}
-                  </p>
-                  <span className={styles.meta}>
-                    <span className="label">{project.domain}</span>
-                    <span className={styles.details}>details →</span>
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
+        <section className={styles.bento} aria-label="Absurd projects">
+          <ProjectTile project={feature} feature />
+          {sideProjects.map((project) => (
+            <ProjectTile key={project.slug} project={project} />
+          ))}
         </section>
       </main>
 

@@ -2,11 +2,11 @@
  * The ↗ icon as a drawn line, not a character: iOS Safari renders "↗" as an
  * emoji tile. Takes the surrounding text colour.
  */
-export function ArrowUpRight() {
+export function ArrowUpRight({ size = 16 }: { size?: number }) {
   return (
     <svg
-      width={16}
-      height={16}
+      width={size}
+      height={size}
       viewBox="0 0 16 16"
       fill="none"
       stroke="currentColor"
