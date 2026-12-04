@@ -107,13 +107,15 @@
   transition: color 0.25s ease;
 }
 
-/* The name stands on the floor line, with a little air beneath it. */
+/* The name stands on the floor line, with a little air beneath it. The code
+   line runs up beside it, starting at the same floor. */
 .body {
   display: flex;
   flex: 1;
   align-items: flex-end;
   min-height: 0;
   padding: 20px 0 14px;
+  gap: 16px;
 }
 
 .name {
@@ -127,6 +129,27 @@
   color: var(--ink-900);
   white-space: nowrap;
   transition: color 0.25s ease;
+}
+
+/* The spine's code line: always visible, no hover needed. It sits beside the
+   name rather than under it, so the shelf reads sideways like a shelf does. */
+.code {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  color: var(--ink-400);
+  white-space: nowrap;
+  /* Lines up with the name's baseline. */
+  padding-bottom: 2px;
+  transition: color 0.25s ease;
+}
+
+/* The accented word names what the show actually is. */
+.code b {
+  font-weight: 500;
+  color: var(--blue);
 }
 
 /* Only shown once the spines lie down. */
@@ -163,6 +186,10 @@
   color: var(--blue);
 }
 
+.spine:hover .code {
+  color: var(--ink-600);
+}
+
 .spine:hover .meter i.on {
   background: var(--blue);
 }
@@ -193,6 +220,14 @@
   color: rgba(255, 255, 255, 0.62);
 }
 
+.exception .code {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.exception .code b {
+  color: #ffffff;
+}
+
 .exception .meter i {
   background: rgba(255, 255, 255, 0.28);
 }
@@ -207,7 +242,8 @@
 
 .exception:hover .name,
 .exception:hover .tag,
-.exception:hover .arrow {
+.exception:hover .arrow,
+.exception:hover .code {
   color: #ffffff;
 }
 
@@ -250,6 +286,15 @@
 @media (min-width: 860px) and (max-width: 1200px) {
   .spine {
     padding: 0 16px;
+  }
+
+  .body {
+    gap: 12px;
+  }
+
+  .code {
+    font-size: 10.5px;
+    letter-spacing: 0.05em;
   }
 
   .foot {
@@ -338,6 +383,20 @@
     white-space: normal;
   }
 
+  /* Lying down, the spine reads left to right: the code sits under the name. */
+  .body {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .code {
+    writing-mode: horizontal-tb;
+    padding-bottom: 0;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+  }
+
   .desc {
     display: block;
     max-width: 46ch;
@@ -385,6 +444,7 @@
   .level,
   .tag,
   .arrow,
+  .code,
   .meter i {
     transition: none;
   }
