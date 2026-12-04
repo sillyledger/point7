@@ -102,23 +102,17 @@
   outline-offset: -2px;
 }
 
+/* One size for all three names. The column widths already say which is the
+   lead; a second type size on top of that just muddies the page. */
 .name {
   display: block;
   font-family: var(--font-geist), sans-serif;
   font-weight: 600;
-  font-size: clamp(38px, 4.4vw, 64px);
+  font-size: clamp(34px, 3.9vw, 56px);
   line-height: 0.98;
   letter-spacing: -0.045em;
   color: var(--panel-name);
   transition: color 0.35s ease;
-}
-
-.panel:nth-child(2) .name {
-  font-size: clamp(32px, 3.5vw, 50px);
-}
-
-.panel:nth-child(3) .name {
-  font-size: clamp(30px, 3.2vw, 46px);
 }
 
 /* The void is the design: names up here, everything else on the floor. */
@@ -222,10 +216,8 @@
     border-top: 0;
   }
 
-  .name,
-  .panel:nth-child(2) .name,
-  .panel:nth-child(3) .name {
-    font-size: clamp(34px, 10vw, 52px);
+  .name {
+    font-size: clamp(34px, 10.5vw, 56px);
   }
 
   .void {
