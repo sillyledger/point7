@@ -5,10 +5,10 @@ import { absurd, type AbsurdProject } from "@/lib/absurd";
 import { glyphs } from "@/lib/glyphs/absurd";
 import { ArrowUpRight } from "@/components/ArrowUpRight";
 import { Code } from "@/components/Code";
-import { Footer } from "@/components/Footer";
 import { GlyphTitle } from "@/components/GlyphTitle";
 import { Nav } from "@/components/Nav";
 import { Rule } from "@/components/Rule";
+import { SiteFooter } from "@/components/SiteFooter";
 import styles from "./absurd.module.css";
 
 export const metadata: Metadata = {
@@ -48,7 +48,7 @@ export default function AbsurdPage() {
   const [feature, ...sideProjects] = absurd;
 
   return (
-    <div className="page-shell">
+    <div className={`page-shell ${styles.page}`}>
       <Rule />
       <Nav active="absurd" />
 
@@ -72,7 +72,7 @@ export default function AbsurdPage() {
         </section>
       </main>
 
-      <Footer />
+      <SiteFooter />
     </div>
   );
 }
