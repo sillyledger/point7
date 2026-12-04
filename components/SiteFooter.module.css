@@ -43,6 +43,8 @@
   align-items: flex-start;
   gap: 12px;
   grid-column: 3;
+  /* Keep the links clear of the rule-2 line at the column edge. */
+  padding-left: var(--gutter);
 }
 
 .site span {
@@ -88,6 +90,7 @@
 
   .site {
     margin-top: 40px;
+    padding-left: 0;
   }
 }
 
