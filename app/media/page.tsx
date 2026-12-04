@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { IBM_Plex_Sans } from "next/font/google";
 import { ArrowUpRight } from "@/components/ArrowUpRight";
-import type { ReactNode } from "react";
 import styles from "./media.module.css";
 import { glyphs } from "@/lib/glyphs/media";
-import { Footer } from "@/components/Footer";
+import { GlyphTitle } from "@/components/GlyphTitle";
 import { Nav } from "@/components/Nav";
-import { PageHero } from "@/components/PageHero";
 import { Rule } from "@/components/Rule";
+import { SiteFooter } from "@/components/SiteFooter";
 
 const SITE = "https://point7.be";
 const URL = `${SITE}/media`;
@@ -34,88 +34,47 @@ export const metadata: Metadata = {
   },
 };
 
-/* ---------- Data ---------- */
+// The editorial face for the lead and section copy.
+const plex = IBM_Plex_Sans({ weight: "400", subsets: ["latin"] });
+
+/* ---------- Data retained for the existing JSON-LD ---------- */
 
 type Item = {
   name: string;
   description: string;
-  /** Mono text on the right (domain or handle). */
-  meta: string;
   href: string;
 };
 
-type ContentItem = Item & { icon: ReactNode; blog?: boolean };
-
-const line = {
-  fill: "none",
-  stroke: "currentColor",
-  strokeWidth: 1.5,
-  strokeLinecap: "round" as const,
-  strokeLinejoin: "round" as const,
-};
-
-const icons = {
-  pen: <path {...line} d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4" />,
-  terminal: (
-    <>
-      <rect {...line} x="3" y="4" width="18" height="16" rx="2" />
-      <path {...line} d="M7 10l3 2-3 2M12.5 15H17" />
-    </>
-  ),
-  picture: (
-    <>
-      <rect {...line} x="3" y="5" width="18" height="14" rx="2" />
-      <circle {...line} cx="9" cy="10" r="1.5" />
-      <path {...line} d="M21 15.5l-5-4.5-8 8" />
-    </>
-  ),
-  video: (
-    <>
-      <rect {...line} x="3" y="5" width="18" height="14" rx="3" />
-      <path {...line} d="M10.5 9.5v5l4-2.5z" />
-    </>
-  ),
-  essay: <path {...line} d="M6 3h9l3 3v15H6zM9 10h6M9 14h6M9 18h3.5" />,
-};
+type ContentItem = Item & { blog?: boolean };
 
 const content: ContentItem[] = [
   {
     name: "pieterborremans.com",
     description: "Build log and the main blog",
-    meta: "pieterborremans.com",
     href: "https://pieterborremans.com",
-    icon: icons.pen,
     blog: true,
   },
   {
     name: "indiehacker.blog",
     description: "Reflections on building alone",
-    meta: "indiehacker.blog",
     href: "https://www.indiehacker.blog",
-    icon: icons.terminal,
     blog: true,
   },
   {
     name: "pieter.tw",
     description: "Life in Taiwan, mostly in pictures",
-    meta: "pieter.tw",
     href: "https://pieter.tw",
-    icon: icons.picture,
     blog: true,
   },
   {
     name: "YouTube",
     description: "Video versions of the shows and more",
-    meta: "@PieterBorremans",
     href: "https://www.youtube.com/@PieterBorremans",
-    icon: icons.video,
   },
   {
     name: "Medium",
     description: "Selected essays, republished",
-    meta: "@borremanspieter",
     href: "https://medium.com/@borremanspieter",
-    icon: icons.essay,
   },
 ];
 
@@ -127,7 +86,6 @@ const podcastGroups: { label: string; english: boolean; shows: Item[] }[] = [
       {
         name: "Echo Room",
         description: "One voice, no script. Business, life and whatever comes up.",
-        meta: "echoroom.xyz",
         href: "https://www.echoroom.xyz",
       },
     ],
@@ -139,31 +97,26 @@ const podcastGroups: { label: string; english: boolean; shows: Item[] }[] = [
       {
         name: "Study Brew",
         description: "Everyday stories at a slow pace, B1–B2",
-        meta: "studybrew.co",
         href: "https://studybrew.co",
       },
       {
         name: "Story Brew",
         description: "Bedtime stories for learners, B1–B2",
-        meta: "studybrew.co",
         href: "https://studybrew.co/stories/bedtime",
       },
       {
         name: "Story Valley",
         description: "Short stories for kids, A1–A2",
-        meta: "studybrew.co",
         href: "https://studybrew.co/stories/story-valley",
       },
       {
         name: "Good Morning with Pieter",
         description: "A few calm minutes to start the day, A2",
-        meta: "studybrew.co",
         href: "https://studybrew.co",
       },
       {
         name: "Things Worth Knowing",
         description: "One fact in two minutes, C1–C2",
-        meta: "studybrew.co",
         href: "https://studybrew.co",
       },
     ],
@@ -204,74 +157,11 @@ const jsonLd = {
   ],
 };
 
-/* ---------- Pieces ---------- */
-
-/** Seven bar heights from the show name (FNV-1a hash → xorshift), so each
- *  waveform is stable between builds but different per show. */
-function waveform(name: string) {
-  let h = 0x811c9dc5;
-  for (const ch of name) {
-    h ^= ch.codePointAt(0)!;
-    h = Math.imul(h, 0x01000193) >>> 0;
-  }
-  return Array.from({ length: 7 }, () => {
-    h ^= h << 13;
-    h ^= h >>> 17;
-    h ^= h << 5;
-    h >>>= 0;
-    return 5 + (h % 16); // 5–20 of a 22-unit box
-  });
-}
-
-function Waveform({ name }: { name: string }) {
-  const bars = waveform(name);
-  return (
-    <svg width="26" height="22" viewBox="0 0 26 22" aria-hidden="true">
-      {bars.map((height, i) => (
-        <rect
-          key={i}
-          x={i * 4}
-          y={(22 - height) / 2}
-          width="2"
-          height={height}
-          rx="1"
-          className={i === 3 ? styles.barMid : styles.bar}
-        />
-      ))}
-    </svg>
-  );
-}
-
-function Row({ item, icon }: { item: Item; icon: ReactNode }) {
-  return (
-    <li className={styles.item}>
-      <a
-        className={styles.rowLink}
-        href={item.href}
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        <span className={styles.icon}>{icon}</span>
-        <span className={styles.text}>
-          <span className={styles.name}>{item.name}</span>
-          <span className={`small ${styles.description}`}>{item.description}</span>
-        </span>
-        <span className={styles.meta}>
-          <span className={`label ${styles.domain}`}>{item.meta}</span>
-          <span className={styles.arrow} aria-hidden="true">
-            <ArrowUpRight />
-          </span>
-        </span>
-      </a>
-    </li>
-  );
-}
-
 /* ---------- Page ---------- */
 
 export default function MediaPage() {
   return (
-    <div className="page-shell">
+    <div className={`page-shell ${styles.page}`}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -282,73 +172,45 @@ export default function MediaPage() {
       <Nav active="media" />
 
       <main className="page-main">
-        <PageHero
-          path="point7.be/media"
-          word="media"
-          glyphs={glyphs}
-          title="Media: blogs and podcasts"
-          lead="The writing and the audio. Blogs I keep up, and podcasts I record myself, most of them stories for people learning English."
-        />
+        <section className={styles.hero}>
+          <div className={`site-container ${styles.heroInner}`}>
+            <h1 className={styles.heading}>
+              <span className="sr-only">Media: blogs and podcasts</span>
+              <GlyphTitle glyphs={glyphs} decorative />
+            </h1>
+            <p className={`${plex.className} ${styles.lead}`}>
+              The writing and the audio. Blogs I keep up, and podcasts I record
+              myself, most of them stories for people learning English.
+            </p>
+          </div>
+        </section>
 
-        <section className={`site-container section ${styles.overview}`}>
-          <article className={styles.panel} id="content">
-            <p className="label">/media/content</p>
-            <h2 className={`h2 ${styles.h2}`}>content</h2>
-            <p className={`small ${styles.lead}`}>
+        <section className={`site-container ${styles.sections}`}>
+          <Link className={styles.row} href="/media/content" id="content">
+            <span className={styles.title}>Content</span>
+            <span className={`${plex.className} ${styles.description}`}>
               Writing about building alone, life in Taiwan, and whatever
               I&apos;m working on that week.
-            </p>
-            <ul className={styles.list}>
-              {content.map((item) => (
-                <Row
-                  key={item.name}
-                  item={item}
-                  icon={
-                    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
-                      {item.icon}
-                    </svg>
-                  }
-                />
-              ))}
-            </ul>
-            <p className={`body ${styles.more}`}>
-              <Link className="link" href="/media/content">
-                all content →
-              </Link>
-            </p>
-          </article>
+            </span>
+            <span className={styles.arrow} aria-hidden="true">
+              <ArrowUpRight size={28} />
+            </span>
+          </Link>
 
-          <article className={styles.panel} id="podcasts">
-            <p className="label">/media/podcasts</p>
-            <h2 className={`h2 ${styles.h2}`}>podcasts</h2>
-            <p className={`small ${styles.lead}`}>
-              Recorded in Taichung, in my own voice. No AI voices on any of
-              them.
-            </p>
-            {podcastGroups.map((group) => (
-              <div key={group.label} className={styles.group}>
-                <h3 className={`label ${styles.groupLabel}`}>{group.label}</h3>
-                <ul className={styles.list}>
-                  {group.shows.map((show) => (
-                    <Row
-                      key={show.name}
-                      item={show}
-                      icon={<Waveform name={show.name} />}
-                    />
-                  ))}
-                </ul>
-              </div>
-            ))}
-            <p className={`body ${styles.more}`}>
-              <Link className="link" href="/media/podcasts">
-                all podcasts →
-              </Link>
-            </p>
-          </article>
+          <Link className={styles.row} href="/media/podcasts" id="podcasts">
+            <span className={styles.title}>Podcasts</span>
+            <span className={`${plex.className} ${styles.description}`}>
+              Mostly educational audio for English learners. BENCHMARK is the
+              exception.
+            </span>
+            <span className={styles.arrow} aria-hidden="true">
+              <ArrowUpRight size={28} />
+            </span>
+          </Link>
         </section>
       </main>
 
-      <Footer />
+      <SiteFooter />
     </div>
   );
 }

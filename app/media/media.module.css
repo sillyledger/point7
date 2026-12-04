@@ -1,171 +1,134 @@
-/* ---------- Overview: two bracket panels ---------- */
+/* /media — Point 7 Blue canvas, specimen hero, two unboxed editorial links. */
 
-.overview {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-  align-items: start;
+.page {
+  --bg: #1d3df2;
+  --ink-900: #fafafa;
+  --ink-500: #c3ccff;
+  --ink-400: #c3ccff;
+  --line-soft: rgba(255, 255, 255, 0.14);
+  --hairline: rgba(255, 255, 255, 0.25);
+  --footer-line: var(--hairline);
 }
 
-.panel {
+/* ---------- hero ---------- */
+
+.hero {
+  --guide: rgba(255, 255, 255, 0.14);
+  --ink-400: #9faeff;
+  --display-fs: min(calc(var(--container) / 2.65), 36vh);
+
   position: relative;
-  min-width: 0;
-  padding: 32px;
-  background: var(--surface);
-  border-radius: var(--radius);
+  z-index: 2;
+  padding: 24px 0 32px;
 }
 
-/* Square brackets: top, outer side and bottom, inner side open. */
-.panel::before,
-.panel::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 16px;
-  border: 1px solid var(--line);
-  pointer-events: none;
-  transition: border-color 0.2s ease;
+.heroInner {
+  position: relative;
 }
 
-.panel::before {
-  left: 0;
-  border-right: 0;
-  border-radius: var(--radius) 0 0 var(--radius);
-}
-
-.panel::after {
-  right: 0;
-  border-left: 0;
-  border-radius: 0 var(--radius) var(--radius) 0;
-}
-
-.panel:hover::before,
-.panel:hover::after {
-  border-color: var(--ink-900);
-}
-
-.h2 {
-  margin: 16px 0 8px;
+.heading {
+  margin: 0;
+  font: inherit;
 }
 
 .lead {
-  margin: 0;
+  max-width: 52ch;
+  margin: 24px 0 0 auto;
+  font-size: 22px;
+  line-height: 1.5;
+  color: #e6eaff;
+  text-align: right;
 }
 
-.group {
-  margin-top: 32px;
-}
+/* ---------- two unboxed sections ---------- */
 
-.groupLabel {
-  margin: 0 0 12px;
-}
-
-.list {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  border-top: 1px solid var(--line);
-}
-
-.lead + .list {
-  margin-top: 32px;
-}
-
-.item {
-  border-bottom: 1px solid var(--line);
-}
-
-.rowLink {
+.sections {
+  position: relative;
+  z-index: 2;
   display: grid;
-  grid-template-columns: 44px minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 16px;
-  padding: 16px 0;
-  color: var(--ink-900);
+  gap: 72px;
+  padding: 48px 0 96px;
+}
+
+.row {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  padding: 32px 0;
+  color: #fafafa;
   text-decoration: none;
-  transition: transform 0.2s ease;
 }
 
-.rowLink:hover {
-  transform: translateX(8px);
-}
-
-.icon {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  background: var(--sunken);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-inner);
-  color: var(--ink-500);
-}
-
-.bar {
-  fill: var(--ink-400);
-}
-
-.barMid {
-  fill: var(--ink-900);
-}
-
-.text {
-  min-width: 0;
-}
-
-/* Row name at the body size, set in ink-900. */
-.name {
+.title {
   display: block;
-  font-weight: 500;
-  font-size: 17px;
-  line-height: 1.4;
-  color: var(--ink-900);
+  font-family: var(--font-geist), sans-serif;
+  font-weight: 700;
+  font-size: clamp(56px, 7vw, 104px);
+  line-height: 0.95;
+  letter-spacing: -0.05em;
 }
 
 .description {
   display: block;
-  margin-top: 4px;
-}
-
-.meta {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  white-space: nowrap;
+  max-width: 52ch;
+  font-size: 22px;
+  line-height: 1.5;
+  color: #e6eaff;
+  text-wrap: balance;
 }
 
 .arrow {
-  font-family: var(--font-geist-mono), monospace;
-  font-size: 12px;
-  color: var(--ink-400);
-  transition: color 0.2s ease;
+  position: absolute;
+  top: 32px;
+  right: 32px;
+  display: block;
+  color: #fafafa;
+  transition: transform 0.2s ease;
 }
 
-.rowLink:hover .arrow {
-  color: var(--ink-900);
+.row:hover .arrow {
+  transform: translate(3px, -3px);
 }
 
-.more {
-  margin: 32px 0 0;
-}
+/* ---------- responsive ---------- */
 
-/* ---------- Responsive ---------- */
-
-@media (max-width: 960px) {
-  .overview {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-@media (max-width: 860px) {
-  .domain {
+@media (max-width: 859.98px) {
+  .hero [data-label] {
     display: none;
   }
+
+  .lead {
+    max-width: none;
+    margin-left: 0;
+    text-align: left;
+  }
+
+  .sections {
+    gap: 48px;
+    padding-bottom: 72px;
+  }
+
+  .title {
+    font-size: clamp(44px, 12vw, 72px);
+  }
+
+  .description {
+    font-size: 18px;
+  }
+
+  .row {
+    padding: 24px 0;
+  }
+
+  .arrow {
+    top: 24px;
+    right: 24px;
+  }
 }
 
-@media (max-width: 480px) {
-  .panel {
-    padding: 24px;
+@media (prefers-reduced-motion: reduce) {
+  .arrow {
+    transition: none;
   }
 }
