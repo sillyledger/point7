@@ -43,6 +43,10 @@ type Build = {
   href: string;
   domain: string;
   description: string;
+  /** The command line that always sits under the name. */
+  command: string;
+  /** The terminal that opens on hover: two input lines and a result. */
+  output: [string, string, string];
   /** Where it runs, for the structured data only. */
   os?: string;
   /** The lead product: lit by default, and the widest column. */
@@ -57,6 +61,8 @@ const builds: Build[] = [
     domain: "two.so",
     description:
       "A docs editor with a split-view screen, designed for iPad.",
+    command: '> split("view")',
+    output: ["$ two open draft.md", "$ two split 50/50", "✓ saved · ipad"],
     os: "iPadOS, Web",
     main: true,
   },
@@ -65,12 +71,16 @@ const builds: Build[] = [
     href: "https://studybrew.co",
     domain: "studybrew.co",
     description: "The notebook for English learners.",
+    command: '> learn("english")',
+    output: ['$ brew add "keigo"', "$ brew review --due", "✓ words stick"],
   },
   {
     name: "sorano",
     href: "https://www.sorano.space",
     domain: "sorano.space",
     description: "Roadmap, changelog and community votes.",
+    command: '> vote("roadmap")',
+    output: ["$ sorano roadmap", "$ sorano changelog", "✓ votes open"],
   },
 ];
 
@@ -142,6 +152,13 @@ export default function BuildsPage() {
               rel="noreferrer"
             >
               <span className={styles.name}>{build.name}</span>
+              <span className={styles.command}>{build.command}</span>
+              {/* The terminal: a run of output that arrives on hover. */}
+              <span className={styles.output} aria-hidden="true">
+                <span>{build.output[0]}</span>
+                <span>{build.output[1]}</span>
+                <span className={styles.ok}>{build.output[2]}</span>
+              </span>
               <span className={styles.void} />
               <span className={`${plex.className} ${styles.desc}`}>
                 {build.description}

@@ -40,6 +40,10 @@ type Blog = {
   href: string;
   domain: string;
   description: string;
+  /** The command line that always sits under the name. */
+  command: string;
+  /** The terminal that opens on hover: two input lines and a result. */
+  output: [string, string, string];
   /** The main blog: lit by default, and the widest column. */
   main?: boolean;
 };
@@ -51,6 +55,8 @@ const blogs: Blog[] = [
     domain: "pieterborremans.com",
     description:
       "Essays, notes and links. Whatever I’m building, reading or arguing with that week.",
+    command: '> read("notes")',
+    output: ["$ ls ~/essays", "$ cat latest.md", "✓ published"],
     main: true,
   },
   {
@@ -59,6 +65,8 @@ const blogs: Blog[] = [
     domain: "pieter.tw",
     description:
       "Pictures and small notes from Taichung. A life in a second language, mostly in photographs.",
+    command: "open ~/taiwan",
+    output: ["$ open ~/taiwan", "$ ls photos/ | wc -l", "✓ taichung, mostly"],
   },
   {
     name: "building alone",
@@ -66,6 +74,8 @@ const blogs: Blog[] = [
     domain: "indiehacker.blog",
     description:
       "Working without a team: shipping, doubt, and the long middle of a project.",
+    command: "git log --solo",
+    output: ["$ git init", "$ git commit", "✓ 1 contributor"],
   },
 ];
 
@@ -134,6 +144,13 @@ export default function ContentPage() {
               rel="noreferrer"
             >
               <span className={styles.name}>{blog.name}</span>
+              <span className={styles.command}>{blog.command}</span>
+              {/* The terminal: a run of output that arrives on hover. */}
+              <span className={styles.output} aria-hidden="true">
+                <span>{blog.output[0]}</span>
+                <span>{blog.output[1]}</span>
+                <span className={styles.ok}>{blog.output[2]}</span>
+              </span>
               <span className={styles.void} />
               <span className={`${plex.className} ${styles.desc}`}>
                 {blog.description}
