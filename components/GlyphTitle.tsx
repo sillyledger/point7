@@ -51,9 +51,12 @@ function handles(contours: GlyphPoint[][]) {
 export function GlyphTitle({
   glyphs,
   decorative = false,
+  wireframeIndex,
 }: {
   glyphs: GlyphWord;
   decorative?: boolean;
+  /** Letter index to draw in construction mode instead of solid. */
+  wireframeIndex?: number;
 }) {
   const all = glyphs.letters.flatMap((l) => l.contours.flat());
   const first = glyphs.letters[0].contours.flat();
@@ -94,7 +97,11 @@ export function GlyphTitle({
             {glyphs.letters.map((letter, i) => {
               const points = letter.contours.flat();
               return (
-                <g key={i} className={styles.letter}>
+                <g
+                  key={i}
+                  className={styles.letter}
+                  data-wireframe={i === wireframeIndex ? "" : undefined}
+                >
                   <rect
                     className={styles.hit}
                     x={letter.x}

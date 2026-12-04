@@ -67,6 +67,15 @@
   }
 }
 
+/* A letter can be pinned to construction mode by the caller. */
+.letter[data-wireframe] .fill {
+  fill-opacity: 0;
+}
+
+.letter[data-wireframe] .construction {
+  opacity: 1;
+}
+
 .label {
   position: absolute;
   right: 0;
@@ -89,5 +98,9 @@
   .label,
   .detail {
     display: none;
+  }
+
+  .letter[data-wireframe] .detail {
+    display: block;
   }
 }

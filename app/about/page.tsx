@@ -152,13 +152,10 @@ export default function AboutPage() {
 
       <main className="page-main">
         <section className={styles.hero}>
-          <div className={styles.heroGrid} aria-hidden="true">
-            <div className="site-container" />
-          </div>
           <div className={`site-container ${styles.heroInner}`}>
             <h1 className={styles.heading}>
               <span className="sr-only">About Pieter Borremans</span>
-              <GlyphTitle glyphs={glyphs} decorative />
+              <GlyphTitle glyphs={glyphs} decorative wireframeIndex={3} />
             </h1>
             <p className={`${plex.className} ${styles.lead}`}>
               Writer, content creator and software founder. Born in Jakarta,
@@ -256,26 +253,36 @@ export default function AboutPage() {
             <h2 className="h2">Elsewhere</h2>
           </div>
           <ul className={styles.elsewhereGrid}>
-            {elsewhere.map((item) => (
-              <li key={item.name}>
-                <a
-                  className={styles.tile}
-                  href={item.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <span>
-                    <span className={`h3 ${styles.tileName}`}>{item.name}</span>
-                    <span className={`${plex.className} ${styles.tileSub}`}>
-                      {item.sub}
+            {elsewhere.map((item, i) => {
+              const placement =
+                i === 0
+                  ? styles.leadTile
+                  : i < 3
+                    ? styles.sideTile
+                    : styles.lowerTile;
+              return (
+                <li key={item.name} className={placement}>
+                  <a
+                    className={`${styles.tile} ${placement}`}
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span>
+                      <span className={`h3 ${styles.tileName}`}>
+                        {item.name}
+                      </span>
+                      <span className={`${plex.className} ${styles.tileSub}`}>
+                        {item.sub}
+                      </span>
                     </span>
-                  </span>
-                  <span className={styles.arrow} aria-hidden="true">
-                    <ArrowUpRight size={20} />
-                  </span>
-                </a>
-              </li>
-            ))}
+                    <span className={styles.arrow} aria-hidden="true">
+                      <ArrowUpRight size={i === 0 ? 28 : 20} />
+                    </span>
+                  </a>
+                </li>
+              );
+            })}
           </ul>
         </section>
       </main>
