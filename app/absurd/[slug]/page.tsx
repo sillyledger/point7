@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { absurd, getAbsurd } from "@/lib/absurd";
+import { shots } from "@/lib/absurd-shots";
 import { projectGlyphs } from "@/lib/glyphs/absurd-projects";
-import { Footer } from "@/components/Footer";
 import { Nav } from "@/components/Nav";
 import { PageHero } from "@/components/PageHero";
 import { Rule } from "@/components/Rule";
+import { SiteFooter } from "@/components/SiteFooter";
+import { ProjectBody } from "./ProjectBody";
+import styles from "./project.module.css";
 
 export function generateStaticParams() {
   return absurd.map((project) => ({ slug: project.slug }));
@@ -23,7 +26,10 @@ export async function generateMetadata({
   };
 }
 
-/** Hero only for now; the page content comes later. */
+/**
+ * A single absurd project: the shared hero, then the plate, the specs and the
+ * story. The page runs light so each project's own colours carry.
+ */
 export default async function AbsurdProjectPage({
   params,
 }: PageProps<"/absurd/[slug]">) {
@@ -32,7 +38,7 @@ export default async function AbsurdProjectPage({
   if (!project) notFound();
 
   return (
-    <div className="page-shell">
+    <div className={`page-shell ${styles.page}`}>
       <Rule />
       <Nav active="absurd" />
 
@@ -41,11 +47,14 @@ export default async function AbsurdProjectPage({
           path={`point7.be/absurd/${project.slug}`}
           word={project.name}
           glyphs={projectGlyphs[project.slug]}
+          title={project.name}
           lead={project.description}
         />
+
+        <ProjectBody project={project} shot={shots[project.slug]} />
       </main>
 
-      <Footer />
+      <SiteFooter />
     </div>
   );
 }

@@ -1,0 +1,15 @@
+/* /absurd/[slug] — the light field, same paper as /about. Setting --bg is
+   enough: .page-shell paints from it, and the ink tokens are already the
+   light set in globals. */
+
+.page {
+  --bg: #f6f6f4;
+  --blue: #1d3df2;
+  --paper: #f6f6f4;
+
+  --line: #e4e4e7;
+  --line-soft: #ededef;
+  --hairline: #e4e4e7;
+  --footer-line: var(--hairline);
+  --guide: rgba(17, 17, 17, 0.18);
+}

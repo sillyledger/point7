@@ -1,0 +1,168 @@
+/* The body of an /absurd project page. The page is light, so the tokens are
+   the standard paper set; only the plate edge is heavier than a hairline,
+   because a screenshot can be any colour. */
+
+/* ---------- the plate ---------- */
+
+.plate {
+  position: relative;
+  z-index: 2;
+  margin-top: 8px;
+  border-top: 1px solid var(--line);
+  padding: 28px 0 0;
+}
+
+.frame {
+  border: 1px solid rgba(17, 17, 17, 0.22);
+  background: var(--paper, #ffffff);
+}
+
+.chrome {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: 40px;
+  padding: 0 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.chromeDomain {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  color: var(--ink-500);
+}
+
+.chromeOpen {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 12px;
+  color: var(--ink-400);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.chromeOpen:hover {
+  color: var(--ink-900);
+}
+
+.shot {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.plateNote {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 14px 0 0;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 11px;
+  color: var(--ink-400);
+}
+
+/* ---------- the specs ---------- */
+
+.specs {
+  position: relative;
+  z-index: 2;
+  margin-top: 56px;
+  border-top: 1px solid var(--line);
+}
+
+.specRow {
+  display: grid;
+  grid-template-columns:
+    var(--rule-1)
+    calc(var(--rule-2) - var(--rule-1))
+    minmax(0, 1fr);
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.specLabel {
+  grid-column: 1;
+  padding: 18px var(--gutter) 18px 0;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 12px;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+  color: var(--ink-400);
+}
+
+.specValue {
+  grid-column: 2 / 4;
+  padding: 16px 0 18px var(--gutter);
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--ink-600);
+  text-wrap: pretty;
+}
+
+/* The purpose line is usually the joke, so it sits a register quieter. */
+.dry {
+  color: var(--ink-500);
+}
+
+/* ---------- the story ---------- */
+
+.story {
+  position: relative;
+  z-index: 2;
+  margin-top: 56px;
+  padding-bottom: 96px;
+}
+
+.story p {
+  max-width: 64ch;
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.65;
+  color: var(--ink-600);
+  text-wrap: pretty;
+}
+
+.story p + p {
+  margin-top: 20px;
+}
+
+/* ---------- responsive ---------- */
+
+@media (max-width: 859.98px) {
+  .specRow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .specLabel,
+  .specValue {
+    grid-column: 1;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .specLabel {
+    padding-bottom: 0;
+  }
+
+  .specValue {
+    padding-top: 4px;
+  }
+
+  .plateNote {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .story {
+    padding-bottom: 72px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chromeOpen {
+    transition: none;
+  }
+}
