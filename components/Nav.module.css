@@ -12,6 +12,11 @@
 }
 
 .logo {
+  position: relative;
+  /* The menu overlay is a sibling of the logo inside the header's container
+     and paints over it. Lift the logo back above the overlay so the mark
+     stays visible while the menu is open. */
+  z-index: 2;
   display: flex;
   align-items: center;
   color: var(--ink-900);
@@ -116,13 +121,19 @@
   padding: 24px 0;
 }
 
+/* The menu opens under the trigger, so it opens on the trigger's side. The
+   button overhangs the container edge by 12px (see .menuButton), so pull the
+   list back by the same amount to line it up under the ×. Opening on the far
+   left would make the pointer cross the whole viewport after the tap. */
 .menuList {
   display: flex;
   flex-direction: column;
+  align-items: flex-end;
   gap: 16px;
-  margin: 0;
+  margin: 0 -12px 0 0;
   padding: 0;
   list-style: none;
+  text-align: right;
 }
 
 .menuLink {
@@ -140,9 +151,10 @@
 }
 
 .places {
-  margin: 0;
+  margin: 0 -12px 0 0;
   font-family: var(--font-geist-mono), monospace;
   font-size: 12px;
+  text-align: right;
   text-transform: uppercase;
   color: var(--ink-400);
 }
