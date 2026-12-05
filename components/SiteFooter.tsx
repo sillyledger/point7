@@ -25,7 +25,7 @@ export function SiteFooter() {
             <div className={styles.col}>
               <Link href="/">home</Link>
               <Link href="/about">about</Link>
-              <Link href="/#docs">docs</Link>
+              <Link href="/docs">docs</Link>
               <Link href="/contact">contact</Link>
             </div>
             <div className={styles.col}>

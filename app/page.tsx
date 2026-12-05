@@ -53,6 +53,7 @@ const cells: {
   },
   {
     name: "docs",
+    href: "/docs",
     command: 'read("@point7/docs")',
     snippet: [
       "import { Point7 }",

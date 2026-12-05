@@ -1,0 +1,167 @@
+/* /docs — the repository tree is the whole page. No panels, tabs or cards. */
+
+.page {
+  --blue: #1F3FE0;
+  background: var(--bg);
+  min-height: 100vh;
+}
+
+.stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100vh - 96px);
+  padding: 64px 24px 96px;
+}
+
+.column {
+  width: min(620px, 100%);
+}
+
+.kicker {
+  margin: 0;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 10px;
+  line-height: 1;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-400);
+}
+.kicker b {
+  font-weight: 400;
+  color: var(--blue);
+}
+
+.note {
+  margin: 12px 0 28px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink-500);
+}
+
+.tree {
+  position: relative;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.gutter {
+  position: absolute;
+  left: 33px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--line-soft);
+  pointer-events: none;
+}
+
+.line {
+  position: relative;
+  display: grid;
+  grid-template-columns: 34px 52px minmax(0, 1fr);
+  align-items: center;
+  min-height: 44px;
+  padding: 0 8px;
+  border-bottom: 1px solid var(--line-soft);
+  transition: background-color 0.16s ease;
+}
+.line:last-child {
+  border-bottom: 0;
+}
+.line::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--blue);
+  transform: scaleY(0);
+  transition: transform 0.16s ease;
+}
+.line:hover {
+  background: var(--sheet);
+}
+.line:hover::before {
+  transform: scaleY(1);
+}
+
+/* The root is a label, not an entry. */
+.root:hover {
+  background: transparent;
+}
+.root::before {
+  display: none;
+}
+.root .name {
+  font-weight: 500;
+}
+
+/* IDE residue: a faint line number, a branch mark, syntax-coloured names. */
+.no {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 10px;
+  color: var(--ink-400);
+  opacity: 0.75;
+}
+.glyph {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 13px;
+  color: var(--ink-400);
+}
+.name {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 15px;
+  color: var(--ink-900);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.readme {
+  color: var(--blue);
+}
+.chev {
+  display: inline-block;
+  width: 12px;
+  color: var(--ink-400);
+  transition: transform 0.16s ease, color 0.16s ease;
+}
+.line:hover .chev {
+  transform: translateX(2px);
+  color: var(--blue);
+}
+
+.prompt {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 20px 0 0;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 12px;
+  color: var(--blue);
+}
+.prompt span {
+  color: var(--ink-400);
+}
+.cursor {
+  display: inline-block;
+  width: 6px;
+  height: 13px;
+  background: var(--blue);
+  opacity: 0.55;
+}
+
+@media (max-width: 620px) {
+  .stage {
+    padding: 48px 20px 64px;
+  }
+  .line {
+    grid-template-columns: 30px 42px minmax(0, 1fr);
+  }
+  .gutter {
+    left: 29px;
+  }
+  .name {
+    font-size: 13.5px;
+  }
+}
