@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import { IBM_Plex_Sans } from "next/font/google";
 import styles from "./docs.module.css";
+import { glyphs } from "@/lib/glyphs/docs";
+import { GlyphTitle } from "@/components/GlyphTitle";
 import { Nav } from "@/components/Nav";
+import { Rule } from "@/components/Rule";
 import { SiteFooter } from "@/components/SiteFooter";
 
 const SITE = "https://point7.be";
@@ -28,7 +31,7 @@ export const metadata: Metadata = {
   },
 };
 
-// The sentence under the label is the only editorial copy on the page.
+// The editorial face for the lead, as on the other subpages.
 const plex = IBM_Plex_Sans({ weight: "400", subsets: ["latin"] });
 
 // The tree is the navigation. Entries stay inert until their documents exist;
@@ -47,19 +50,27 @@ const entries = [
 export default function DocsPage() {
   return (
     <div className={`page-shell ${styles.page}`}>
-      <Nav active="docs" />
+      <div className={styles.top}>
+        <Rule />
+        <Nav active="docs" />
 
-      <main className="page-main">
-        <section className={styles.stage}>
-          <div className={styles.column}>
-            <p className={styles.kicker}>
-              <b>{"//"}</b> point7 / docs
-            </p>
-            <p className={`${plex.className} ${styles.note}`}>
+        <section className={styles.hero}>
+          <div className="site-container">
+            <h1 className={styles.heading}>
+              <span className="sr-only">Docs</span>
+              <GlyphTitle glyphs={glyphs} decorative />
+            </h1>
+            <p className={`${plex.className} ${styles.lead}`}>
               The public knowledge repository of Point7.
             </p>
+          </div>
+        </section>
+      </div>
 
-            <div className={styles.tree} aria-label="Document tree">
+      <main className="page-main">
+        <section className={styles.treeSection} aria-label="Document tree">
+          <div className={styles.column}>
+            <div className={styles.tree}>
               <div className={styles.gutter} aria-hidden="true" />
               {entries.map((entry) => (
                 <div
