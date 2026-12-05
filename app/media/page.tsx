@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { IBM_Plex_Sans } from "next/font/google";
-import { ArrowUpRight } from "@/components/ArrowUpRight";
 import styles from "./media.module.css";
 import { glyphs } from "@/lib/glyphs/media";
 import { GlyphTitle } from "@/components/GlyphTitle";
 import { Nav } from "@/components/Nav";
 import { Rule } from "@/components/Rule";
 import { SiteFooter } from "@/components/SiteFooter";
+import { MediaPanels, MediaShelf, type Section } from "./MediaPanels";
 
 const SITE = "https://point7.be";
 const URL = `${SITE}/media`;
@@ -36,6 +35,33 @@ export const metadata: Metadata = {
 
 // The editorial face for the lead and section copy.
 const plex = IBM_Plex_Sans({ weight: "400", subsets: ["latin"] });
+
+/**
+ * The two halves of /media, as peers. Each one opens a command line and, on
+ * hover, a short terminal that says what is actually inside.
+ */
+const sections: Section[] = [
+  {
+    name: "Content",
+    href: "/media/content",
+    call: 'read("notes")',
+    arg: "notes",
+    output: ["$ ls ~/writing", "$ cat building-alone.md", "✓ 3 blogs, one voice"],
+    description:
+      "Writing about building alone, life in Taiwan, and whatever I'm working on that week.",
+    meta: "3 blogs · weekly-ish",
+  },
+  {
+    name: "Podcasts",
+    href: "/media/podcasts",
+    call: 'listen("english")',
+    arg: "english",
+    output: ["$ ffplay story-valley.wav", "$ ffplay benchmark.wav", "✓ 5 shows, 1 mic"],
+    description:
+      "Mostly educational audio for English learners. BENCHMARK is the exception.",
+    meta: "5 shows · A1–B2",
+  },
+];
 
 /* ---------- Data retained for the existing JSON-LD ---------- */
 
@@ -116,7 +142,7 @@ const podcastGroups: { label: string; english: boolean; shows: Item[] }[] = [
       },
       {
         name: "Things Worth Knowing",
-        description: "One fact in two minutes, C1–C2",
+        description: "One fact in two minutes, B2–C1",
         href: "https://studybrew.co",
       },
     ],
@@ -185,29 +211,9 @@ export default function MediaPage() {
           </div>
         </section>
 
-        <section className={`site-container ${styles.sections}`}>
-          <Link className={styles.row} href="/media/content" id="content">
-            <span className={styles.title}>Content</span>
-            <span className={`${plex.className} ${styles.description}`}>
-              Writing about building alone, life in Taiwan, and whatever
-              I&apos;m working on that week.
-            </span>
-            <span className={styles.arrow} aria-hidden="true">
-              <ArrowUpRight size={28} />
-            </span>
-          </Link>
+        <MediaPanels sections={sections} />
 
-          <Link className={styles.row} href="/media/podcasts" id="podcasts">
-            <span className={styles.title}>Podcasts</span>
-            <span className={`${plex.className} ${styles.description}`}>
-              Mostly educational audio for English learners. BENCHMARK is the
-              exception.
-            </span>
-            <span className={styles.arrow} aria-hidden="true">
-              <ArrowUpRight size={28} />
-            </span>
-          </Link>
-        </section>
+        <MediaShelf />
       </main>
 
       <SiteFooter />

@@ -1,0 +1,321 @@
+/* /media — the /builds panel system, but two equal peers instead of a lead and
+   two sides, plus a shelf of the shows that live inside. */
+
+/* ---------- the two sections ---------- */
+
+.field {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex: 1;
+  min-height: min(53vh, 530px);
+  border-top: 1px solid var(--line);
+}
+
+.panels {
+  display: grid;
+  /* Even: Content and Podcasts carry the same weight. */
+  grid-template-columns: 1fr 1fr;
+}
+
+/* On blue the light inverts: one panel is paper, the other is the field. */
+.panel {
+  --panel-bg: transparent;
+  --panel-name: #ffffff;
+  --panel-body: #dbe1ff;
+  --panel-meta: #d5dcff;
+  --panel-line: rgba(255, 255, 255, 0.25);
+  --panel-code: #d5dcff;
+  --panel-ok: #ffffff;
+
+  display: flex;
+  flex-direction: column;
+  padding: clamp(56px, 10vh, 110px) 24px 24px;
+  background: var(--panel-bg);
+  color: var(--panel-body);
+  text-decoration: none;
+  transition:
+    background-color 0.35s ease,
+    color 0.35s ease;
+}
+
+.panel + .panel {
+  border-left: 1px solid var(--panel-line);
+}
+
+.panel:hover,
+.panel:focus-visible {
+  --panel-bg: var(--paper);
+  --panel-name: #111113;
+  --panel-body: #2d2d32;
+  --panel-meta: #6f6f78;
+  --panel-line: rgba(17, 17, 17, 0.12);
+  --panel-code: var(--blue);
+  --panel-ok: #0b1f99;
+}
+
+/* Once the pointer is on the grid, only the hovered panel stays lit. */
+.panels:has(.panel:hover) .panel:not(:hover),
+.panels:has(.panel:focus-visible) .panel:not(:focus-visible) {
+  --panel-bg: transparent;
+  --panel-name: #ffffff;
+  --panel-body: #dbe1ff;
+  --panel-meta: #d5dcff;
+  --panel-line: rgba(255, 255, 255, 0.25);
+  --panel-code: #d5dcff;
+  --panel-ok: #ffffff;
+}
+
+/* The focused panel is the paper one, so the ring has to be blue. */
+.panel:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: -4px;
+}
+
+.name {
+  font-family: var(--font-geist), sans-serif;
+  font-weight: 700;
+  font-size: clamp(40px, 4.4vw, 62px);
+  line-height: 0.96;
+  letter-spacing: -0.05em;
+  color: var(--panel-name);
+}
+
+.command {
+  margin-top: 16px;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 12.5px;
+  letter-spacing: 0.02em;
+  color: var(--panel-code);
+}
+
+.command b {
+  font-weight: 500;
+  color: var(--panel-ok);
+}
+
+/* The terminal opens under the command line on hover. */
+.output {
+  display: flex;
+  flex-direction: column;
+  max-height: 0;
+  margin-top: 0;
+  overflow: hidden;
+  opacity: 0;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--panel-code);
+  transition:
+    max-height 0.32s ease,
+    margin-top 0.32s ease,
+    opacity 0.24s ease;
+}
+
+.panel:hover .output,
+.panel:focus-visible .output {
+  max-height: 9em;
+  margin-top: 20px;
+  opacity: 1;
+}
+
+.output > span {
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.panel:hover .output > span,
+.panel:focus-visible .output > span {
+  opacity: 1;
+  transition-delay: calc(var(--i) * 0.06s);
+}
+
+.output .ok {
+  color: var(--panel-ok);
+}
+
+/* The gap between the command and the description is the point. */
+.void {
+  flex: 1;
+  min-height: 24px;
+}
+
+.desc {
+  display: block;
+  max-width: 40ch;
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--panel-body);
+  text-wrap: pretty;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 20px;
+  padding-top: 14px;
+  border-top: 1px solid var(--panel-line);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 12px;
+  color: var(--panel-meta);
+}
+
+.arrow {
+  display: block;
+  color: var(--panel-name);
+  transition: transform 0.2s ease;
+}
+
+.panel:hover .arrow {
+  transform: translate(3px, -3px);
+}
+
+/* ---------- the shelf ---------- */
+
+.inside {
+  position: relative;
+  z-index: 2;
+  border-top: 1px solid var(--line);
+  padding: 40px 0 72px;
+}
+
+.insideHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 20px;
+}
+
+.insideLabel,
+.insideCode {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  color: #9faeff;
+}
+
+.insideCode b {
+  font-weight: 500;
+  color: #ffffff;
+}
+
+.spines {
+  display: flex;
+  border-top: 1px solid var(--line);
+}
+
+.spine {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  padding: 18px 16px 18px 0;
+  border-right: 1px solid var(--line-soft);
+  text-decoration: none;
+}
+
+.spine + .spine {
+  padding-left: 16px;
+}
+
+.spine:last-child {
+  border-right: 0;
+}
+
+.spineName {
+  display: block;
+  font-family: var(--font-geist), sans-serif;
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  transition: color 0.2s ease;
+}
+
+.spineMeta {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 11px;
+  color: #9faeff;
+  transition: color 0.2s ease;
+}
+
+/* Four ticks, one per CEFR level. BENCHMARK lights none of them. */
+.meter {
+  display: flex;
+  gap: 3px;
+  margin-top: 14px;
+}
+
+.meter i {
+  flex: 1;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.16);
+  transition: background-color 0.2s ease;
+}
+
+.meter i.on {
+  background: #ffffff;
+}
+
+.spine:hover .spineName {
+  color: #ffffff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.caption {
+  padding: 36px 0 0;
+  max-width: 62ch;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 12px;
+  line-height: 1.7;
+  color: #9faeff;
+  text-wrap: pretty;
+}
+
+.caption b {
+  color: #ffffff;
+  font-weight: 500;
+}
+
+/* ---------- responsive ---------- */
+
+@media (max-width: 859.98px) {
+  .panels {
+    grid-template-columns: 1fr;
+  }
+
+  .panel + .panel {
+    border-top: 1px solid var(--panel-line);
+    border-left: 0;
+  }
+
+  .spines {
+    flex-wrap: wrap;
+  }
+
+  .spine {
+    flex-basis: 50%;
+  }
+
+  /* Every second spine ends a row, so the last one keeps its edge clean. */
+  .spine:nth-child(2n) {
+    border-right: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel,
+  .output,
+  .output > span,
+  .arrow,
+  .meter i,
+  .spineName,
+  .spineMeta {
+    transition: none;
+  }
+}

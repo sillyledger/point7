@@ -43,56 +43,7 @@
   text-wrap: pretty;
 }
 
-/* ---------- two unboxed sections ---------- */
-
-.sections {
-  position: relative;
-  z-index: 2;
-  display: grid;
-  gap: 72px;
-  padding: 48px 0 96px;
-}
-
-.row {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 24px;
-  padding: 32px 0;
-  color: #fafafa;
-  text-decoration: none;
-}
-
-.title {
-  display: block;
-  font-family: var(--font-geist), sans-serif;
-  font-weight: 700;
-  font-size: clamp(56px, 7vw, 104px);
-  line-height: 0.95;
-  letter-spacing: -0.05em;
-}
-
-.description {
-  display: block;
-  max-width: 52ch;
-  font-size: 22px;
-  line-height: 1.5;
-  color: #e6eaff;
-  text-wrap: balance;
-}
-
-.arrow {
-  position: absolute;
-  top: 32px;
-  right: 32px;
-  display: block;
-  color: #fafafa;
-  transition: transform 0.2s ease;
-}
-
-.row:hover .arrow {
-  transform: translate(3px, -3px);
-}
+/* ---------- the panels and the shelf live in MediaPanels.module.css ---------- */
 
 /* ---------- responsive ---------- */
 
@@ -106,32 +57,5 @@
     margin-left: 0;
     text-align: left;
   }
-
-  .sections {
-    gap: 48px;
-    padding-bottom: 72px;
-  }
-
-  .title {
-    font-size: clamp(44px, 12vw, 72px);
-  }
-
-  .description {
-    font-size: 18px;
-  }
-
-  .row {
-    padding: 24px 0;
-  }
-
-  .arrow {
-    top: 24px;
-    right: 24px;
-  }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .arrow {
-    transition: none;
-  }
-}
