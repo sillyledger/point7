@@ -170,10 +170,14 @@ export function MediaShelf() {
           ))}
         </div>
 
-        <p className={styles.caption}>
-          Levels run <b>A1 → B2</b>. The vocabulary stops at C1 on purpose, so
-          nobody has to look a word up. <b>benchmark</b> sits outside the scale.
-        </p>
+        <div className={styles.caption}>
+          <span className={styles.captionMeta}>five shows</span>
+          <p className={styles.captionText}>
+            Levels run <b>A1 → B2</b>. The vocabulary stops at C1 on purpose,
+            so nobody has to look a word up. <b>benchmark</b> sits outside the
+            scale.
+          </p>
+        </div>
       </div>
     </section>
   );

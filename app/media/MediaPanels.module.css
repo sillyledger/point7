@@ -177,7 +177,9 @@
   position: relative;
   z-index: 2;
   border-top: 1px solid var(--line);
-  padding: 40px 0 72px;
+  /* The caption is the last row inside, so the space below it is the page's
+     bottom margin rather than the caption's. */
+  padding: 36px 0 56px;
 }
 
 .insideHead {
@@ -185,7 +187,7 @@
   align-items: baseline;
   justify-content: space-between;
   gap: 24px;
-  margin-bottom: 20px;
+  margin-bottom: 18px;
 }
 
 .insideLabel,
@@ -268,16 +270,36 @@
 }
 
 .caption {
-  padding: 36px 0 0;
+  /* The note sits in the left column, on the same baseline grid as the
+     podcasts page's caption, instead of as a separate line under the spines. */
+  display: grid;
+  grid-template-columns: var(--rule-1) minmax(0, 1fr);
+  align-items: baseline;
+  gap: 16px;
+  margin: 18px 0 0;
+  padding: 13px 0 14px;
+  border-top: 1px solid var(--line);
+}
+
+.captionMeta {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--ink-400);
+}
+
+.captionText {
   max-width: 62ch;
+  margin: 0;
+  padding-left: var(--gutter);
   font-family: var(--font-geist-mono), monospace;
   font-size: 12px;
-  line-height: 1.7;
-  color: var(--ink-400);
+  line-height: 1.6;
+  color: var(--ink-600);
   text-wrap: pretty;
 }
 
-.caption b {
+.captionText b {
   color: var(--ink-900);
   font-weight: 500;
 }
@@ -305,6 +327,15 @@
   /* Every second spine ends a row, so the last one keeps its edge clean. */
   .spine:nth-child(2n) {
     border-right: 0;
+  }
+
+  .caption {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .captionText {
+    padding-left: 0;
   }
 }
 
