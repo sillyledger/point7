@@ -22,12 +22,20 @@ export function SiteFooter() {
           </div>
 
           <nav className={styles.site} aria-label="Footer">
-            <span>{"// site"}</span>
-            <Link href="/builds">builds</Link>
-            <Link href="/media/podcasts">podcasts</Link>
-            <Link href="/#docs">docs</Link>
-            <Link href="/absurd">absurd</Link>
-            <Link href="/contact">contact</Link>
+            <span className={styles.siteLabel}>{"// site"}</span>
+            <div className={styles.col}>
+              <Link href="/">home</Link>
+              <Link href="/about">about</Link>
+              <Link href="/#docs">docs</Link>
+              <Link href="/contact">contact</Link>
+            </div>
+            <div className={styles.col}>
+              <Link href="/media">media</Link>
+              <Link href="/media/content">content</Link>
+              <Link href="/media/podcasts">podcasts</Link>
+              <Link href="/absurd">absurd</Link>
+              <Link href="/builds">builds</Link>
+            </div>
           </nav>
         </div>
 

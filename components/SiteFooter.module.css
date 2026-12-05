@@ -37,18 +37,28 @@
   margin: 16px 0 0;
 }
 
+/* Two columns of links under one label: the site's own pages, split so the
+   list reads in two short columns instead of one tall one. */
 .site {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 12px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 12px 24px;
   grid-column: 3;
   /* Keep the links clear of the rule-2 line at the column edge. */
   padding-left: var(--gutter);
 }
 
-.site span {
+.siteLabel {
+  grid-column: 1 / -1;
   color: var(--ink-500);
+}
+
+.col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
 }
 
 .site a {

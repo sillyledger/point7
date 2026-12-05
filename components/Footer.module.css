@@ -42,19 +42,38 @@
   gap: 72px;
 }
 
+/* A labelled group: the label sits above its links, and `pair` holds the two
+   site columns side by side. */
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.label {
+  color: var(--ink-500);
+}
+
+.pair {
+  display: flex;
+  gap: 40px;
+}
+
 .col {
   display: flex;
   flex-direction: column;
   gap: 12px;
 }
 
-.col a {
+.col a,
+.group > a {
   color: var(--ink-400);
   text-decoration: none;
   transition: color 0.2s ease;
 }
 
-.col a:hover {
+.col a:hover,
+.group > a:hover {
   color: var(--ink-900);
 }
 
@@ -83,6 +102,7 @@
     flex-direction: column;
   }
   .cols {
+    flex-direction: column;
     gap: 48px;
   }
 }

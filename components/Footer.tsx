@@ -18,14 +18,26 @@ export function Footer() {
           </div>
 
           <div className={styles.cols}>
-            <div className={styles.col}>
-              <span>{"// site"}</span>
-              <Link href="/media">media</Link>
-              <Link href="/absurd">absurd</Link>
-              <Link href="/contact">contact</Link>
+            <div className={styles.group}>
+              <span className={styles.label}>{"// site"}</span>
+              <div className={styles.pair}>
+                <div className={styles.col}>
+                  <Link href="/">home</Link>
+                  <Link href="/about">about</Link>
+                  <Link href="/#docs">docs</Link>
+                  <Link href="/contact">contact</Link>
+                </div>
+                <div className={styles.col}>
+                  <Link href="/media">media</Link>
+                  <Link href="/media/content">content</Link>
+                  <Link href="/media/podcasts">podcasts</Link>
+                  <Link href="/absurd">absurd</Link>
+                  <Link href="/builds">builds</Link>
+                </div>
+              </div>
             </div>
-            <div className={styles.col}>
-              <span>{"// elsewhere"}</span>
+            <div className={styles.group}>
+              <span className={styles.label}>{"// elsewhere"}</span>
               <a href="https://pieterborremans.com">pieterborremans.com</a>
               <a href="mailto:p@point7.be">p@point7.be</a>
             </div>
