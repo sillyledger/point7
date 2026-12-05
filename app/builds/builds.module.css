@@ -268,7 +268,6 @@
 
   .lead {
     margin-top: 16px;
-    font-size: 17px;
   }
 
   .field {
@@ -306,7 +305,7 @@
   .lead {
     max-width: none;
     margin: 18px 0 0;
-    font-size: 17px;
+    font-size: 18px;
   }
 
   .field {

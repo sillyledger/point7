@@ -40,13 +40,14 @@
 }
 
 .lead {
-  max-width: 48ch;
-  margin: 24px 0 0 auto;
-  font-size: 22px;
-  line-height: 1.5;
+  max-width: 44ch;
+  margin: 22px 0 0 auto;
+  font-size: 18px;
+  line-height: 1.55;
   color: #2d2d32;
   /* Right-hand block, left-aligned lines. */
   text-align: left;
+  text-wrap: pretty;
 }
 
 /* ---------- shared section scaffolding ---------- */

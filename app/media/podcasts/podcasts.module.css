@@ -316,7 +316,6 @@
 
   .lead {
     margin-top: 16px;
-    font-size: 17px;
   }
 
   .name {
@@ -334,7 +333,7 @@
   .lead {
     max-width: none;
     margin: 18px 0 0;
-    font-size: 17px;
+    font-size: 18px;
   }
 
   .shelf {
