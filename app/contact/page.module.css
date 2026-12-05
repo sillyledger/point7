@@ -50,8 +50,11 @@
   margin: 0;
 }
 
+/* The nav is pinned to the viewport edges on every other page; inside this
+   half it follows the half's own inset instead. */
 .blue :global(header > div) {
   height: 40px;
+  padding-inline: 0;
 }
 
 .blue :global(header button) {

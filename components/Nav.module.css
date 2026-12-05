@@ -3,12 +3,20 @@
   z-index: 3;
 }
 
-.inner {
+/* The nav is pinned to the viewport edges rather than the 1100px container, so
+   the mark sits in the corner like a standard site logo instead of floating
+   inward on wide screens. The links stay flush with the same edge.
+   `header &` outranks the global `.site-container` regardless of order. */
+header .inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 24px;
+  width: 100%;
+  max-width: none;
   height: 96px;
+  margin-inline: 0;
+  padding-inline: var(--gutter);
 }
 
 .logo {
