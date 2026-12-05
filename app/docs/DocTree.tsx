@@ -23,7 +23,6 @@ export function DocTree({
   return (
     <div className={styles.column}>
       <div className={styles.tree} aria-label="Document tree">
-        <div className={styles.gutter} aria-hidden="true" />
         {entries.map((entry) => {
           const label = (
             <>

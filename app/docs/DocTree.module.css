@@ -6,18 +6,6 @@
 
 .tree {
   position: relative;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-}
-
-.gutter {
-  position: absolute;
-  left: 33px;
-  top: 0;
-  bottom: 0;
-  width: 1px;
-  background: var(--line-soft);
-  pointer-events: none;
 }
 
 .line {
@@ -27,11 +15,7 @@
   align-items: center;
   min-height: 44px;
   padding: 0 8px;
-  border-bottom: 1px solid var(--line-soft);
   transition: background-color 0.16s ease;
-}
-.line:last-child {
-  border-bottom: 0;
 }
 .line::before {
   content: "";
@@ -121,9 +105,6 @@
 @media (max-width: 620px) {
   .line {
     grid-template-columns: 30px 42px minmax(0, 1fr);
-  }
-  .gutter {
-    left: 29px;
   }
   .name {
     font-size: 13.5px;
