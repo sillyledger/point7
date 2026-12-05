@@ -15,7 +15,7 @@
 .hero {
   --guide: rgba(255, 255, 255, 0.14);
   --ink-400: #9faeff;
-  --display-fs: min(calc(var(--container) / 2.65), 36vh);
+  --display-fs: min(calc(var(--container) / 5.6), 20vh);
 
   position: relative;
   z-index: 2;

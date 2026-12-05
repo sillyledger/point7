@@ -21,7 +21,7 @@
   margin: 0;
   font: inherit;
   line-height: 0;
-  --display-fs: min(calc(var(--container) / 6.4), 15.5vh);
+  --display-fs: min(calc(var(--container) / 5.6), 20vh);
 }
 
 .lead {

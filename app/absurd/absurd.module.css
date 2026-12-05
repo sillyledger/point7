@@ -9,7 +9,7 @@
 
 .hero {
   /* Same scaling as the homepage POINT 7, from the shared container. */
-  --display-fs: min(calc(var(--container) / 3.05), 36vh);
+  --display-fs: min(calc(var(--container) / 5.6), 20vh);
 
   position: relative;
   z-index: 2;
