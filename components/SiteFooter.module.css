@@ -49,11 +49,6 @@
   padding-left: var(--gutter);
 }
 
-.siteLabel {
-  grid-column: 1 / -1;
-  color: var(--ink-500);
-}
-
 .col {
   display: flex;
   flex-direction: column;

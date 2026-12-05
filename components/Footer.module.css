@@ -42,16 +42,12 @@
   gap: 72px;
 }
 
-/* A labelled group: the label sits above its links, and `pair` holds the two
-   site columns side by side. */
+/* The two site columns sit in `pair`; `group` stacks them with the elsewhere
+   links as a sibling group. */
 .group {
   display: flex;
   flex-direction: column;
   gap: 12px;
-}
-
-.label {
-  color: var(--ink-500);
 }
 
 .pair {

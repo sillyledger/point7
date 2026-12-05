@@ -22,7 +22,6 @@ export function SiteFooter() {
           </div>
 
           <nav className={styles.site} aria-label="Footer">
-            <span className={styles.siteLabel}>{"// site"}</span>
             <div className={styles.col}>
               <Link href="/">home</Link>
               <Link href="/about">about</Link>

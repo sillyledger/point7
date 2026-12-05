@@ -19,7 +19,6 @@ export function Footer() {
 
           <div className={styles.cols}>
             <div className={styles.group}>
-              <span className={styles.label}>{"// site"}</span>
               <div className={styles.pair}>
                 <div className={styles.col}>
                   <Link href="/">home</Link>
@@ -37,7 +36,6 @@ export function Footer() {
               </div>
             </div>
             <div className={styles.group}>
-              <span className={styles.label}>{"// elsewhere"}</span>
               <a href="https://pieterborremans.com">pieterborremans.com</a>
               <a href="mailto:p@point7.be">p@point7.be</a>
             </div>
