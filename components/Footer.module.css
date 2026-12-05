@@ -39,19 +39,6 @@
 
 .cols {
   display: flex;
-  gap: 72px;
-}
-
-/* The two site columns sit in `pair`; `group` stacks them with the elsewhere
-   links as a sibling group. */
-.group {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.pair {
-  display: flex;
   gap: 40px;
 }
 
@@ -61,15 +48,13 @@
   gap: 12px;
 }
 
-.col a,
-.group > a {
+.col a {
   color: var(--ink-400);
   text-decoration: none;
   transition: color 0.2s ease;
 }
 
-.col a:hover,
-.group > a:hover {
+.col a:hover {
   color: var(--ink-900);
 }
 
