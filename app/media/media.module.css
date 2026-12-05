@@ -2,9 +2,15 @@
 
 .page {
   --bg: #1d3df2;
+  --blue: #1d3df2;
+  --paper: #f6f6f4;
+
   --ink-900: #fafafa;
-  --ink-500: #c3ccff;
+  --ink-600: #dbe1ff;
+  --ink-500: #d5dcff;
   --ink-400: #c3ccff;
+
+  --line: rgba(255, 255, 255, 0.25);
   --line-soft: rgba(255, 255, 255, 0.14);
   --hairline: rgba(255, 255, 255, 0.25);
   --footer-line: var(--hairline);
@@ -13,8 +19,7 @@
 /* ---------- hero ---------- */
 
 .hero {
-  --guide: rgba(255, 255, 255, 0.14);
-  --ink-400: #9faeff;
+  --guide: rgba(255, 255, 255, 0.18);
   --display-fs: min(calc(var(--container) / 5.6), 20vh);
 
   position: relative;

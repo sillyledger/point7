@@ -21,12 +21,12 @@
 /* On blue the light inverts: one panel is paper, the other is the field. */
 .panel {
   --panel-bg: transparent;
-  --panel-name: #ffffff;
-  --panel-body: #dbe1ff;
-  --panel-meta: #d5dcff;
-  --panel-line: rgba(255, 255, 255, 0.25);
-  --panel-code: #d5dcff;
-  --panel-ok: #ffffff;
+  --panel-name: var(--ink-900);
+  --panel-body: var(--ink-600);
+  --panel-meta: var(--ink-500);
+  --panel-line: var(--line);
+  --panel-code: var(--ink-500);
+  --panel-ok: var(--ink-900);
 
   display: flex;
   flex-direction: column;
@@ -58,12 +58,12 @@
 .panels:has(.panel:hover) .panel:not(:hover),
 .panels:has(.panel:focus-visible) .panel:not(:focus-visible) {
   --panel-bg: transparent;
-  --panel-name: #ffffff;
-  --panel-body: #dbe1ff;
-  --panel-meta: #d5dcff;
-  --panel-line: rgba(255, 255, 255, 0.25);
-  --panel-code: #d5dcff;
-  --panel-ok: #ffffff;
+  --panel-name: var(--ink-900);
+  --panel-body: var(--ink-600);
+  --panel-meta: var(--ink-500);
+  --panel-line: var(--line);
+  --panel-code: var(--ink-500);
+  --panel-ok: var(--ink-900);
 }
 
 /* The focused panel is the paper one, so the ring has to be blue. */
@@ -193,12 +193,12 @@
   font-family: var(--font-geist-mono), monospace;
   font-size: 12px;
   letter-spacing: 0.02em;
-  color: #9faeff;
+  color: var(--ink-400);
 }
 
 .insideCode b {
   font-weight: 500;
-  color: #ffffff;
+  color: var(--ink-900);
 }
 
 .spines {
@@ -230,7 +230,7 @@
   font-weight: 600;
   font-size: 15px;
   letter-spacing: -0.02em;
-  color: #ffffff;
+  color: var(--ink-900);
   transition: color 0.2s ease;
 }
 
@@ -239,7 +239,7 @@
   margin-top: 6px;
   font-family: var(--font-geist-mono), monospace;
   font-size: 11px;
-  color: #9faeff;
+  color: var(--ink-400);
   transition: color 0.2s ease;
 }
 
@@ -258,11 +258,11 @@
 }
 
 .meter i.on {
-  background: #ffffff;
+  background: var(--ink-900);
 }
 
 .spine:hover .spineName {
-  color: #ffffff;
+  color: var(--ink-900);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -273,12 +273,12 @@
   font-family: var(--font-geist-mono), monospace;
   font-size: 12px;
   line-height: 1.7;
-  color: #9faeff;
+  color: var(--ink-400);
   text-wrap: pretty;
 }
 
 .caption b {
-  color: #ffffff;
+  color: var(--ink-900);
   font-weight: 500;
 }
 
