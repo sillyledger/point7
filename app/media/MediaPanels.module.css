@@ -176,9 +176,8 @@
 .inside {
   position: relative;
   z-index: 2;
-  border-top: 1px solid var(--line);
-  /* The caption is the last row inside, so the space below it is the page's
-     bottom margin rather than the caption's. */
+  /* No rule of its own: the shelf is part of the same field as the panels
+     above it, so a border here would draw a second stray line. */
   padding: 36px 0 56px;
 }
 
