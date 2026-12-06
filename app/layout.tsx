@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { JsonLd, siteGraph } from "@/lib/schema";
 
 const geist = Geist({
   variable: "--font-geist",
@@ -30,7 +31,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${geist.variable} ${geistMono.variable}`}
     >
-      <body>{children}</body>
+      <body>
+        {/* Point 7, Ryoka Group, Pieter and the site, on every page. */}
+        <JsonLd data={siteGraph} />
+        {children}
+      </body>
     </html>
   );
 }

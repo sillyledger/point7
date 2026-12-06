@@ -5,12 +5,13 @@ import { glyphs } from "@/lib/glyphs/podcasts";
 import { GlyphTitle } from "@/components/GlyphTitle";
 import { Nav } from "@/components/Nav";
 import { Rule } from "@/components/Rule";
+import { ids, JsonLd } from "@/lib/schema";
 import { SiteFooter } from "@/components/SiteFooter";
 import { ShowShelf, type Show } from "./ShowShelf";
 
 const SITE = "https://point7.be";
 const URL = `${SITE}/media/podcasts`;
-const PERSON = `${SITE}/about#person`;
+const PERSON = ids.pieter;
 const TITLE = "Podcasts · Point 7";
 const DESCRIPTION =
   "Five shows recorded in Taichung: Story Valley, Story Brew, Study Brew and Echo Room for English learners from A1 to B2, plus BENCHMARK, a personal audio journal.";
@@ -109,7 +110,7 @@ const jsonLd = {
   url: URL,
   name: TITLE,
   description: DESCRIPTION,
-  isPartOf: { "@id": `${SITE}/#website` },
+  isPartOf: { "@id": ids.website },
   about: { "@id": PERSON },
   mainEntity: {
     "@type": "ItemList",
@@ -131,12 +132,7 @@ const jsonLd = {
 export default function PodcastsPage() {
   return (
     <div className={`page-shell ${styles.page}`}>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
-        }}
-      />
+      <JsonLd data={jsonLd} />
 
       <div className={styles.top}>
         <Rule />

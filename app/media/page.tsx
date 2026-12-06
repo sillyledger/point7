@@ -5,12 +5,13 @@ import { glyphs } from "@/lib/glyphs/media";
 import { GlyphTitle } from "@/components/GlyphTitle";
 import { Nav } from "@/components/Nav";
 import { Rule } from "@/components/Rule";
+import { ids, JsonLd } from "@/lib/schema";
 import { SiteFooter } from "@/components/SiteFooter";
 import { MediaPanels, MediaShelf, type Section } from "./MediaPanels";
 
 const SITE = "https://point7.be";
 const URL = `${SITE}/media`;
-const PERSON = `${SITE}/about#person`;
+const PERSON = ids.pieter;
 const TITLE = "Media · Point 7";
 const DESCRIPTION =
   "Blogs and podcasts from Point 7: writing on building alone and life in Taiwan, plus English-learning story podcasts recorded in Taichung.";
@@ -158,7 +159,7 @@ const jsonLd = {
   url: URL,
   name: TITLE,
   description: DESCRIPTION,
-  isPartOf: { "@id": `${SITE}/#website` },
+  isPartOf: { "@id": ids.website },
   about: { "@id": PERSON },
   hasPart: [
     ...content
@@ -188,12 +189,7 @@ const jsonLd = {
 export default function MediaPage() {
   return (
     <div className={`page-shell ${styles.page}`}>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
-        }}
-      />
+      <JsonLd data={jsonLd} />
       <Rule />
       <Nav active="media" />
 

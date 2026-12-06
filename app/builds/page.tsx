@@ -5,11 +5,12 @@ import { glyphs } from "@/lib/glyphs/builds";
 import { GlyphTitle } from "@/components/GlyphTitle";
 import { Nav } from "@/components/Nav";
 import { Rule } from "@/components/Rule";
+import { ids, JsonLd } from "@/lib/schema";
 import { SiteFooter } from "@/components/SiteFooter";
 
 const SITE = "https://point7.be";
 const URL = `${SITE}/builds`;
-const PERSON = `${SITE}/about#person`;
+const PERSON = ids.pieter;
 const TITLE = "Builds · Point 7";
 const DESCRIPTION =
   "Software from Pieter Borremans: TWO, a docs editor for iPad, Study Brew, a notebook for English learners, and Sorano, a home for roadmaps and changelogs.";
@@ -91,7 +92,7 @@ const jsonLd = {
   url: URL,
   name: TITLE,
   description: DESCRIPTION,
-  isPartOf: { "@id": `${SITE}/#website` },
+  isPartOf: { "@id": ids.website },
   about: { "@id": PERSON },
   mainEntity: {
     "@type": "ItemList",
@@ -114,12 +115,7 @@ const jsonLd = {
 export default function BuildsPage() {
   return (
     <div className={`page-shell ${styles.page}`}>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
-        }}
-      />
+      <JsonLd data={jsonLd} />
 
       <div className={styles.top}>
         <Rule />

@@ -52,7 +52,12 @@ export default function ContactPage() {
         </div>
 
         <footer className={styles.footer}>
-          <span>© 2026 point7</span>
+          <span>
+            © 2026 point7 ·{" "}
+            <Link className={styles.footerLink} href="/legal">
+              legal
+            </Link>
+          </span>
           <span className={styles.flags}>🇧🇪 🇬🇧 🇹🇼 TAICHUNG · LONDON</span>
         </footer>
       </section>

@@ -1,0 +1,61 @@
+/* The shared subpage header (same values as app/docs/shared.module.css and
+   /media/content), then plain text sections down the container. */
+
+.page {
+  background: var(--bg);
+  min-height: 100vh;
+}
+
+.top {
+  position: relative;
+  z-index: 2;
+}
+
+/* 22px above the word, 30px below, the lead in the right-hand column. */
+.hero {
+  position: relative;
+  padding: 22px 0 30px;
+}
+
+.heading {
+  margin: 0;
+  font: inherit;
+  line-height: 0;
+  --display-fs: min(calc(var(--container) / 5.6), 20vh);
+}
+
+.lead {
+  max-width: 44ch;
+  margin: 22px 0 0 auto;
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--ink-600);
+  text-align: left;
+  text-wrap: pretty;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.block > * {
+  margin: 0;
+}
+
+.content > :global(.small) {
+  margin: 0;
+}
+
+@media (max-width: 860px) {
+  .lead {
+    margin-left: 0;
+  }
+}

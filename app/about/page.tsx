@@ -10,6 +10,7 @@ import { GlyphTitle } from "@/components/GlyphTitle";
 import { Mark } from "@/components/Mark";
 import { Nav } from "@/components/Nav";
 import { Rule } from "@/components/Rule";
+import { ids, JsonLd } from "@/lib/schema";
 import { SiteFooter } from "@/components/SiteFooter";
 
 // The editorial face for the about copy, as on the homepage.
@@ -45,79 +46,16 @@ export const metadata: Metadata = {
   },
 };
 
+// The site-wide graph (root layout) holds Pieter, Point 7 and Ryoka Group;
+// this page only adds the ProfilePage about him.
 const jsonLd = {
   "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "ProfilePage",
-      "@id": `${URL}#page`,
-      url: URL,
-      name: "About Pieter Borremans",
-      isPartOf: { "@id": `${SITE}/#website` },
-      mainEntity: { "@id": `${URL}#person` },
-    },
-    {
-      "@type": "WebSite",
-      "@id": `${SITE}/#website`,
-      name: "Point 7",
-      url: SITE,
-      publisher: { "@id": `${SITE}/#org` },
-    },
-    {
-      "@type": "Organization",
-      "@id": `${SITE}/#org`,
-      name: "Point 7",
-      url: SITE,
-      alternateName: ["Ryoka Group", "OnPoint VC"],
-      founder: { "@id": `${URL}#person` },
-      sameAs: ["https://www.ryokagroup.com", "https://www.onpointvc.com"],
-    },
-    {
-      "@type": "Person",
-      "@id": `${URL}#person`,
-      name: "Pieter Borremans",
-      alternateName: "江銘特",
-      jobTitle: "Founder",
-      image: IMAGE,
-      description:
-        "Writer and software founder, born in Jakarta, raised in Brussels, lived in San Francisco, Shenzhen and London, now based in Taichung, Taiwan.",
-      worksFor: { "@id": `${SITE}/#org` },
-      founder: { "@id": `${SITE}/#org` },
-      nationality: { "@type": "Country", name: "Belgium" },
-      birthPlace: {
-        "@type": "City",
-        name: "Jakarta",
-        containedInPlace: { "@type": "Country", name: "Indonesia" },
-      },
-      homeLocation: {
-        "@type": "City",
-        name: "Taichung",
-        containedInPlace: { "@type": "Country", name: "Taiwan" },
-      },
-      knowsAbout: [
-        "Software development",
-        "Entrepreneurship",
-        "Bootstrapping",
-        "Podcasting",
-        "English language learning",
-        "Writing",
-      ],
-      email: "mailto:p@ryoka.xyz",
-      sameAs: [
-        "https://pieterborremans.com",
-        "https://www.ryokagroup.com/founder",
-        "https://pieter.tw",
-        "https://www.indiehacker.blog",
-        "https://www.echoroom.xyz",
-        "https://www.linkedin.com/in/pieter-borremans/",
-        "https://www.youtube.com/@PieterBorremans",
-        "https://medium.com/@borremanspieter",
-        "https://www.f6s.com/member/pieterborremans",
-        "https://www.pinterest.com/borremanspieter/",
-        "https://open.spotify.com/show/765k4LuyZrS2sYEkXHOZ47",
-      ],
-    },
-  ],
+  "@type": "ProfilePage",
+  "@id": `${URL}#page`,
+  url: URL,
+  name: "About Pieter Borremans",
+  isPartOf: { "@id": ids.website },
+  mainEntity: { "@id": ids.pieter },
 };
 
 const route = [
@@ -141,12 +79,7 @@ const elsewhere = [
 export default function AboutPage() {
   return (
     <div className={`page-shell ${styles.page}`}>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
-        }}
-      />
+      <JsonLd data={jsonLd} />
       <Rule />
       <Nav active="about" />
 

@@ -164,6 +164,17 @@
   color: #9a9aa3;
 }
 
+/* The legal link: same mono text as the footer, darker on hover. */
+.footerLink {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.footerLink:hover {
+  color: #111113;
+}
+
 .flags {
   font-size: 12px;
   text-transform: uppercase;

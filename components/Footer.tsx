@@ -30,6 +30,7 @@ export function Footer() {
               <Link href="/media/podcasts">podcasts</Link>
               <Link href="/absurd">absurd</Link>
               <Link href="/builds">builds</Link>
+              <Link href="/legal">legal</Link>
             </div>
           </div>
         </div>
