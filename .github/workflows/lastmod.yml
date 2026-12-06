@@ -1,0 +1,53 @@
+# Safety net for the sitemap dates: on every push to main, recompute
+# lib/lastmod.json from the full git history and commit it back if it
+# changed. Only that file is ever committed. The bot's commit carries
+# [skip ci], and pushes made with GITHUB_TOKEN don't start new runs anyway.
+name: Sitemap lastmod
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# One run at a time; a newer push waits instead of racing this one.
+concurrency:
+  group: sitemap-lastmod
+  cancel-in-progress: false
+
+jobs:
+  lastmod:
+    runs-on: ubuntu-latest
+    if: github.actor != 'github-actions[bot]'
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0 # the dates come from git history
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm run lastmod
+
+      - name: Commit lib/lastmod.json if it changed
+        run: |
+          if git diff --quiet -- lib/lastmod.json; then
+            echo "lib/lastmod.json is up to date."
+            exit 0
+          fi
+          git diff -- lib/lastmod.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # --only: commit this one file, whatever else is in the tree.
+          git commit --only lib/lastmod.json -m "chore: update sitemap lastmod [skip ci]"
+          if ! git push origin HEAD:main; then
+            # main moved during the run. That push starts its own run, which
+            # recomputes from the newer history, so there's nothing to lose.
+            echo "::warning::main moved during the run; the next run will update lib/lastmod.json."
+          fi
