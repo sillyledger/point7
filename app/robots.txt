@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://point7.be/sitemap.xml
