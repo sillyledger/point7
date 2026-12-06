@@ -48,7 +48,13 @@ const entries: TreeEntry[] = [
     href: "/docs/strategy",
   },
   { no: "05", glyph: "├──", name: "03-research/", folder: true },
-  { no: "06", glyph: "├──", name: "04-experiments/", folder: true },
+  {
+    no: "06",
+    glyph: "├──",
+    name: "04-experiments/",
+    folder: true,
+    href: "/docs/experiments",
+  },
   { no: "07", glyph: "└──", name: "05-infrastructure/", folder: true },
 ];
 
