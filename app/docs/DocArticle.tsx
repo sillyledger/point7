@@ -3,6 +3,7 @@ import Link from "next/link";
 import shared from "./shared.module.css";
 import styles from "./doc.module.css";
 import prose from "./prose.module.css";
+import { plex } from "./fonts";
 import { DocTree, type TreeEntry } from "./DocTree";
 import { Nav } from "@/components/Nav";
 import { PageHero } from "@/components/PageHero";
@@ -136,7 +137,7 @@ export function DocArticle({ doc, docs }: { doc: Doc; docs: Doc[] }) {
   ];
 
   return (
-    <div className={`page-shell ${shared.page} ${styles.page}`}>
+    <div className={`page-shell ${plex.variable} ${shared.page} ${styles.page}`}>
       <JsonLd
         data={docGraph({
           path,
@@ -157,6 +158,7 @@ export function DocArticle({ doc, docs }: { doc: Doc; docs: Doc[] }) {
           word={doc.slug}
           title={doc.title}
           lead={doc.summary || undefined}
+          leadClassName={`${plex.className} ${styles.lead}`}
         />
 
         <div className={`site-container ${styles.layout}`}>

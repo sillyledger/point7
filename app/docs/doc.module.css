@@ -33,6 +33,20 @@
   max-width: 64ch;
 }
 
+/* ---------- hero lead ---------- */
+
+/* IBM Plex Sans (set by the page), sized as /media/content's lead. Replaces
+   the global .lead, so the width it gave the zone is kept here. */
+.lead {
+  max-width: 46ch;
+  margin: 0;
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--ink-600);
+  text-wrap: pretty;
+}
+
 /* ---------- meta line ---------- */
 
 .meta {
@@ -116,6 +130,7 @@
 }
 .toc a {
   display: block;
+  font-family: var(--font-plex), var(--font-geist), sans-serif;
   font-size: 14px;
   line-height: 1.45;
   color: var(--ink-500);

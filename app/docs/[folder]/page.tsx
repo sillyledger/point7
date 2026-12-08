@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { IBM_Plex_Sans } from "next/font/google";
 import styles from "../shared.module.css";
+import { plex } from "../fonts";
 import { folderGlyphs } from "@/lib/glyphs/docs-folders";
 import { GlyphTitle } from "@/components/GlyphTitle";
 import { Nav } from "@/components/Nav";
@@ -64,8 +64,6 @@ export async function generateMetadata({
   };
 }
 
-const plex = IBM_Plex_Sans({ weight: "400", subsets: ["latin"] });
-
 export default async function DocsFolderPage({
   params,
 }: PageProps<"/docs/[folder]">) {
@@ -96,7 +94,7 @@ export default async function DocsFolderPage({
   const glyphs = folderGlyphs[folder];
 
   return (
-    <div className={`page-shell ${styles.page}`}>
+    <div className={`page-shell ${plex.variable} ${styles.page}`}>
       <div className={styles.top}>
         <Rule />
         <Nav active="docs" />

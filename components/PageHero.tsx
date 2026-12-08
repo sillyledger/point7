@@ -17,12 +17,15 @@ export function PageHero({
   glyphs,
   title,
   lead,
+  leadClassName = "lead",
 }: {
   path: string;
   word: string;
   glyphs?: GlyphWord;
   title?: string;
   lead?: ReactNode;
+  /** Replaces the global `lead` class, for pages that set their own face. */
+  leadClassName?: string;
 }) {
   return (
     <section className={`site-container ${styles.hero}`}>
@@ -40,7 +43,7 @@ export function PageHero({
       {lead && (
         <div className={`zones ${styles.leadRow}`}>
           <div className="zone-b">
-            <p className="lead">{lead}</p>
+            <p className={leadClassName}>{lead}</p>
           </div>
         </div>
       )}

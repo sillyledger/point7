@@ -1,11 +1,13 @@
 /* The one stylesheet for document bodies written in the dashboard editor
-   (TipTap HTML). Type follows the site's styles: body 18px, h2 32px, h3 22px,
-   Geist throughout, ink only. Code blocks are the dark code panel. */
+   (TipTap HTML). Body copy is IBM Plex Sans at /media/content's size: 18px,
+   line-height 1.55, ink-600; strong is Plex 600. Headings stay Geist (h2 32px,
+   h3 22px). Code blocks are the dark code panel. --font-plex comes from the
+   page (app/docs/fonts.ts). */
 
 .prose {
-  font-family: var(--font-geist), sans-serif;
+  font-family: var(--font-plex), var(--font-geist), sans-serif;
   font-size: 18px;
-  line-height: 1.65;
+  line-height: 1.55;
   color: var(--ink-600);
   overflow-wrap: break-word;
 }
@@ -209,9 +211,6 @@
 }
 
 @media (max-width: 620px) {
-  .prose {
-    font-size: 17px;
-  }
   .prose :global(h1),
   .prose :global(h2) {
     margin-top: 48px;

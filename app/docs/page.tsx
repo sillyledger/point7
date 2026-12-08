@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { IBM_Plex_Sans } from "next/font/google";
 import styles from "./shared.module.css";
+import { plex } from "./fonts";
 import { glyphs } from "@/lib/glyphs/docs";
 import { GlyphTitle } from "@/components/GlyphTitle";
 import { Nav } from "@/components/Nav";
@@ -40,8 +40,6 @@ export const metadata: Metadata = {
   },
 };
 
-const plex = IBM_Plex_Sans({ weight: "400", subsets: ["latin"] });
-
 // Builds holds the products; Docs holds the reasoning behind them. The tree is
 // built from the published docs: root documents first (readme.md), then the
 // five folders. A folder links only once it holds a published document.
@@ -76,7 +74,7 @@ export const revalidate = 3600;
 export default async function DocsPage() {
   const entries = treeEntries(await getDocs());
   return (
-    <div className={`page-shell ${styles.page}`}>
+    <div className={`page-shell ${plex.variable} ${styles.page}`}>
       <div className={styles.top}>
         <Rule />
         <Nav active="docs" />

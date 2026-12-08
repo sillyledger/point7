@@ -128,7 +128,7 @@
 .summary {
   display: block;
   margin-top: 2px;
-  font-family: var(--font-geist), sans-serif;
+  font-family: var(--font-plex), var(--font-geist), sans-serif;
   font-size: 15px;
   line-height: 1.55;
   color: var(--ink-500);
