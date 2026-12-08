@@ -7,18 +7,76 @@
   padding: 8px 24px 96px;
 }
 
-.status {
-  margin: 0;
-  font-family: var(--font-geist-mono), monospace;
-  font-size: 10px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--ink-400);
+.section + .section {
+  margin-top: 48px;
+}
+
+.heading {
+  margin: 0 0 20px;
 }
 
 .body {
-  margin: 22px 0 0;
+  margin: 0;
   font-size: 16px;
   line-height: 1.7;
   color: var(--ink-600);
+}
+
+.body + .body,
+.body + .list,
+.list + .body {
+  margin-top: 18px;
+}
+
+.list {
+  margin: 18px 0;
+  padding-left: 24px;
+}
+
+.list li {
+  margin-bottom: 8px;
+}
+
+.list li::marker {
+  color: var(--ink-500);
+}
+
+.body strong,
+.note strong {
+  font-weight: 600;
+  color: var(--ink-900);
+}
+
+.note {
+  margin: 28px 0 0;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--ink-600);
+}
+
+.note + .body {
+  margin-top: 24px;
+}
+
+.scoreboard {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.arrow {
+  display: inline-flex;
+  padding-top: 2px;
+}
+
+@media (max-width: 620px) {
+  .prose {
+    padding: 8px 20px 64px;
+  }
+
+  .section + .section {
+    margin-top: 36px;
+  }
 }
