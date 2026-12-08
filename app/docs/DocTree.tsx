@@ -8,17 +8,22 @@ export type TreeEntry = {
   root?: boolean;
   readme?: boolean;
   folder?: boolean;
-  /** Only folder indexes have a destination so far; documents come later. */
+  /** Entries without a destination (empty folders) are inert. */
   href?: string;
+  /** One line under the name: a document's summary. */
+  summary?: string;
+  /** The page being read. */
+  current?: boolean;
 };
 
-/** The same tree on every docs index. Entries without an href are inert. */
+/** The same tree on every docs index and under every document. */
 export function DocTree({
   entries,
   command,
 }: {
   entries: TreeEntry[];
-  command: string;
+  /** The prompt line under the tree; left out when not set. */
+  command?: string;
 }) {
   return (
     <div className={styles.column}>
@@ -39,6 +44,9 @@ export function DocTree({
                   </span>
                 )}
                 {entry.name}
+                {entry.summary && (
+                  <span className={styles.summary}>{entry.summary}</span>
+                )}
               </span>
             </>
           );
@@ -46,12 +54,19 @@ export function DocTree({
             styles.line,
             entry.root ? styles.root : "",
             entry.href ? styles.link : "",
+            entry.summary ? styles.hasSummary : "",
+            entry.current ? styles.current : "",
           ]
             .filter(Boolean)
             .join(" ");
 
           return entry.href ? (
-            <Link key={entry.no} href={entry.href} className={className}>
+            <Link
+              key={entry.no}
+              href={entry.href}
+              className={className}
+              aria-current={entry.current ? "page" : undefined}
+            >
               {label}
             </Link>
           ) : (
@@ -62,10 +77,12 @@ export function DocTree({
         })}
       </div>
 
-      <p className={styles.prompt}>
-        <span>$</span> {command}
-        <i className={styles.cursor} aria-hidden="true" />
-      </p>
+      {command && (
+        <p className={styles.prompt}>
+          <span>$</span> {command}
+          <i className={styles.cursor} aria-hidden="true" />
+        </p>
+      )}
     </div>
   );
 }

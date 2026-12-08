@@ -112,3 +112,60 @@ export function JsonLd({ data }: { data: object }) {
     />
   );
 }
+
+/* --------------------------------------------------------------------------
+   Point 7 Docs: one TechArticle per document, with its breadcrumb trail.
+   -------------------------------------------------------------------------- */
+
+export type Crumb = { name: string; path: string };
+
+export function docGraph({
+  path,
+  title,
+  summary,
+  created,
+  updated,
+  words,
+  crumbs,
+}: {
+  path: string;
+  title: string;
+  summary: string;
+  created: string;
+  updated: string;
+  words: number;
+  crumbs: Crumb[];
+}) {
+  const url = `${SITE}${path}`;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "@id": `${url}#article`,
+        headline: title,
+        description: summary || undefined,
+        url,
+        mainEntityOfPage: url,
+        datePublished: created,
+        dateModified: updated,
+        wordCount: words,
+        inLanguage: "en",
+        author: { "@id": ids.pieter },
+        publisher: { "@id": ids.point7 },
+        isPartOf: { "@id": ids.website },
+        breadcrumb: { "@id": `${url}#breadcrumb` },
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${url}#breadcrumb`,
+        itemListElement: crumbs.map((crumb, i) => ({
+          "@type": "ListItem",
+          position: i + 1,
+          name: crumb.name,
+          item: `${SITE}${crumb.path}`,
+        })),
+      },
+    ],
+  };
+}

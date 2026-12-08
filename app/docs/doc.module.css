@@ -1,0 +1,197 @@
+/* A document page: the shared hero, then three columns on desktop (file
+   tree, reading column, outline). Only the reading column on mobile. */
+
+/* page-shell clips with overflow: hidden, which would stop the side columns
+   from sticking; clip draws the same edge without making a scroll box. */
+.page {
+  overflow: clip;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 184px minmax(0, 1fr) 184px;
+  gap: 48px;
+  align-items: start;
+  padding-bottom: 120px;
+}
+
+.left,
+.right {
+  position: sticky;
+  top: 32px;
+  max-height: calc(100vh - 64px);
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.left::-webkit-scrollbar,
+.right::-webkit-scrollbar {
+  display: none;
+}
+
+.center {
+  min-width: 0;
+  max-width: 64ch;
+}
+
+/* ---------- meta line ---------- */
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 32px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+.meta a {
+  color: var(--ink-500);
+  text-decoration: none;
+}
+.meta a:hover {
+  color: var(--ink-900);
+}
+
+/* ---------- file tree (left) ---------- */
+
+.files {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.filesRoot {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--ink-900);
+  font-weight: 500;
+  text-decoration: none;
+}
+.fileList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.fileList .fileList {
+  margin: 4px 0 8px;
+  padding-left: 12px;
+  border-left: 1px solid var(--line);
+}
+.dir,
+.file {
+  display: block;
+  padding: 4px 8px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-decoration: none;
+  border-radius: var(--radius-inner);
+}
+.dir {
+  color: var(--ink-500);
+}
+.file {
+  color: var(--ink-600);
+}
+.dir:hover,
+.file:hover {
+  color: var(--ink-900);
+  background: var(--sunken);
+}
+.file[aria-current="page"] {
+  color: var(--ink-900);
+  background: var(--sunken);
+  box-shadow: inset 2px 0 0 var(--blue);
+}
+
+/* ---------- on this page (right) ---------- */
+
+.toc ul {
+  margin: 12px 0 0;
+  padding: 0 0 0 12px;
+  list-style: none;
+  border-left: 1px solid var(--line);
+}
+.toc li + li {
+  margin-top: 8px;
+}
+.toc a {
+  display: block;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--ink-500);
+  text-decoration: none;
+}
+.toc a:hover {
+  color: var(--ink-900);
+}
+
+/* ---------- related, linked from, prev/next ---------- */
+
+.links {
+  display: grid;
+  gap: 32px;
+  margin-top: 72px;
+  padding-top: 32px;
+  border-top: 1px solid var(--line);
+}
+
+.pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 48px;
+}
+.prev,
+.next {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 24px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  text-decoration: none;
+  transition: border-color 0.16s ease;
+}
+.next {
+  grid-column: 2;
+  text-align: right;
+}
+.prev:hover,
+.next:hover {
+  border-color: var(--ink-400);
+}
+.pagerName {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 14px;
+  color: var(--ink-900);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 1024px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .left,
+  .right {
+    display: none;
+  }
+  .center {
+    margin-inline: auto;
+    width: 100%;
+  }
+}
+
+@media (max-width: 620px) {
+  .layout {
+    padding-bottom: 72px;
+  }
+  .pager {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .next {
+    grid-column: 1;
+  }
+}

@@ -110,3 +110,33 @@
     font-size: 13.5px;
   }
 }
+
+/* A document row with its summary on a second line. */
+.hasSummary {
+  align-items: start;
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+.hasSummary .no,
+.hasSummary .glyph {
+  line-height: 22px;
+}
+.hasSummary .name {
+  white-space: normal;
+  line-height: 22px;
+}
+.summary {
+  display: block;
+  margin-top: 2px;
+  font-family: var(--font-geist), sans-serif;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--ink-500);
+}
+
+.current {
+  background: var(--sunken);
+}
+.current::before {
+  transform: scaleY(1);
+}

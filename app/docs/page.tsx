@@ -7,6 +7,14 @@ import { Nav } from "@/components/Nav";
 import { Rule } from "@/components/Rule";
 import { SiteFooter } from "@/components/SiteFooter";
 import { DocTree, type TreeEntry } from "./DocTree";
+import {
+  FOLDERS,
+  docPath,
+  docsIn,
+  folderNo,
+  getDocs,
+  type Doc,
+} from "@/lib/docs";
 
 const SITE = "https://point7.be";
 const URL = `${SITE}/docs`;
@@ -34,31 +42,39 @@ export const metadata: Metadata = {
 
 const plex = IBM_Plex_Sans({ weight: "400", subsets: ["latin"] });
 
-// Builds holds the products; Docs holds the reasoning behind them. Only the
-// folder index has a destination so far — documents are added page by page.
-const entries: TreeEntry[] = [
-  { no: "01", name: "/docs", root: true },
-  { no: "02", glyph: "├──", name: "readme.md", readme: true },
-  { no: "03", glyph: "├──", name: "01-foundation/", folder: true },
-  {
-    no: "04",
-    glyph: "├──",
-    name: "02-strategy/",
-    folder: true,
-    href: "/docs/strategy",
-  },
-  { no: "05", glyph: "├──", name: "03-research/", folder: true },
-  {
-    no: "06",
-    glyph: "├──",
-    name: "04-experiments/",
-    folder: true,
-    href: "/docs/experiments",
-  },
-  { no: "07", glyph: "└──", name: "05-infrastructure/", folder: true },
-];
+// Builds holds the products; Docs holds the reasoning behind them. The tree is
+// built from the published docs: root documents first (readme.md), then the
+// five folders. A folder links only once it holds a published document.
+function treeEntries(docs: Doc[]): TreeEntry[] {
+  const rootDocs = docsIn(docs, null);
+  const rows: Omit<TreeEntry, "no" | "glyph">[] = [
+    ...(rootDocs.length
+      ? rootDocs.map((doc) => ({
+          name: `${doc.slug}.md`,
+          readme: doc.slug === "readme",
+          href: docPath(doc),
+        }))
+      : [{ name: "readme.md", readme: true }]),
+    ...FOLDERS.map((folder) => ({
+      name: `${folderNo(folder)}-${folder}/`,
+      folder: true,
+      href: docsIn(docs, folder).length ? `/docs/${folder}` : undefined,
+    })),
+  ];
+  return [
+    { no: "01", name: "/docs", root: true },
+    ...rows.map((row, i) => ({
+      ...row,
+      no: String(i + 2).padStart(2, "0"),
+      glyph: i === rows.length - 1 ? "└──" : "├──",
+    })),
+  ];
+}
 
-export default function DocsPage() {
+export const revalidate = 3600;
+
+export default async function DocsPage() {
+  const entries = treeEntries(await getDocs());
   return (
     <div className={`page-shell ${styles.page}`}>
       <div className={styles.top}>
