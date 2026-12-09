@@ -75,7 +75,7 @@ export const shows: Show[] = [
     slug: "benchmark",
     name: "benchmark",
     proper: "BENCHMARK",
-    href: "https://open.spotify.com/show/765k4LuyZrS2sYEkXHOZ47",
+    href: "/media/podcasts/benchmark",
     level: "—",
     tag: "the exception",
     range: null,

@@ -169,6 +169,40 @@ const sheets: Record<string, Sheet> = {
       },
     ],
   },
+  benchmark: {
+    slug: "benchmark",
+    name: "BENCHMARK",
+    description:
+      "A personal audio journal with no set schedule, recorded at random, about what I'm building and figuring out.",
+    lead: (
+      <>
+        My podcast. I talk about what I’m building and what I’m figuring out
+        along the way. <strong>No set schedule — I record it at random.</strong>
+      </>
+    ),
+    sameAs: "https://www.pieterborremans.com/podcast",
+    panels: [
+      {
+        code: "no schedule · no level",
+        title: "when it happens",
+        copy: "There is no rhythm to it. I record when there's something worth talking about.",
+        foot: "pieterborremans.com/podcast",
+        href: "https://www.pieterborremans.com/podcast",
+      },
+      {
+        code: "personal audio journal",
+        title: "no lesson plan",
+        copy: "No vocabulary list, no level ladder. Just notes on what I'm building, reading and thinking about.",
+        foot: "the exception",
+      },
+      {
+        code: "spotify / apple / castbox",
+        title: "out there",
+        copy: "Available on Spotify, Apple Podcasts and Castbox. This one sits outside the English-learning scale.",
+        foot: "listen wherever",
+      },
+    ],
+  },
 };
 
 function getSheet(slug: string): Sheet | undefined {

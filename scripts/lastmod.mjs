@@ -43,6 +43,7 @@ export const sources = {
   "/media/podcasts/story-valley": ["app/media/podcasts/[slug]", "lib/podcasts.ts"],
   "/media/podcasts/story-brew": ["app/media/podcasts/[slug]", "lib/podcasts.ts"],
   "/media/podcasts/study-brew": ["app/media/podcasts/[slug]", "lib/podcasts.ts"],
+  "/media/podcasts/benchmark": ["app/media/podcasts/[slug]", "lib/podcasts.ts"],
   "/absurd": [
     "app/absurd/page.tsx",
     "app/absurd/absurd.module.css",
