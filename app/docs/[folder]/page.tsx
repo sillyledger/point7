@@ -84,7 +84,6 @@ export default async function DocsFolderPage({
         no: String(i + 3).padStart(2, "0"),
         glyph: i === inFolder.length - 1 ? "└──" : "├──",
         name: `${doc.slug}.md`,
-        summary: doc.summary || undefined,
         href: docPath(doc),
       }))
     : [{ no: "03", glyph: "└──", name: ".gitkeep" }];
