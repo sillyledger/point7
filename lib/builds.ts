@@ -22,6 +22,8 @@ export type Build = {
   runsOn: string;
   /** Optional category, shown instead of `kind` in the spec row. */
   category?: string;
+  /** Free products carry a zero-price Offer in structured data. */
+  free?: boolean;
   kind: string;
   lead: { before: string; strong: string; after?: string };
   note: string;
@@ -78,17 +80,21 @@ export const builds: Build[] = [
     href: "/builds/sorano",
     site: "https://www.sorano.space",
     domain: "sorano.space",
-    description: "Roadmap, changelog and community votes.",
+    description:
+      "Roadmap, changelog and community votes. Free SaaS, no paywalls.",
     command: '> vote("roadmap")',
-    output: ["$ sorano roadmap", "$ sorano changelog", "✓ votes open"],
+    output: ["$ sorano roadmap", "$ sorano changelog", "✓ free · no paywalls"],
     os: "Web",
     runsOn: "Web",
+    category: "Free SaaS · Roadmaps",
+    free: true,
     kind: "roadmap · changelog",
     lead: {
       before: "Roadmap, changelog and community votes. ",
-      strong: "What shipped, what is planned, what people want next.",
+      strong: "Free SaaS, no paywalls.",
+      after: " What shipped, what is planned, what people want next.",
     },
-    note: "Sorano is a home for the roadmap, the changelog and the votes between them. See what shipped, follow what is planned, and vote on what should come next.",
+    note: "Sorano is a home for the roadmap, the changelog and the votes between them. See what shipped, follow what is planned, and vote on what should come next. Free, with no paywalls.",
   },
 ];
 

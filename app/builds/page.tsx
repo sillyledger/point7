@@ -14,7 +14,7 @@ const URL = `${SITE}/builds`;
 const PERSON = ids.pieter;
 const TITLE = "Builds · Point 7";
 const DESCRIPTION =
-  "Software from Pieter Borremans: TWO, a split-view docs editor for web with a Mac beta and iPadOS planned, Study Brew, a notebook for English learners, and Sorano, a home for roadmaps and changelogs.";
+  "Software from Pieter Borremans: TWO, a split-view docs editor for web with a Mac beta and iPadOS planned, Study Brew, a notebook for English learners, and Sorano, a free home for roadmaps and changelogs.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -60,6 +60,15 @@ const jsonLd = {
         applicationCategory: "WebApplication",
         operatingSystem: build.os,
         author: { "@id": PERSON },
+        ...(build.free
+          ? {
+              offers: {
+                "@type": "Offer",
+                price: "0",
+                priceCurrency: "USD",
+              },
+            }
+          : {}),
       },
     })),
   },
@@ -82,8 +91,8 @@ export default function BuildsPage() {
 
           <p className={`${plex.className} ${styles.lead}`}>
             Three products I design, build and run myself: a split-view docs
-            editor, a notebook for English learners, and a home for roadmaps
-            and changelogs.
+            editor, a notebook for English learners, and a free home for
+            roadmaps and changelogs.
           </p>
         </div>
       </div>

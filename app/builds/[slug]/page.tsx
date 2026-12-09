@@ -76,6 +76,15 @@ export default async function BuildPage({
     applicationCategory: "WebApplication",
     operatingSystem: build.os,
     author: { "@id": ids.pieter },
+    ...(build.free
+      ? {
+          offers: {
+            "@type": "Offer",
+            price: "0",
+            priceCurrency: "USD",
+          },
+        }
+      : {}),
   };
 
   return (
