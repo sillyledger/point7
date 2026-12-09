@@ -153,7 +153,7 @@ export default async function BuildPage({
                 target="_blank"
                 rel="noreferrer"
               >
-                {build.domain} ↗
+                {build.domain}
               </a>
             </span>
           </div>
