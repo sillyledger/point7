@@ -41,7 +41,7 @@ export const absurd: AbsurdProject[] = [
       [p("})")],
     ],
     buildTime: "One afternoon.",
-    builtWith: "Hy4-Flash in Opencode, one prompt at a time.",
+    builtWith: "Hy4-Flash in Opencode.",
     purpose: "None, unless bragging about dead projects counts.",
     story: [
       "Four projects in the ground, each with a cause of death and the exact moment it stopped being worth the effort. Cooked, undecided, mislabelled, burnt — that is the whole taxonomy.",
@@ -61,12 +61,13 @@ export const absurd: AbsurdProject[] = [
       [p("facts.random()")],
       [c("// → you didn't need this")],
     ],
-    buildTime: "Two evenings, mostly on the card layout.",
-    builtWith: "Hy4-Flash in Opencode, plus a spreadsheet of facts.",
-    purpose: "A party trick with a database behind it.",
+    buildTime:
+      "Two months, one long break, and almost a third of a week's Claude limit spent on a swipe gesture.",
+    builtWith: "Claude Code, the Stupid Hit setup, and a big JSON file of facts.",
+    purpose: "A party trick with a JSON file behind it.",
     story: [
-      "Five hundred facts, one at a time, each with a category and a source. The whole interface is a single card you can swipe.",
-      "It exists because I kept looking things up and forgetting them. Writing them down did not help either, so now they are a website.",
+      "Five hundred facts in a big JSON file, a card you swipe, a surprise button and a share button. The plan is around 50 more facts a month, enough to keep it alive without turning it into a job.",
+      "It came off the Idea Bench on the same setup as Stupid Hit. Most of the friction was one argument with Claude: swipe left means next card, every time.",
     ],
   },
   {
