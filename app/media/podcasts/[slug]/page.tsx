@@ -134,6 +134,41 @@ const sheets: Record<string, Sheet> = {
       },
     ],
   },
+  "study-brew": {
+    slug: "study-brew",
+    name: "Study Brew",
+    description:
+      "B1–B2 everyday stories in clear English, about five minutes, with recurring characters.",
+    lead: (
+      <>
+        B1–B2 everyday stories in clear English. About five minutes, with
+        <strong> Anna, Daniel, Lisa and Chloe</strong> across daily life, travel
+        and work.
+      </>
+    ),
+    sameAs: "https://studybrew.co/stories?show=study-brew",
+    panels: [
+      {
+        code: "B1 — B2 · about 5 min",
+        title: "everyday stories",
+        copy: "Daily life, travel and work. Read by a non-native speaker who learned English too.",
+        foot: "studybrew.co/stories?show=study-brew",
+        href: "https://studybrew.co/stories?show=study-brew",
+      },
+      {
+        code: "recurring characters",
+        title: "the regulars",
+        copy: "Anna the curious traveller, Daniel the quiet problem-solver, Lisa the new starter and Chloe the student abroad.",
+        foot: "characters you know",
+      },
+      {
+        code: "listen and keep words",
+        title: "real english",
+        copy: "Clear English, not AI voices. Listen, read along, and keep the words you want to remember.",
+        foot: "study brew account",
+      },
+    ],
+  },
 };
 
 function getSheet(slug: string): Sheet | undefined {

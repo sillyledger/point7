@@ -31,6 +31,11 @@ const pages: Entry[] = [
     changeFrequency: "monthly" as const,
     priority: 0.5,
   },
+  {
+    path: "/media/podcasts/study-brew",
+    changeFrequency: "monthly" as const,
+    priority: 0.5,
+  },
   { path: "/absurd", changeFrequency: "monthly", priority: 0.7 },
   ...absurd.map((project) => ({
     path: `/absurd/${project.slug}`,
