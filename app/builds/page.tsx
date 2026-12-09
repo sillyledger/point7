@@ -14,7 +14,7 @@ const URL = `${SITE}/builds`;
 const PERSON = ids.pieter;
 const TITLE = "Builds · Point 7";
 const DESCRIPTION =
-  "Software from Pieter Borremans: TWO, a docs editor for iPad, Study Brew, a notebook for English learners, and Sorano, a home for roadmaps and changelogs.";
+  "Software from Pieter Borremans: TWO, a split-view docs editor for web with a Mac beta and iPadOS planned, Study Brew, a notebook for English learners, and Sorano, a home for roadmaps and changelogs.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -81,9 +81,9 @@ export default function BuildsPage() {
           </h1>
 
           <p className={`${plex.className} ${styles.lead}`}>
-            Three products I design, build and run myself: a docs editor for
-            iPad, a notebook for English learners, and a home for roadmaps and
-            changelogs.
+            Three products I design, build and run myself: a split-view docs
+            editor, a notebook for English learners, and a home for roadmaps
+            and changelogs.
           </p>
         </div>
       </div>
