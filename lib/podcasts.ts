@@ -27,7 +27,7 @@ export const shows: Show[] = [
     slug: "story-valley",
     name: "story valley",
     proper: "Story Valley",
-    href: "https://studybrew.co/stories/story-valley",
+    href: "/media/podcasts/story-valley",
     level: "A1 — A2",
     tag: "for kids",
     range: [1, 2],

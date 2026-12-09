@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { IBM_Plex_Sans } from "next/font/google";
 import { notFound } from "next/navigation";
+import type { ReactNode } from "react";
 import { Nav } from "@/components/Nav";
 import { Rule } from "@/components/Rule";
 import { ids, JsonLd } from "@/lib/schema";
@@ -9,53 +10,143 @@ import { getShow, shows } from "@/lib/podcasts";
 import styles from "./show.module.css";
 
 const SITE = "https://point7.be";
-const URL = `${SITE}/media/podcasts/echo-room`;
-const TITLE = "Echo Room — Point 7";
-const DESCRIPTION =
-  "B2 English at a natural pace. One topic per episode, five to ten minutes, averaging around seven.";
 
-export const metadata: Metadata = {
-  title: TITLE,
-  description: DESCRIPTION,
-  alternates: { canonical: URL },
-  openGraph: {
-    type: "website",
-    url: URL,
-    title: TITLE,
-    description: DESCRIPTION,
-    siteName: "Point 7",
+type Panel = {
+  code: string;
+  title: string;
+  copy: string;
+  foot: string;
+  href?: string;
+};
+
+type Sheet = {
+  slug: string;
+  name: string;
+  description: string;
+  lead: ReactNode;
+  sameAs: string;
+  panels: [Panel, Panel, Panel];
+};
+
+const sheets: Record<string, Sheet> = {
+  "echo-room": {
+    slug: "echo-room",
+    name: "Echo Room",
+    description:
+      "B2 English at a natural pace. One topic per episode, five to ten minutes, averaging around seven.",
+    lead: (
+      <>
+        B2 English at a natural pace. One topic per episode, five to ten minutes,
+        averaging around seven. <strong>Echo Room</strong> is ordinary life
+        without the classroom voice.
+      </>
+    ),
+    sameAs: "https://www.echoroom.xyz",
+    panels: [
+      {
+        code: "B2 English",
+        title: "one topic",
+        copy: "Each episode takes one subject and stays with it. No lesson plan attached, just something worth listening to.",
+        foot: "echoroom.xyz",
+        href: "https://www.echoroom.xyz",
+      },
+      {
+        code: "natural pace",
+        title: "no classroom",
+        copy: "Clear English at the speed people actually speak. B2 without the lesson-plan voice.",
+        foot: "ordinary life",
+      },
+      {
+        code: "5–10 min range",
+        title: "≈ 7 minutes",
+        copy: "Most episodes land around seven minutes. Long enough to get into a subject, short enough to fit between other things.",
+        foot: "average length",
+      },
+    ],
   },
-  twitter: {
-    card: "summary_large_image",
-    title: TITLE,
-    description: DESCRIPTION,
+  "story-valley": {
+    slug: "story-valley",
+    name: "Story Valley",
+    description:
+      "A1–A2 English stories for kids, three to four minutes long, read slowly by a non-native speaker who learned English too.",
+    lead: (
+      <>
+        A1–A2 English stories for kids, read slowly by a non-native speaker who
+        learned English too. <strong>Listen together, read along, and keep the
+        words.</strong>
+      </>
+    ),
+    sameAs: "https://studybrew.co/stories/story-valley",
+    panels: [
+      {
+        code: "A1 — A2 · 3–4 min",
+        title: "short stories",
+        copy: "Stories about Sara, Lucy, Tom and Ben. Made for kids to enjoy, and for grown-ups learning English with them.",
+        foot: "studybrew.co/stories/story-valley",
+        href: "https://studybrew.co/stories/story-valley",
+      },
+      {
+        code: "read by a learner",
+        title: "slow and clear",
+        copy: "Short sentences, read slowly by someone who learned English too. No ads, no sign-up.",
+        foot: "listen together",
+      },
+      {
+        code: "full text + words",
+        title: "read along",
+        copy: "Every story has its full text and words to know. Saved words come back in daily review.",
+        foot: "study brew account",
+      },
+    ],
   },
 };
+
+function getSheet(slug: string): Sheet | undefined {
+  return sheets[slug];
+}
 
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return [{ slug: "echo-room" }];
+  return Object.values(sheets).map((sheet) => ({ slug: sheet.slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const sheet = getSheet(slug);
+  if (!sheet) return {};
+
+  const URL = `${SITE}/media/podcasts/${sheet.slug}`;
+  const TITLE = `${sheet.name} — Point 7`;
+
+  return {
+    title: TITLE,
+    description: sheet.description,
+    alternates: { canonical: URL },
+    openGraph: {
+      type: "website",
+      url: URL,
+      title: TITLE,
+      description: sheet.description,
+      siteName: "Point 7",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: TITLE,
+      description: sheet.description,
+    },
+  };
 }
 
 const plex = IBM_Plex_Sans({ weight: "400", subsets: ["latin"] });
 
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "PodcastSeries",
-  "@id": `${URL}#show`,
-  url: URL,
-  name: "Echo Room",
-  description: DESCRIPTION,
-  author: { "@id": ids.pieter },
-  inLanguage: "en",
-  sameAs: ["https://www.echoroom.xyz"],
-};
-
 /**
  * A single show as a sheet: the light ground stays, cobalt is one field
- * inside the grid. Only Echo Room has an internal page so far; the other
- * spines still go straight to their own sites.
+ * inside the grid. Each sheet is driven by data in this file.
  */
 export default async function PodcastShowPage({
   params,
@@ -64,9 +155,23 @@ export default async function PodcastShowPage({
 }) {
   const { slug } = await params;
   const show = getShow(slug);
-  if (!show) notFound();
+  const sheet = getSheet(slug);
+  if (!show || !sheet) notFound();
 
+  const URL = `${SITE}/media/podcasts/${sheet.slug}`;
   const others = shows.filter((item) => item.slug !== show.slug);
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "PodcastSeries",
+    "@id": `${URL}#show`,
+    url: URL,
+    name: sheet.name,
+    description: sheet.description,
+    author: { "@id": ids.pieter },
+    inLanguage: "en",
+    sameAs: [sheet.sameAs],
+  };
 
   return (
     <div className={`page-shell ${styles.page}`}>
@@ -84,71 +189,66 @@ export default async function PodcastShowPage({
           <h1 className={styles.heading}>{show.name}</h1>
           <div className={styles.leadRow}>
             <div />
-            <p className={`${plex.className} ${styles.lead}`}>
-              B2 English at a natural pace. One topic per episode, five to ten
-              minutes, averaging around seven. <strong>Echo Room</strong> is
-              ordinary life without the classroom voice.
-            </p>
+            <p className={`${plex.className} ${styles.lead}`}>{sheet.lead}</p>
           </div>
         </section>
       </div>
 
       <main className="page-main">
-        <section className={`site-container ${styles.panels}`} aria-label="Echo Room">
-          <a
-            className={`${styles.panel} ${styles.primary}`}
-            href="https://www.echoroom.xyz"
-            target="_blank"
-            rel="noreferrer"
-          >
-            <span className={styles.code}>B2 English</span>
-            <h2 className={styles.panelTitle}>one topic</h2>
-            <p className={`${plex.className} ${styles.panelCopy}`}>
-              Each episode takes one subject and stays with it. No lesson plan
-              attached, just something worth listening to.
-            </p>
-            <div className={styles.panelFoot}>
-              <span>echoroom.xyz</span>
-              <svg
-                className={styles.arrow}
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.6"
-                aria-hidden="true"
+        <section
+          className={`site-container ${styles.panels}`}
+          aria-label={`${show.name} details`}
+        >
+          {sheet.panels.map((panel, index) => {
+            const body = (
+              <>
+                <span className={styles.code}>{panel.code}</span>
+                <h2 className={styles.panelTitle}>{panel.title}</h2>
+                <p className={`${plex.className} ${styles.panelCopy}`}>
+                  {panel.copy}
+                </p>
+                <div className={styles.panelFoot}>
+                  <span>{panel.foot}</span>
+                  {panel.href ? (
+                    <svg
+                      className={styles.arrow}
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.6"
+                      aria-hidden="true"
+                    >
+                      <path d="M6.5 17.5 17.5 6.5M9 6.5h8.5V15" />
+                    </svg>
+                  ) : (
+                    <span>—</span>
+                  )}
+                </div>
+              </>
+            );
+
+            const className = `${styles.panel} ${
+              index === 0 ? styles.primary : ""
+            }`;
+
+            return panel.href ? (
+              <a
+                key={panel.title}
+                className={className}
+                href={panel.href}
+                target="_blank"
+                rel="noreferrer"
               >
-                <path d="M6.5 17.5 17.5 6.5M9 6.5h8.5V15" />
-              </svg>
-            </div>
-          </a>
-
-          <div className={styles.panel}>
-            <span className={styles.code}>natural pace</span>
-            <h2 className={styles.panelTitle}>no classroom</h2>
-            <p className={`${plex.className} ${styles.panelCopy}`}>
-              Clear English at the speed people actually speak. B2 without the
-              lesson-plan voice.
-            </p>
-            <div className={styles.panelFoot}>
-              <span>ordinary life</span>
-              <span>—</span>
-            </div>
-          </div>
-
-          <div className={styles.panel}>
-            <span className={styles.code}>5–10 min range</span>
-            <h2 className={styles.panelTitle}>≈ 7 minutes</h2>
-            <p className={`${plex.className} ${styles.panelCopy}`}>
-              Most episodes land around seven minutes. Long enough to get into a
-              subject, short enough to fit between other things.
-            </p>
-            <div className={styles.panelFoot}>
-              <span>average length</span>
-              <span>—</span>
-            </div>
-          </div>
+                {body}
+              </a>
+            ) : (
+              <div key={panel.title} className={className}>
+                {body}
+              </div>
+            );
+          })}
         </section>
 
         <section className={`site-container ${styles.shelf}`} aria-label="Other shows">
