@@ -17,6 +17,11 @@
   padding: 22px 0 30px;
 }
 
+/* The path label on folder pages: 24px above the word, as in PageHero. */
+.path {
+  margin: 0 0 24px;
+}
+
 .heading {
   margin: 0;
   font: inherit;

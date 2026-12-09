@@ -19,7 +19,8 @@ export function PageHero({
   lead,
   leadClassName = "lead",
 }: {
-  path: string;
+  /** Plain text, or a node with linked parts. */
+  path: ReactNode;
   word: string;
   glyphs?: GlyphWord;
   title?: string;

@@ -1,0 +1,10 @@
+/* Path parts keep the label's colour; a solid underline on hover. */
+.link {
+  color: inherit;
+  text-decoration: none;
+}
+.link:hover {
+  text-decoration: underline solid currentColor;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}

@@ -68,6 +68,10 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
+.count {
+  color: var(--ink-400);
+  opacity: 0.75;
+}
 .readme {
   color: var(--blue);
 }

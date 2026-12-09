@@ -42,7 +42,8 @@ export const metadata: Metadata = {
 
 // Builds holds the products; Docs holds the reasoning behind them. The tree is
 // built from the published docs: root documents first (readme.md), then the
-// five folders. A folder links only once it holds a published document.
+// five folders, each with its count of published documents. A folder links
+// only once it holds one.
 function treeEntries(docs: Doc[]): TreeEntry[] {
   const rootDocs = docsIn(docs, null);
   const rows: Omit<TreeEntry, "no" | "glyph">[] = [
@@ -53,11 +54,15 @@ function treeEntries(docs: Doc[]): TreeEntry[] {
           href: docPath(doc),
         }))
       : [{ name: "readme.md", readme: true }]),
-    ...FOLDERS.map((folder) => ({
-      name: `${folderNo(folder)}-${folder}/`,
-      folder: true,
-      href: docsIn(docs, folder).length ? `/docs/${folder}` : undefined,
-    })),
+    ...FOLDERS.map((folder) => {
+      const count = docsIn(docs, folder).length;
+      return {
+        name: `${folderNo(folder)}-${folder}/`,
+        folder: true,
+        count,
+        href: count ? `/docs/${folder}` : undefined,
+      };
+    }),
   ];
   return [
     { no: "01", name: "/docs", root: true },

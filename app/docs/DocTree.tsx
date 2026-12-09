@@ -12,6 +12,8 @@ export type TreeEntry = {
   href?: string;
   /** One line under the name: a document's summary. */
   summary?: string;
+  /** Published docs in a folder, shown after its name. */
+  count?: number;
   /** The page being read. */
   current?: boolean;
 };
@@ -44,6 +46,9 @@ export function DocTree({
                   </span>
                 )}
                 {entry.name}
+                {entry.count !== undefined && (
+                  <span className={styles.count}> ({entry.count})</span>
+                )}
                 {entry.summary && (
                   <span className={styles.summary}>{entry.summary}</span>
                 )}

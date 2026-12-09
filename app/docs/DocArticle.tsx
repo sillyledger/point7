@@ -5,6 +5,7 @@ import styles from "./doc.module.css";
 import prose from "./prose.module.css";
 import { plex } from "./fonts";
 import { DocTree, type TreeEntry } from "./DocTree";
+import { DocPath } from "./DocPath";
 import { Nav } from "@/components/Nav";
 import { PageHero } from "@/components/PageHero";
 import { Rule } from "@/components/Rule";
@@ -88,6 +89,10 @@ function FileTree({ docs, current }: { docs: Doc[]; current: Doc }) {
           <li key={folder}>
             <Link href={`/docs/${folder}`} className={styles.dir}>
               {folderNo(folder)}-{folder}/
+              <span className={styles.count}>
+                {" "}
+                ({docsIn(docs, folder).length})
+              </span>
             </Link>
             <ul className={styles.fileList}>
               {docsIn(docs, folder).map((doc) => (
@@ -154,7 +159,18 @@ export function DocArticle({ doc, docs }: { doc: Doc; docs: Doc[] }) {
 
       <main className="page-main">
         <PageHero
-          path={`point7.be/${fullPath(doc)}`}
+          path={
+            <DocPath
+              parts={[
+                { name: "point7.be" },
+                { name: "docs", href: "/docs" },
+                ...(doc.folder
+                  ? [{ name: doc.folder, href: `/docs/${doc.folder}` }]
+                  : []),
+                { name: fileName(doc) },
+              ]}
+            />
+          }
           word={doc.slug}
           title={doc.title}
           lead={doc.summary || undefined}

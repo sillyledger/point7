@@ -9,6 +9,7 @@ import { Rule } from "@/components/Rule";
 import { SiteFooter } from "@/components/SiteFooter";
 import { DocTree, type TreeEntry } from "../DocTree";
 import { DocArticle, docMetadata } from "../DocArticle";
+import { DocPath } from "../DocPath";
 import {
   FOLDERS,
   FOLDER_LEADS,
@@ -80,15 +81,16 @@ export default async function DocsFolderPage({
   const inFolder = docsIn(docs, folder);
   const rows: TreeEntry[] = inFolder.length
     ? inFolder.map((doc, i) => ({
-        no: String(i + 2).padStart(2, "0"),
+        no: String(i + 3).padStart(2, "0"),
         glyph: i === inFolder.length - 1 ? "└──" : "├──",
         name: `${doc.slug}.md`,
         summary: doc.summary || undefined,
         href: docPath(doc),
       }))
-    : [{ no: "02", glyph: "└──", name: ".gitkeep" }];
+    : [{ no: "03", glyph: "└──", name: ".gitkeep" }];
   const entries: TreeEntry[] = [
     { no: "01", name: `/${folder}`, root: true },
+    { no: "02", glyph: "├──", name: "../", href: "/docs" },
     ...rows,
   ];
   const glyphs = folderGlyphs[folder];
@@ -101,6 +103,16 @@ export default async function DocsFolderPage({
 
         <section className={styles.hero}>
           <div className="site-container">
+            <p className={`label ${styles.path}`}>
+              <DocPath
+                parts={[
+                  { name: "point7.be" },
+                  { name: "docs", href: "/docs" },
+                  { name: folder },
+                  { name: "" },
+                ]}
+              />
+            </p>
             <h1 className={styles.heading}>
               <span className="sr-only">{title(folder)}</span>
               {glyphs ? (
