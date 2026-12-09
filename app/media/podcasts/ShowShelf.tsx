@@ -1,28 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import type { Show } from "@/lib/podcasts";
 import styles from "./podcasts.module.css";
-
-export type Show = {
-  /** As set on the page: the site is lowercase everywhere. */
-  name: string;
-  /** The show's own casing, for the structured data only. */
-  proper?: string;
-  href: string;
-  /** Level as shown above the spine, e.g. "A1 — A2". */
-  level: string;
-  /** One-word descriptor under the floor line. */
-  tag: string;
-  /** Which of the four levels (1 = A1 … 4 = B2) the show covers. */
-  range: [number, number] | null;
-  /**
-   * The vertical mono line beside the name. `{hl}…{/hl}` marks the word that
-   * carries the accent — the part that says what the show actually is.
-   */
-  code: string;
-  description: string;
-  exception?: boolean;
-};
 
 const LEVELS = [1, 2, 3, 4];
 
@@ -59,60 +39,62 @@ export function ShowShelf({
   return (
     <section className={styles.shelf} aria-label="Podcast shows">
       <div className={`site-container ${styles.grid}`}>
-        {shows.map((show) => (
-          <a
-            key={show.name}
-            href={show.href}
-            target="_blank"
-            rel="noreferrer"
-            className={
-              show.exception ? `${styles.spine} ${styles.exception}` : styles.spine
-            }
-            onMouseEnter={() => setActive(show)}
-            onMouseLeave={() => setActive(null)}
-            onFocus={() => setActive(show)}
-            onBlur={() => setActive(null)}
-          >
-            <span className={styles.head}>
-              <span className={styles.meter} aria-hidden="true">
-                {LEVELS.map((level) => (
-                  <i
-                    key={level}
-                    className={
-                      show.range && level >= show.range[0] && level <= show.range[1]
-                        ? styles.on
-                        : undefined
-                    }
-                  />
-                ))}
+        {shows.map((show) => {
+          const internal = show.href.startsWith("/");
+          return (
+            <a
+              key={show.name}
+              href={show.href}
+              {...(internal ? {} : { target: "_blank", rel: "noreferrer" })}
+              className={
+                show.exception ? `${styles.spine} ${styles.exception}` : styles.spine
+              }
+              onMouseEnter={() => setActive(show)}
+              onMouseLeave={() => setActive(null)}
+              onFocus={() => setActive(show)}
+              onBlur={() => setActive(null)}
+            >
+              <span className={styles.head}>
+                <span className={styles.meter} aria-hidden="true">
+                  {LEVELS.map((level) => (
+                    <i
+                      key={level}
+                      className={
+                        show.range && level >= show.range[0] && level <= show.range[1]
+                          ? styles.on
+                          : undefined
+                      }
+                    />
+                  ))}
+                </span>
+                <span className={styles.level}>{show.level}</span>
               </span>
-              <span className={styles.level}>{show.level}</span>
-            </span>
 
-            <span className={styles.body}>
-              <span className={styles.name}>{show.name}</span>
-              <CodeLine code={show.code} />
-            </span>
-
-            <span className={`${plex} ${styles.desc}`}>{show.description}</span>
-
-            <span className={styles.foot}>
-              <span className={styles.tag}>{show.tag}</span>
-              <span className={styles.arrow} aria-hidden="true">
-                <svg
-                  width="20"
-                  height="20"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.5"
-                >
-                  <path d="M6.5 17.5 17.5 6.5M9 6.5h8.5V15" />
-                </svg>
+              <span className={styles.body}>
+                <span className={styles.name}>{show.name}</span>
+                <CodeLine code={show.code} />
               </span>
-            </span>
-          </a>
-        ))}
+
+              <span className={`${plex} ${styles.desc}`}>{show.description}</span>
+
+              <span className={styles.foot}>
+                <span className={styles.tag}>{show.tag}</span>
+                <span className={styles.arrow} aria-hidden="true">
+                  <svg
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                  >
+                    <path d="M6.5 17.5 17.5 6.5M9 6.5h8.5V15" />
+                  </svg>
+                </span>
+              </span>
+            </a>
+          );
+        })}
       </div>
 
       <div className={styles.caption}>

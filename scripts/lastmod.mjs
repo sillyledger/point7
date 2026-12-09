@@ -34,7 +34,12 @@ export const sources = {
     "lib/glyphs/media.ts",
   ],
   "/media/content": ["app/media/content", "lib/glyphs/content.ts"],
-  "/media/podcasts": ["app/media/podcasts", "lib/glyphs/podcasts.ts"],
+  "/media/podcasts": [
+    "app/media/podcasts",
+    "lib/podcasts.ts",
+    "lib/glyphs/podcasts.ts",
+  ],
+  "/media/podcasts/echo-room": ["app/media/podcasts/[slug]", "lib/podcasts.ts"],
   "/absurd": [
     "app/absurd/page.tsx",
     "app/absurd/absurd.module.css",

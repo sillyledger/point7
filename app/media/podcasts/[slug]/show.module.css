@@ -1,0 +1,249 @@
+/* One show, as a sheet: light ground, cobalt field inside the grid. */
+
+.page {
+  --bg: #f6f6f4;
+  --blue: #1d3df2;
+  background: var(--bg);
+}
+
+.top {
+  position: relative;
+  z-index: 2;
+}
+
+.hero {
+  padding: 48px 0 34px;
+}
+
+.breadcrumb {
+  margin: 0;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-500);
+}
+
+.breadcrumb b {
+  color: var(--blue);
+  font-weight: 500;
+}
+
+.heading {
+  margin: 20px 0 0;
+  font-size: clamp(72px, 10.4vw, 136px);
+  font-weight: 600;
+  line-height: 0.86;
+  letter-spacing: -0.07em;
+  color: var(--ink-900);
+}
+
+.leadRow {
+  display: grid;
+  grid-template-columns: var(--rule-1) minmax(0, 1fr);
+  margin-top: 30px;
+}
+
+.lead {
+  max-width: 58ch;
+  margin: 0;
+  padding-left: var(--gutter);
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--ink-600);
+}
+
+.lead strong {
+  color: var(--ink-900);
+  font-weight: 600;
+}
+
+.panels {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1.18fr 1fr 1fr;
+  min-height: 360px;
+  border-top: 1px solid rgba(17, 17, 17, 0.28);
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 360px;
+  padding: 26px 24px 22px;
+  background: #ffffff;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink-600);
+  text-decoration: none;
+}
+
+.panel + .panel {
+  border-left: 1px solid var(--line);
+}
+
+.primary {
+  background: var(--blue);
+  border-bottom-color: var(--blue);
+  color: #ffffff;
+}
+
+.code {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: var(--ink-400);
+}
+
+.primary .code {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.panelTitle {
+  margin: 46px 0 0;
+  font-size: clamp(34px, 3.5vw, 54px);
+  font-weight: 600;
+  line-height: 0.98;
+  letter-spacing: -0.055em;
+  color: var(--ink-900);
+}
+
+.primary .panelTitle {
+  color: #ffffff;
+}
+
+.panelCopy {
+  max-width: 34ch;
+  margin: 22px 0 0;
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.primary .panelCopy {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.panelFoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 10px;
+  letter-spacing: 0.05em;
+  color: var(--ink-400);
+}
+
+.primary .panelFoot {
+  border-top-color: rgba(255, 255, 255, 0.35);
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.arrow {
+  color: var(--blue);
+  transition: transform 0.2s ease;
+}
+
+.primary .arrow {
+  color: #ffffff;
+}
+
+.primary:hover .arrow {
+  transform: translate(2px, -2px);
+}
+
+.shelf {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 34px;
+  border-top: 1px solid rgba(17, 17, 17, 0.28);
+}
+
+.shelfItem {
+  display: block;
+  padding: 18px 16px 20px 0;
+  color: var(--ink-600);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.shelfItem + .shelfItem {
+  padding-left: 20px;
+  border-left: 1px solid var(--line);
+}
+
+.shelfItem:hover {
+  color: var(--blue);
+}
+
+.shelfLevel {
+  display: block;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--ink-400);
+}
+
+.shelfName {
+  display: block;
+  margin-top: 8px;
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--ink-900);
+}
+
+.shelfItem:hover .shelfName {
+  color: var(--blue);
+}
+
+@media (max-width: 859.98px) {
+  .hero {
+    padding: 36px 0 28px;
+  }
+
+  .leadRow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lead {
+    padding-left: 0;
+  }
+
+  .panels {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .panel,
+  .primary {
+    min-height: 280px;
+  }
+
+  .panel + .panel {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .shelf {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 18px;
+  }
+
+  .shelfItem:nth-child(3) {
+    border-left: 0;
+    padding-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arrow,
+  .shelfItem,
+  .shelfName {
+    transition: none;
+  }
+}
