@@ -1,0 +1,167 @@
+import type { Metadata } from "next";
+import { IBM_Plex_Sans } from "next/font/google";
+import { notFound } from "next/navigation";
+import { Nav } from "@/components/Nav";
+import { Rule } from "@/components/Rule";
+import { ids, JsonLd } from "@/lib/schema";
+import { SiteFooter } from "@/components/SiteFooter";
+import { builds, getBuild } from "@/lib/builds";
+import styles from "./build.module.css";
+
+const SITE = "https://point7.be";
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return builds.map((build) => ({ slug: build.slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const build = getBuild(slug);
+  if (!build) return {};
+
+  const URL = `${SITE}/builds/${build.slug}`;
+  const TITLE = `${build.proper ?? build.name} — Point 7`;
+
+  return {
+    title: TITLE,
+    description: build.description,
+    alternates: { canonical: URL },
+    openGraph: {
+      type: "website",
+      url: URL,
+      title: TITLE,
+      description: build.description,
+      siteName: "Point 7",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: TITLE,
+      description: build.description,
+    },
+  };
+}
+
+const plex = IBM_Plex_Sans({ weight: "400", subsets: ["latin"] });
+
+/**
+ * A build as a software sheet: one cobalt command field, one dark terminal,
+ * then plain spec rows. Text is provisional and will be rewritten later.
+ */
+export default async function BuildPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  const build = getBuild(slug);
+  if (!build) notFound();
+
+  const URL = `${SITE}/builds/${build.slug}`;
+  const others = builds.filter((item) => item.slug !== build.slug);
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "@id": `${URL}#app`,
+    name: build.proper ?? build.name,
+    url: URL,
+    sameAs: [build.site],
+    description: build.description,
+    applicationCategory: "WebApplication",
+    operatingSystem: build.os,
+    author: { "@id": ids.pieter },
+  };
+
+  return (
+    <div className={`page-shell ${styles.page}`}>
+      <JsonLd data={jsonLd} />
+
+      <div className={styles.top}>
+        <Rule />
+        <Nav active="builds" />
+
+        <section className={`site-container ${styles.hero}`}>
+          <p className={styles.breadcrumb}>
+            {"// builds / "}
+            <b>{build.name}</b>
+          </p>
+          <h1 className={styles.heading}>{build.name}</h1>
+          <div className={styles.leadRow}>
+            <div />
+            <p className={`${plex.className} ${styles.lead}`}>
+              {build.lead.before}
+              <strong>{build.lead.strong}</strong>
+              {build.lead.after}
+            </p>
+          </div>
+        </section>
+      </div>
+
+      <main className="page-main">
+        <section className={`site-container ${styles.plate}`} aria-label={`${build.name} terminal`}>
+          <div className={styles.command}>
+            <span className={styles.commandLabel}>command</span>
+            <span className={styles.commandText}>{build.command}</span>
+            <span className={styles.commandDomain}>{build.domain}</span>
+          </div>
+
+          <div className={styles.terminal}>
+            <div className={styles.terminalBar}>
+              <span>{build.domain}</span>
+              <a href={build.site} target="_blank" rel="noreferrer">
+                open ↗
+              </a>
+            </div>
+            <div className={styles.terminalLines}>
+              {build.output.map((line, index) => (
+                <span
+                  key={line}
+                  className={index === build.output.length - 1 ? styles.ok : undefined}
+                >
+                  {line}
+                </span>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className={`site-container ${styles.specs}`} aria-label={`${build.name} details`}>
+          <div className={styles.specRow}>
+            <span className={styles.specLabel}>runs on</span>
+            <span className={styles.specValue}>{build.runsOn}</span>
+          </div>
+          <div className={styles.specRow}>
+            <span className={styles.specLabel}>is a</span>
+            <span className={styles.specValue}>{build.kind}</span>
+          </div>
+          <div className={styles.specRow}>
+            <span className={styles.specLabel}>home</span>
+            <span className={styles.specValue}>{build.domain}</span>
+          </div>
+        </section>
+
+        <section className={`site-container ${styles.note}`}>
+          <div />
+          <p className={plex.className}>{build.note}</p>
+        </section>
+
+        <section className={`site-container ${styles.shelf}`} aria-label="Other builds">
+          {others.map((item) => (
+            <a key={item.slug} href={item.href} className={styles.shelfItem}>
+              <span className={styles.shelfKind}>{item.kind}</span>
+              <span className={styles.shelfName}>{item.name}</span>
+            </a>
+          ))}
+        </section>
+      </main>
+
+      <SiteFooter />
+    </div>
+  );
+}

@@ -13,6 +13,21 @@ const pages: Entry[] = [
   { path: "/", changeFrequency: "monthly", priority: 1 },
   { path: "/about", changeFrequency: "monthly", priority: 0.8 },
   { path: "/builds", changeFrequency: "monthly", priority: 0.7 },
+  {
+    path: "/builds/two",
+    changeFrequency: "monthly" as const,
+    priority: 0.5,
+  },
+  {
+    path: "/builds/study-brew",
+    changeFrequency: "monthly" as const,
+    priority: 0.5,
+  },
+  {
+    path: "/builds/sorano",
+    changeFrequency: "monthly" as const,
+    priority: 0.5,
+  },
   { path: "/media", changeFrequency: "weekly", priority: 0.7 },
   { path: "/media/content", changeFrequency: "weekly", priority: 0.6 },
   { path: "/media/podcasts", changeFrequency: "weekly", priority: 0.6 },

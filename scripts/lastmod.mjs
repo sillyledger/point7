@@ -23,7 +23,10 @@ const project = (slug, glyph) => [
 export const sources = {
   "/": ["app/page.tsx", "app/_home"],
   "/about": ["app/about", "lib/glyphs/about.ts", "public/pieter-borremans.jpeg"],
-  "/builds": ["app/builds", "lib/glyphs/builds.ts"],
+  "/builds": ["app/builds", "lib/builds.ts", "lib/glyphs/builds.ts"],
+  "/builds/two": ["app/builds/[slug]", "lib/builds.ts"],
+  "/builds/study-brew": ["app/builds/[slug]", "lib/builds.ts"],
+  "/builds/sorano": ["app/builds/[slug]", "lib/builds.ts"],
   "/media": [
     "app/media/page.tsx",
     "app/media/media.module.css",

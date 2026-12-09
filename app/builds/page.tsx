@@ -5,6 +5,7 @@ import { glyphs } from "@/lib/glyphs/builds";
 import { GlyphTitle } from "@/components/GlyphTitle";
 import { Nav } from "@/components/Nav";
 import { Rule } from "@/components/Rule";
+import { builds } from "@/lib/builds";
 import { ids, JsonLd } from "@/lib/schema";
 import { SiteFooter } from "@/components/SiteFooter";
 
@@ -36,55 +37,6 @@ export const metadata: Metadata = {
 // The editorial face for the lead and the panel copy.
 const plex = IBM_Plex_Sans({ weight: "400", subsets: ["latin"] });
 
-type Build = {
-  /** As set on the page: the site is lowercase everywhere. */
-  name: string;
-  /** The product's own casing, for the structured data only. */
-  proper?: string;
-  href: string;
-  domain: string;
-  description: string;
-  /** The command line that always sits under the name. */
-  command: string;
-  /** The terminal that opens on hover: two input lines and a result. */
-  output: [string, string, string];
-  /** Where it runs, for the structured data only. */
-  os?: string;
-  /** The lead product: lit by default, and the widest column. */
-  main?: boolean;
-};
-
-const builds: Build[] = [
-  {
-    name: "two",
-    proper: "TWO",
-    href: "https://www.two.so",
-    domain: "two.so",
-    description:
-      "A docs editor with a split-view screen, designed for iPad.",
-    command: '> split("view")',
-    output: ["$ two open draft.md", "$ two split 50/50", "✓ saved · ipad"],
-    os: "iPadOS, Web",
-    main: true,
-  },
-  {
-    name: "study brew",
-    href: "https://studybrew.co",
-    domain: "studybrew.co",
-    description: "The notebook for English learners.",
-    command: '> learn("english")',
-    output: ['$ brew add "keigo"', "$ brew review --due", "✓ words stick"],
-  },
-  {
-    name: "sorano",
-    href: "https://www.sorano.space",
-    domain: "sorano.space",
-    description: "Roadmap, changelog and community votes.",
-    command: '> vote("roadmap")',
-    output: ["$ sorano roadmap", "$ sorano changelog", "✓ votes open"],
-  },
-];
-
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "CollectionPage",
@@ -102,10 +54,11 @@ const jsonLd = {
       item: {
         "@type": "SoftwareApplication",
         name: build.proper ?? build.name,
-        url: build.href,
+        url: `${SITE}${build.href}`,
+        sameAs: [build.site],
         description: build.description,
         applicationCategory: "WebApplication",
-        operatingSystem: build.os ?? "Web",
+        operatingSystem: build.os,
         author: { "@id": PERSON },
       },
     })),
@@ -144,8 +97,6 @@ export default function BuildsPage() {
                 build.main ? `${styles.panel} ${styles.main}` : styles.panel
               }
               href={build.href}
-              target="_blank"
-              rel="noreferrer"
             >
               <span className={styles.name}>{build.name}</span>
               <span className={styles.command}>{build.command}</span>
