@@ -88,9 +88,8 @@ function FileTree({ docs, current }: { docs: Doc[]; current: Doc }) {
         {folders.map((folder) => (
           <li key={folder}>
             <Link href={`/docs/${folder}`} className={styles.dir}>
-              {folderNo(folder)}-{folder}/
+              {folderNo(folder)}-{folder}/{" "}
               <span className={styles.count}>
-                {" "}
                 ({docsIn(docs, folder).length})
               </span>
             </Link>

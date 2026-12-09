@@ -90,13 +90,13 @@
   padding-left: 12px;
   border-left: 1px solid var(--line);
 }
+/* Names never truncate: a long one wraps, and a slug with no break point
+   breaks anywhere rather than overflowing the 184px column. */
 .dir,
 .file {
   display: block;
   padding: 4px 8px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
   text-decoration: none;
   border-radius: var(--radius-inner);
 }
@@ -106,10 +106,12 @@
 .file {
   color: var(--ink-600);
 }
-/* Published docs in the folder, muted like the tree's line numbers. */
+/* Published docs in the folder, muted like the tree's line numbers. "(9)"
+   stays in one piece when the name wraps. */
 .count {
   color: var(--ink-400);
   opacity: 0.75;
+  white-space: nowrap;
 }
 .dir:hover,
 .file:hover {
