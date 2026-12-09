@@ -102,11 +102,6 @@
   text-wrap: pretty;
 }
 
-/* The purpose line is usually the joke, so it sits a register quieter. */
-.dry {
-  color: var(--ink-500);
-}
-
 /* ---------- the story ---------- */
 
 .story {

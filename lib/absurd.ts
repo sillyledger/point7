@@ -67,7 +67,7 @@ export const absurd: AbsurdProject[] = [
     purpose: "A party trick with a JSON file behind it.",
     story: [
       "Five hundred facts in a big JSON file, a card you swipe, a surprise button and a share button. The plan is around 50 more facts a month, enough to keep it alive without turning it into a job.",
-      "It came off the Idea Bench on the same setup as Stupid Hit. Most of the friction was one argument with Claude: swipe left means next card, every time.",
+      "It came off the [Idea Bench](https://www.pieterborremans.com/idea-bench) on the same setup as [Stupid Hit](https://point7.be/absurd/stupidhit). Most of the friction was one argument with Claude: swipe left means next card, every time.",
     ],
   },
   {
