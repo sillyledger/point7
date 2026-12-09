@@ -7,6 +7,8 @@ export type AbsurdProject = {
   slug: string;
   name: string;
   description: string;
+  /** Optional hero-only version of the description, with inline [label](url) links. */
+  heroLead?: string;
   domain: string;
   url: string;
   code: CodeLine[];
@@ -30,8 +32,9 @@ export const absurd: AbsurdProject[] = [
   {
     slug: "sourtoast",
     name: "SourToast",
-    description:
-      "A graveyard for dead projects, and the exact moment each one gave up.",
+    description: "A graveyard for dead projects, built with Hy4 Flash in OpenCode.",
+    heroLead:
+      "A graveyard for dead projects, [built with Hy4 Flash in OpenCode](https://www.pieterborremans.com/blog/sour-toast-live-hy4-flash).",
     domain: "sourtoast.xyz",
     url: "https://sourtoast.xyz",
     code: [
@@ -40,12 +43,12 @@ export const absurd: AbsurdProject[] = [
       [p("  moment: "), s('"the exact one"')],
       [p("})")],
     ],
-    buildTime: "One afternoon.",
-    builtWith: "Hy4-Flash in Opencode.",
-    purpose: "None, unless bragging about dead projects counts.",
+    buildTime: "Four or five hours, deployment and domain included.",
+    builtWith: "Hy4 Flash in OpenCode, in one chat.",
+    purpose: "A record of what I tried, with no maintenance until something else dies.",
     story: [
-      "Four projects in the ground, each with a cause of death and the exact moment it stopped being worth the effort. Cooked, undecided, mislabelled, burnt — that is the whole taxonomy.",
-      "It started as a note on my phone that I kept rewriting and never published. Now it is a website, which is a worse place to keep a note and a better place to admit one.",
+      "The domain was almost an undercover identity. That idea went straight to the bin, and the graveyard won: six projects, each with a cause of death and the exact moment it went sour. Kevin the sourdough starter got flagged for spam; a bread podcast interviewed itself; the NFT toast arrived cold.",
+      "The layout was inspired by opencode.ai. Hy4 Flash one-shotted 80% of the requests, suggested the expandable boxes and cut the palette down, then shipped it in one chat.",
     ],
   },
   {

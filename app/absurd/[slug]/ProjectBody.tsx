@@ -1,39 +1,8 @@
 import Image from "next/image";
 import type { StaticImageData } from "next/image";
-import type { ReactNode } from "react";
+import { InlineLinks } from "@/components/InlineLinks";
 import type { AbsurdProject } from "@/lib/absurd";
 import styles from "./ProjectBody.module.css";
-
-const INLINE_LINK = /\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g;
-
-/** Story copy uses [label](url) inline; only http(s) links are rendered. */
-function storyNodes(text: string): ReactNode[] {
-  const nodes: ReactNode[] = [];
-  let cursor = 0;
-
-  for (const match of text.matchAll(INLINE_LINK)) {
-    const at = match.index ?? 0;
-    if (at > cursor) nodes.push(text.slice(cursor, at));
-
-    const label = match[1];
-    const href = match[2];
-    const external = !href.startsWith("https://point7.be/");
-    nodes.push(
-      <a
-        key={`${label}-${at}`}
-        href={href}
-        className="link"
-        {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
-      >
-        {label}
-      </a>,
-    );
-    cursor = at + match[0].length;
-  }
-
-  if (cursor < text.length) nodes.push(text.slice(cursor));
-  return nodes;
-}
 
 /**
  * The body of an /absurd project page, identical for every project: a plate
@@ -111,7 +80,9 @@ export function ProjectBody({
         <div className="zones">
           <div className="zone-b">
             {project.story.map((para) => (
-              <p key={para.slice(0, 24)}>{storyNodes(para)}</p>
+              <p key={para.slice(0, 24)}>
+                <InlineLinks text={para} />
+              </p>
             ))}
           </div>
         </div>

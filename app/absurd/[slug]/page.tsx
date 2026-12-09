@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { absurd, getAbsurd } from "@/lib/absurd";
 import { shots } from "@/lib/absurd-shots";
 import { projectGlyphs } from "@/lib/glyphs/absurd-projects";
+import { InlineLinks } from "@/components/InlineLinks";
 import { Nav } from "@/components/Nav";
 import { PageHero } from "@/components/PageHero";
 import { Rule } from "@/components/Rule";
@@ -48,7 +49,13 @@ export default async function AbsurdProjectPage({
           word={project.name}
           glyphs={projectGlyphs[project.slug]}
           title={project.name}
-          lead={project.description}
+          lead={
+            project.heroLead ? (
+              <InlineLinks text={project.heroLead} />
+            ) : (
+              project.description
+            )
+          }
         />
 
         <ProjectBody project={project} shot={shots[project.slug]} />
