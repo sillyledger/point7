@@ -181,6 +181,17 @@
   color: var(--ink-600);
 }
 
+.specLink {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid var(--ink-400);
+}
+
+.specLink:hover {
+  color: var(--blue);
+  border-bottom-color: var(--blue);
+}
+
 .note {
   position: relative;
   z-index: 2;
@@ -202,15 +213,26 @@
 .shelf {
   position: relative;
   z-index: 2;
+  padding-top: 28px;
+}
+
+.shelfTitle {
+  margin: 0 0 18px;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-400);
+}
+
+.shelfGrid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  margin-top: 28px;
-  border-top: 1px solid rgba(17, 17, 17, 0.28);
 }
 
 .shelfItem {
   display: block;
-  padding: 16px 18px 18px 0;
+  padding: 0 18px 0 0;
   color: var(--ink-600);
   text-decoration: none;
   transition: color 0.2s ease;
@@ -218,7 +240,6 @@
 
 .shelfItem + .shelfItem {
   padding-left: 20px;
-  border-left: 1px solid var(--line);
 }
 
 .shelfItem:hover {

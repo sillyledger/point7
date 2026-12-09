@@ -20,6 +20,8 @@ export type Build = {
   os: string;
   /** Display form in the spec row. */
   runsOn: string;
+  /** Optional category, shown instead of `kind` in the spec row. */
+  category?: string;
   kind: string;
   lead: { before: string; strong: string; after?: string };
   note: string;
@@ -57,15 +59,16 @@ export const builds: Build[] = [
     domain: "studybrew.co",
     description: "The notebook for English learners.",
     command: '> learn("english")',
-    output: ['$ brew add "keigo"', "$ brew review --due", "✓ words stick"],
+    output: ["$ brew import page.html", '$ brew tap "tidy up"', "✓ words in your cup"],
     os: "Web",
-    runsOn: "Web",
+    runsOn: "Web · phone, no download · iOS coming in 2027",
+    category: "SaaS · Education",
     kind: "notebook",
     lead: {
-      before: "The notebook for English learners. ",
-      strong: "Save a word, review it later, keep the ones that stick.",
+      before: "Bring in something you read, tap a word, and Study Brew brings it back until you know it. ",
+      strong: "A notebook for English learners.",
     },
-    note: "Study Brew is a notebook for English learners. Add a word, bring back what is due, and keep the ones that stay with you.",
+    note: "A page, PDF or your own text becomes a clean note. Tap a word for its meaning, save it, and bring it back in a short daily review. No ads, nothing generated live, and every story is free.",
   },
   {
     slug: "sorano",

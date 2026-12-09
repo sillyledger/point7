@@ -137,12 +137,25 @@ export default async function BuildPage({
             <span className={styles.specValue}>{build.runsOn}</span>
           </div>
           <div className={styles.specRow}>
-            <span className={styles.specLabel}>is a</span>
-            <span className={styles.specValue}>{build.kind}</span>
+            <span className={styles.specLabel}>
+              {build.category ? "category" : "is a"}
+            </span>
+            <span className={styles.specValue}>
+              {build.category ?? build.kind}
+            </span>
           </div>
           <div className={styles.specRow}>
             <span className={styles.specLabel}>home</span>
-            <span className={styles.specValue}>{build.domain}</span>
+            <span className={styles.specValue}>
+              <a
+                className={styles.specLink}
+                href={build.site}
+                target="_blank"
+                rel="noreferrer"
+              >
+                {build.domain} ↗
+              </a>
+            </span>
           </div>
         </section>
 
@@ -152,12 +165,15 @@ export default async function BuildPage({
         </section>
 
         <section className={`site-container ${styles.shelf}`} aria-label="Other builds">
-          {others.map((item) => (
-            <a key={item.slug} href={item.href} className={styles.shelfItem}>
-              <span className={styles.shelfKind}>{item.kind}</span>
-              <span className={styles.shelfName}>{item.name}</span>
-            </a>
-          ))}
+          <p className={styles.shelfTitle}>other builds</p>
+          <div className={styles.shelfGrid}>
+            {others.map((item) => (
+              <a key={item.slug} href={item.href} className={styles.shelfItem}>
+                <span className={styles.shelfKind}>{item.kind}</span>
+                <span className={styles.shelfName}>{item.name}</span>
+              </a>
+            ))}
+          </div>
         </section>
       </main>
 
