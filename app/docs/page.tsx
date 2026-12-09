@@ -18,9 +18,9 @@ import {
 
 const SITE = "https://point7.be";
 const URL = `${SITE}/docs`;
-const TITLE = "Docs · Point 7";
+const TITLE = "Docs · Point7";
 const DESCRIPTION =
-  "The public knowledge repository of Point 7: the thinking, decisions and experiments behind the studio.";
+  "The public knowledge repository of Point7: the thinking, decisions and experiments behind the studio.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     url: URL,
     title: TITLE,
     description: DESCRIPTION,
-    siteName: "Point 7",
+    siteName: "Point7",
   },
   twitter: {
     card: "summary",

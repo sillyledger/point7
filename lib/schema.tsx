@@ -1,5 +1,5 @@
 /**
- * Site-wide structured data: one @graph that says how Point 7, Ryoka Group
+ * Site-wide structured data: one @graph that says how Point7, Ryoka Group
  * and Pieter Borremans connect. The root layout renders it on every page;
  * pages add only their own page node (ProfilePage, CollectionPage, WebPage)
  * and point at these entities by @id, so each one exists once.
@@ -20,7 +20,7 @@ export const ids = {
 const point7 = {
   "@type": "Organization",
   "@id": ids.point7,
-  name: "Point 7",
+  name: "Point7",
   alternateName: "OnPoint VC",
   url: SITE,
   logo: `${SITE}/apple-icon.png`,
@@ -91,7 +91,7 @@ const website = {
   "@type": "WebSite",
   "@id": ids.website,
   name: "point7.be",
-  alternateName: "Point 7",
+  alternateName: "Point7",
   url: SITE,
   publisher: { "@id": ids.point7 },
 };
@@ -114,7 +114,7 @@ export function JsonLd({ data }: { data: object }) {
 }
 
 /* --------------------------------------------------------------------------
-   Point 7 Docs: one TechArticle per document, with its breadcrumb trail.
+   Point7 Docs: one TechArticle per document, with its breadcrumb trail.
    -------------------------------------------------------------------------- */
 
 export type Crumb = { name: string; path: string };

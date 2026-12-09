@@ -32,7 +32,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geist.variable} ${geistMono.variable}`}
     >
       <body>
-        {/* Point 7, Ryoka Group, Pieter and the site, on every page. */}
+        {/* Point7, Ryoka Group, Pieter and the site, on every page. */}
         <JsonLd data={siteGraph} />
         {children}
       </body>

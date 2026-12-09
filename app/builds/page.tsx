@@ -12,7 +12,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 const SITE = "https://point7.be";
 const URL = `${SITE}/builds`;
 const PERSON = ids.pieter;
-const TITLE = "Builds · Point 7";
+const TITLE = "Builds · Point7";
 const DESCRIPTION =
   "Software from Pieter Borremans: TWO, a split-view docs editor for web with a Mac beta and iPadOS planned, Study Brew, a notebook for English learners, and Sorano, a free home for roadmaps and changelogs.";
 
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     url: URL,
     title: TITLE,
     description: DESCRIPTION,
-    siteName: "Point 7",
+    siteName: "Point7",
   },
   twitter: {
     card: "summary_large_image",

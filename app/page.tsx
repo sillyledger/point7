@@ -105,7 +105,7 @@ export default function Home() {
             </div>
           </section>
 
-          <section className={styles.rowSection} aria-label="Point 7">
+          <section className={styles.rowSection} aria-label="Point7">
             <div className={`site-container ${styles.row}`}>
               {cells.map((cell) => {
                 const inner = (

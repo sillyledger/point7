@@ -6,8 +6,8 @@ import { glyphs } from "@/lib/glyphs/contact";
 import styles from "./page.module.css";
 
 export const metadata = {
-  title: "Contact — Point 7",
-  description: "Contact Point 7. p@point7.be",
+  title: "Contact — Point7",
+  description: "Contact Point7. p@point7.be",
 };
 
 // The tagline face, as on the homepage. Loaded on this route only.

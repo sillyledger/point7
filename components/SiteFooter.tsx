@@ -12,7 +12,7 @@ export function SiteFooter() {
       <div className={`site-container ${styles.inner}`}>
         <div className={styles.top}>
           <div className={styles.about}>
-            <Link className={styles.mark} href="/" aria-label="Point 7 home">
+            <Link className={styles.mark} href="/" aria-label="Point7 home">
               <Mark size={32} />
             </Link>
             <p>
@@ -40,7 +40,7 @@ export function SiteFooter() {
         </div>
 
         <div className={styles.bottom}>
-          <span>© 2026 Point 7 · point7.be</span>
+          <span>© 2026 Point7 · point7.be</span>
           <span className={styles.places}>
             🇧🇪 🇬🇧 🇹🇼 TAICHUNG · LONDON
           </span>

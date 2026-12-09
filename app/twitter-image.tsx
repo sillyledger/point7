@@ -1,6 +1,6 @@
 import { ogContentType, ogSize, renderOg } from "@/lib/og";
 
-export const alt = "Point 7";
+export const alt = "Point7";
 export const size = ogSize;
 export const contentType = ogContentType;
 

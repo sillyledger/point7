@@ -26,7 +26,7 @@ export async function generateMetadata({
   if (!build) return {};
 
   const URL = `${SITE}/builds/${build.slug}`;
-  const TITLE = `${build.proper ?? build.name} — Point 7`;
+  const TITLE = `${build.proper ?? build.name} — Point7`;
 
   return {
     title: TITLE,
@@ -37,7 +37,7 @@ export async function generateMetadata({
       url: URL,
       title: TITLE,
       description: build.description,
-      siteName: "Point 7",
+      siteName: "Point7",
     },
     twitter: {
       card: "summary_large_image",

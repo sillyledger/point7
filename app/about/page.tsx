@@ -18,11 +18,11 @@ const plex = IBM_Plex_Sans({ weight: "400", subsets: ["latin"] });
 
 const SITE = "https://point7.be";
 const URL = `${SITE}/about`;
-const TITLE = "About Pieter Borremans · Point 7";
+const TITLE = "About Pieter Borremans · Point7";
 const DESCRIPTION =
   "Pieter Borremans is a writer and software founder, born in Jakarta, raised in Brussels and based in Taichung, Taiwan, after years in San Francisco, Shenzhen and London.";
 const IMAGE = `${SITE}/pieter-borremans.jpeg`;
-const ALT = "Pieter Borremans, founder of Point 7, in Taichung, Taiwan";
+const ALT = "Pieter Borremans, founder of Point7, in Taichung, Taiwan";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     url: URL,
     title: TITLE,
     description: DESCRIPTION,
-    siteName: "Point 7",
+    siteName: "Point7",
     firstName: "Pieter",
     lastName: "Borremans",
     images: [{ url: IMAGE, width: photo.width, height: photo.height, alt: ALT }],
@@ -46,7 +46,7 @@ export const metadata: Metadata = {
   },
 };
 
-// The site-wide graph (root layout) holds Pieter, Point 7 and Ryoka Group;
+// The site-wide graph (root layout) holds Pieter, Point7 and Ryoka Group;
 // this page only adds the ProfilePage about him.
 const jsonLd = {
   "@context": "https://schema.org",
@@ -113,7 +113,7 @@ export default function AboutPage() {
                 other founders. Then I went back to building my own things.
               </p>
               <p className={`${plex.className} ${styles.prose}`}>
-                Everything I make now sits under Point 7: software products,
+                Everything I make now sits under Point7: software products,
                 podcasts, English-learning stories for{" "}
                 <a className={styles.proseLink} href="https://studybrew.co">
                   Study Brew

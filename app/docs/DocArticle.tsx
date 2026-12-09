@@ -30,7 +30,7 @@ const fullPath = (doc: Doc) =>
 
 export function docMetadata(doc: Doc): Metadata {
   const url = `${SITE}${docPath(doc)}`;
-  const title = `${doc.title} · Point 7 Docs`;
+  const title = `${doc.title} · Point7 Docs`;
   const description = doc.summary || undefined;
   return {
     title,
@@ -41,7 +41,7 @@ export function docMetadata(doc: Doc): Metadata {
       url,
       title,
       description,
-      siteName: "Point 7",
+      siteName: "Point7",
       publishedTime: doc.created_at,
       modifiedTime: doc.updated_at,
     },

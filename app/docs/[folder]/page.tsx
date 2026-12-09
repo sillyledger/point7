@@ -47,7 +47,7 @@ export async function generateMetadata({
     return doc ? docMetadata(doc) : {};
   }
   const url = `${SITE}/docs/${folder}`;
-  const name = `${title(folder)} · Point 7 Docs`;
+  const name = `${title(folder)} · Point7 Docs`;
   const description = FOLDER_LEADS[folder];
   return {
     title: name,
@@ -58,7 +58,7 @@ export async function generateMetadata({
       url,
       title: name,
       description,
-      siteName: "Point 7",
+      siteName: "Point7",
     },
     twitter: { card: "summary", title: name, description },
   };

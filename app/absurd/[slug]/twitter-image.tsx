@@ -20,7 +20,7 @@ export async function generateImageMetadata({
   return [
     {
       id: "card",
-      alt: `${project?.name ?? "Absurd"} · Point 7`,
+      alt: `${project?.name ?? "Absurd"} · Point7`,
       size: ogSize,
       contentType: ogContentType,
     },

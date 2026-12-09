@@ -1,5 +1,5 @@
 /**
- * Point 7 Docs, written in the dashboard and stored in Supabase
+ * Point7 Docs, written in the dashboard and stored in Supabase
  * (public.point7_docs). The anon key can only read published rows.
  *
  * Every docs page reads the same cached list, tagged `point7-docs`, so one
@@ -20,7 +20,7 @@ export type Folder = (typeof FOLDERS)[number];
 
 export const FOLDER_LEADS: Record<Folder, string> = {
   foundation:
-    "What Point 7 is built on: the principles, the working rules and the things that don't change.",
+    "What Point7 is built on: the principles, the working rules and the things that don't change.",
   strategy:
     "Why the products exist, written down: the original problem, the decisions made, and what was deliberately left out.",
   research:

@@ -225,7 +225,7 @@ export async function generateMetadata({
   if (!sheet) return {};
 
   const URL = `${SITE}/media/podcasts/${sheet.slug}`;
-  const TITLE = `${sheet.name} — Point 7`;
+  const TITLE = `${sheet.name} — Point7`;
 
   return {
     title: TITLE,
@@ -236,7 +236,7 @@ export async function generateMetadata({
       url: URL,
       title: TITLE,
       description: sheet.description,
-      siteName: "Point 7",
+      siteName: "Point7",
     },
     twitter: {
       card: "summary_large_image",

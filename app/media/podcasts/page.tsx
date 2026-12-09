@@ -13,7 +13,7 @@ import { ShowShelf } from "./ShowShelf";
 const SITE = "https://point7.be";
 const URL = `${SITE}/media/podcasts`;
 const PERSON = ids.pieter;
-const TITLE = "Podcasts · Point 7";
+const TITLE = "Podcasts · Point7";
 const DESCRIPTION =
   "Five shows recorded in Taichung: Story Valley, Story Brew, Study Brew and Echo Room for English learners from A1 to B2, plus BENCHMARK, a personal audio journal.";
 
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     url: URL,
     title: TITLE,
     description: DESCRIPTION,
-    siteName: "Point 7",
+    siteName: "Point7",
   },
   twitter: {
     card: "summary_large_image",

@@ -28,7 +28,7 @@ export function Nav({
   return (
     <header className={menuOnly ? `${styles.nav} ${styles.menuOnly}` : styles.nav}>
       <div className={`site-container ${styles.inner}`}>
-        <Link className={styles.logo} href="/" aria-label="Point 7 home">
+        <Link className={styles.logo} href="/" aria-label="Point7 home">
           <Mark size={34} />
         </Link>
         <nav className={styles.right} aria-label="Main">

@@ -9,7 +9,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { ids, JsonLd, SITE } from "@/lib/schema";
 
 const URL = `${SITE}/legal`;
-const TITLE = "Legal · Point 7";
+const TITLE = "Legal · Point7";
 const DESCRIPTION =
   "Who runs point7.be and what happens to your data: no analytics, no tracking, no cookies.";
 
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     url: URL,
     title: TITLE,
     description: DESCRIPTION,
-    siteName: "Point 7",
+    siteName: "Point7",
   },
   twitter: {
     card: "summary_large_image",
@@ -73,8 +73,8 @@ export default function LegalPage() {
             <h2 className="h3">Who runs point7.be</h2>
             <p className="body">
               point7.be is run by Pieter Borremans, based in Taichung, Taiwan.
-              Point 7 is a brand of Ryoka Group, the name for his portfolio of
-              internet brands and software. Neither Point 7 nor Ryoka Group is
+              Point7 is a brand of Ryoka Group, the name for his portfolio of
+              internet brands and software. Neither Point7 nor Ryoka Group is
               a registered company yet. When that changes, this page will be
               updated.
             </p>

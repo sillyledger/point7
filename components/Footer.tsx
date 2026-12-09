@@ -8,7 +8,7 @@ export function Footer() {
       <div className={`site-container ${styles.inner}`}>
         <div className={styles.top}>
           <div className={styles.about}>
-            <Link className={styles.mark} href="/" aria-label="Point 7 home">
+            <Link className={styles.mark} href="/" aria-label="Point7 home">
               <Mark size={28} />
             </Link>
             <p className={styles.blurb}>

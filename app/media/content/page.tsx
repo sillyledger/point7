@@ -11,7 +11,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 const SITE = "https://point7.be";
 const URL = `${SITE}/media/content`;
 const PERSON = ids.pieter;
-const TITLE = "Content · Point 7";
+const TITLE = "Content · Point7";
 const DESCRIPTION =
   "Three blogs from Pieter Borremans: the personal blog, a photo diary from Taiwan, and notes on building software alone.";
 
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     url: URL,
     title: TITLE,
     description: DESCRIPTION,
-    siteName: "Point 7",
+    siteName: "Point7",
   },
   twitter: {
     card: "summary_large_image",
