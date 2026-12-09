@@ -83,11 +83,10 @@ export const absurd: AbsurdProject[] = [
       [p("ship(domain)")],
     ],
     buildTime: "One afternoon, on the kitchen table.",
-    builtWith:
-      "Claude Code, the Study Brew flashcard system, and a domain Gemini found.",
+    builtWith: "Claude Code, with Gemini for the idea and sanity checks.",
     purpose: "A place in the portfolio for ideas too dumb for the serious stuff.",
     story: [
-      "A fat-fingered domain search turned up a clean .com registered in 2007 and still unclaimed. It cost $8.88 out of the $12 I found in an old PayPal account. Gemini suggested what to do with it; Claude Code built the first version in an afternoon on the Study Brew flashcard system.",
+      "A fat-fingered domain search turned up a clean .com registered in 2007 and still unclaimed. It cost $8.88 out of the $12 I found in an old PayPal account. Gemini suggested what to do with it; Claude Code built the first version in an afternoon, with Gemini and Claude sanity-checking the rest.",
       "It shipped as a ticket stub with 300 handwritten entries, no AI filler, six categories, two vote chips and a stupid score out of ten. [The write-up](https://www.pieterborremans.com/blog/12-dollars-typo-dumbest-website) has the typo, the $12 and the afternoon. The repo is now at 401 entries, with votes backed by Supabase.",
     ],
   },
