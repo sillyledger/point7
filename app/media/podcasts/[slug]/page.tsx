@@ -99,6 +99,41 @@ const sheets: Record<string, Sheet> = {
       },
     ],
   },
+  "story-brew": {
+    slug: "story-brew",
+    name: "Story Brew",
+    description:
+      "B1–B2 bedtime stories in slow, calm English, seven to nine minutes on average, with recurring characters.",
+    lead: (
+      <>
+        B1–B2 bedtime stories in slow, calm English. Seven to nine minutes on
+        average, with <strong>Luna, Princess Maja and Caspian</strong> returning
+        across stories.
+      </>
+    ),
+    sameAs: "https://studybrew.co/stories?show=story-brew",
+    panels: [
+      {
+        code: "B1 — B2 · 7–9 min",
+        title: "bedtime stories",
+        copy: "Slow, calm English to fall asleep to. Read by a non-native speaker who learned English too.",
+        foot: "studybrew.co/stories?show=story-brew",
+        href: "https://studybrew.co/stories?show=story-brew",
+      },
+      {
+        code: "recurring characters",
+        title: "familiar voices",
+        copy: "Luna the Cat, Princess Maja and Caspian come back across stories, so the English gets easier as you know them.",
+        foot: "bedtime",
+      },
+      {
+        code: "slow english",
+        title: "wind down",
+        copy: "Short enough for a nightly listen, calm enough to drift off to. Clear English, not AI voices.",
+        foot: "listen and read along",
+      },
+    ],
+  },
 };
 
 function getSheet(slug: string): Sheet | undefined {

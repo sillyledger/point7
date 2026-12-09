@@ -39,7 +39,7 @@ export const shows: Show[] = [
     slug: "story-brew",
     name: "story brew",
     proper: "Story Brew",
-    href: "https://studybrew.co/stories/bedtime",
+    href: "/media/podcasts/story-brew",
     level: "B1 — B2",
     tag: "bedtime",
     range: [3, 4],
