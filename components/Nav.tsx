@@ -2,17 +2,9 @@ import Link from "next/link";
 import styles from "./Nav.module.css";
 import { Mark } from "@/components/Mark";
 import { MobileMenu } from "@/components/MobileMenu";
+import { navLinks, type NavKey } from "@/lib/nav";
 
-const links = [
-  { key: "about", href: "/about", label: "about" },
-  { key: "builds", href: "/builds", label: "builds" },
-  { key: "docs", href: "/docs", label: "docs" },
-  { key: "media", href: "/media", label: "media" },
-  { key: "absurd", href: "/absurd", label: "absurd" },
-  { key: "contact", href: "/contact", label: "contact" },
-] as const;
-
-export type NavKey = (typeof links)[number]["key"];
+export type { NavKey } from "@/lib/nav";
 
 /**
  * `menuOnly` (homepage) hides the inline links at every width and always
@@ -32,7 +24,7 @@ export function Nav({
           <Mark size={34} />
         </Link>
         <nav className={styles.right} aria-label="Main">
-          {links.map((link) => {
+          {navLinks.map((link) => {
             const isActive = link.key === active;
             return (
               <Link
@@ -46,7 +38,7 @@ export function Nav({
             );
           })}
         </nav>
-        <MobileMenu links={links} active={active} always={menuOnly} />
+        <MobileMenu links={navLinks} active={active} always={menuOnly} />
       </div>
     </header>
   );
