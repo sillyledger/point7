@@ -1,6 +1,7 @@
 import Link from "next/link";
 import styles from "./Nav.module.css";
 import { Mark } from "@/components/Mark";
+import { DesktopNav } from "@/components/DesktopNav";
 import { MobileMenu } from "@/components/MobileMenu";
 import { navLinks, type NavKey } from "@/lib/nav";
 
@@ -23,21 +24,7 @@ export function Nav({
         <Link className={styles.logo} href="/" aria-label="Point7 home">
           <Mark size={34} />
         </Link>
-        <nav className={styles.right} aria-label="Main">
-          {navLinks.map((link) => {
-            const isActive = link.key === active;
-            return (
-              <Link
-                key={link.key}
-                href={link.href}
-                className={isActive ? `${styles.link} ${styles.active}` : styles.link}
-                aria-current={isActive ? "page" : undefined}
-              >
-                {link.label}
-              </Link>
-            );
-          })}
-        </nav>
+        <DesktopNav links={navLinks} active={active} />
         <MobileMenu links={navLinks} active={active} always={menuOnly} />
       </div>
     </header>
