@@ -16,6 +16,7 @@ export const navLinks: readonly NavLink[] = [
       { key: "two", href: "/builds/two", label: "two" },
       { key: "study-brew", href: "/builds/study-brew", label: "study brew" },
       { key: "sorano", href: "/builds/sorano", label: "sorano" },
+      { key: "stackdesk", href: "/builds/stackdesk", label: "stackdesk" },
     ],
   },
   {

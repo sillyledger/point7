@@ -53,7 +53,7 @@
   text-wrap: pretty;
 }
 
-/* ---------- the three products ---------- */
+/* ---------- the products ---------- */
 
 .field {
   position: relative;
@@ -68,7 +68,7 @@
 .panels {
   display: grid;
   /* Unequal widths: the lead product carries the page. */
-  grid-template-columns: 44fr 32fr 24fr;
+  grid-template-columns: 38fr 26fr 20fr 16fr;
 }
 
 /* On blue the light inverts: one panel is paper, the rest are the field. */

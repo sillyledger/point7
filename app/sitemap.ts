@@ -28,6 +28,11 @@ const pages: Entry[] = [
     changeFrequency: "monthly" as const,
     priority: 0.5,
   },
+  {
+    path: "/builds/stackdesk",
+    changeFrequency: "monthly" as const,
+    priority: 0.5,
+  },
   { path: "/media", changeFrequency: "weekly", priority: 0.7 },
   { path: "/media/content", changeFrequency: "weekly", priority: 0.6 },
   { path: "/media/podcasts", changeFrequency: "weekly", priority: 0.6 },

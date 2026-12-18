@@ -1,5 +1,5 @@
 /**
- * The three products on /builds. One record drives the index panels and the
+ * The products on /builds. One record drives the index panels and the
  * internal detail pages; `site` is the product's own domain.
  */
 export type Build = {
@@ -95,6 +95,28 @@ export const builds: Build[] = [
       after: " What shipped, what is planned, what people want next.",
     },
     note: "Sorano is a home for the roadmap, the changelog and the votes between them. See what shipped, follow what is planned, and vote on what should come next. Free, with no paywalls.",
+  },
+  {
+    slug: "stackdesk",
+    name: "stackdesk",
+    proper: "Stackdesk",
+    href: "/builds/stackdesk",
+    site: "https://stackdesk.work",
+    domain: "stackdesk.work",
+    description: "A hand-picked directory of software tools. Free to submit.",
+    command: '> browse("tools")',
+    output: ["$ stackdesk search", "$ stackdesk submit", "✓ free to submit · reviewed by hand"],
+    os: "Web",
+    runsOn: "Web",
+    category: "Directory · Software tools",
+    free: true,
+    kind: "tool directory",
+    lead: {
+      before: "Browse software tools by category and search. ",
+      strong: "A hand-picked directory.",
+      after: " Live since December 2026.",
+    },
+    note: "Stackdesk is a directory of software tools you can browse by category and search. Owners can submit a tool for free and every submission is reviewed by hand. There is one clearly labelled sponsor spot. It started as Harova, was redesigned and rebranded as Stackdesk in December 2026, and harova.xyz now redirects to it. Built with Next.js on Vercel, with the directory data managed in Ryoka OS.",
   },
 ];
 
