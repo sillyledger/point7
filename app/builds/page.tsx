@@ -14,7 +14,7 @@ const URL = `${SITE}/builds`;
 const PERSON = ids.pieter;
 const TITLE = "Builds · Point7";
 const DESCRIPTION =
-  "Software from Pieter Borremans: TWO, a split-view docs editor for web with a Mac beta and iPadOS planned, Study Brew, a notebook for English learners, and Sorano, a free home for roadmaps and changelogs, and Stackdesk, a hand-picked directory of software tools.";
+  "Four products built and run at Point7: a split-view docs editor, a notebook for English learners, a free roadmap and changelog tool, and a software directory.";
 
 export const metadata: Metadata = {
   title: TITLE,
