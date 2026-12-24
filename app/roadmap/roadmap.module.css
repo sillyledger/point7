@@ -1,0 +1,80 @@
+/* A roadmap and its changelog: heading on the left, plain rows on the right. */
+
+.lead {
+  max-width: 46ch;
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--ink-600);
+  text-wrap: pretty;
+}
+
+.sections {
+  padding-bottom: 72px;
+}
+
+.section {
+  display: grid;
+  grid-template-columns: var(--rule-1) minmax(0, 1fr);
+  padding: 48px 0;
+  border-top: 1px solid var(--line);
+}
+
+.section > :last-child {
+  padding-left: var(--gutter);
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item + .item {
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+.title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  color: var(--ink-900);
+}
+
+.note {
+  max-width: 64ch;
+  margin: 4px 0 0;
+  font-family: var(--font-plex), var(--font-geist), sans-serif;
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--ink-600);
+  white-space: pre-line;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 8px 0 0;
+  color: var(--ink-500);
+}
+
+.more {
+  margin: 32px 0 0;
+}
+
+@media (max-width: 860px) {
+  .section {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 24px;
+    padding: 32px 0;
+  }
+
+  .section > :last-child {
+    padding-left: 0;
+  }
+}

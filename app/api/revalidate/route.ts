@@ -1,11 +1,13 @@
 import { timingSafeEqual } from "node:crypto";
 import { revalidatePath, revalidateTag } from "next/cache";
 import { DOCS_TAG } from "@/lib/docs";
+import { ROADMAPS_TAG } from "@/lib/roadmaps";
 
 /**
- * Called by the dashboard after a doc is saved, published or deleted.
- * POST { secret, paths?: string[] } — expires the cached docs list (every
- * docs page and the sitemap read it) and the given /docs paths.
+ * Called by the dashboard after a doc or a roadmap changes.
+ * POST { secret, paths?: string[] } — with /roadmap paths it expires the
+ * cached roadmaps and those pages; otherwise the cached docs list (every docs
+ * page reads it) and the given /docs paths. The sitemap reads both.
  */
 export async function POST(request: Request) {
   const expected = process.env.REVALIDATE_SECRET;
@@ -36,14 +38,19 @@ export async function POST(request: Request) {
           body.paths.filter(
             (p): p is string =>
               typeof p === "string" &&
-              (p === "/docs" || /^\/docs\/[a-z0-9-]+(\/[a-z0-9-]+)?$/.test(p)),
+              /^\/(docs|roadmap)(\/[a-z0-9-]+){0,2}$/.test(p),
           ),
         ),
       ]
     : [];
 
-  revalidateTag(DOCS_TAG, { expire: 0 });
-  for (const path of ["/docs", ...paths, "/sitemap.xml"]) revalidatePath(path);
+  const roadmaps = paths.some((p) => p.startsWith("/roadmap"));
+  const docs = !roadmaps || paths.some((p) => p.startsWith("/docs"));
+  if (roadmaps) revalidateTag(ROADMAPS_TAG, { expire: 0 });
+  if (docs) revalidateTag(DOCS_TAG, { expire: 0 });
+  for (const path of [...(docs ? ["/docs"] : []), ...paths, "/sitemap.xml"]) {
+    revalidatePath(path);
+  }
 
   return Response.json({ revalidated: true, paths, now: Date.now() });
 }

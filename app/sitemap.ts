@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { absurd } from "@/lib/absurd";
 import lastmod from "@/lib/lastmod.json";
 import { FOLDERS, docPath, docsIn, getDocs, latest } from "@/lib/docs";
+import { getRoadmaps, shipped } from "@/lib/roadmaps";
 
 const SITE = "https://point7.be";
 
@@ -20,11 +21,6 @@ const pages: Entry[] = [
   },
   {
     path: "/builds/study-brew",
-    changeFrequency: "monthly" as const,
-    priority: 0.5,
-  },
-  {
-    path: "/builds/sorano",
     changeFrequency: "monthly" as const,
     priority: 0.5,
   },
@@ -85,6 +81,7 @@ export const revalidate = 3600;
  *
  * Docs come from Supabase instead: every published document and every folder
  * holding one, dated by updated_at (a folder and /docs by their newest doc).
+ * So do the roadmaps: each board by its own updated_at.
  */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const dates: Record<string, string> = lastmod;
@@ -120,5 +117,28 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.5,
   }));
 
-  return [...static_, ...docsIndex, ...folders, ...documents];
+  const roadmaps = await getRoadmaps();
+  const roadmapPages: MetadataRoute.Sitemap = roadmaps.length
+    ? [
+        {
+          url: `${SITE}/roadmap`,
+          lastModified: roadmaps.map((r) => r.updatedAt).sort().at(-1),
+          changeFrequency: "weekly",
+          priority: 0.6,
+        },
+        ...roadmaps.flatMap((roadmap) =>
+          [
+            `/roadmap/${roadmap.slug}`,
+            ...(shipped(roadmap).length ? [`/roadmap/${roadmap.slug}/changelog`] : []),
+          ].map((path) => ({
+            url: `${SITE}${path}`,
+            lastModified: roadmap.updatedAt,
+            changeFrequency: "weekly" as const,
+            priority: 0.5,
+          })),
+        ),
+      ]
+    : [];
+
+  return [...static_, ...docsIndex, ...folders, ...documents, ...roadmapPages];
 }

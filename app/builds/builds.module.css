@@ -68,8 +68,8 @@
 
 .panels {
   display: grid;
-  /* Three equal columns; the second row is one panel plus a double one. */
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  /* Two by two. */
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   grid-auto-rows: minmax(var(--row), 1fr);
 }
 
@@ -100,17 +100,12 @@
 
 @media (min-width: 860px) {
   /* The second row: one line above it, none on its outer left edge. */
-  .panel:nth-child(n + 4) {
+  .panel:nth-child(n + 3) {
     border-top: 1px solid var(--panel-line);
   }
 
-  .panel:nth-child(3n + 1) {
+  .panel:nth-child(2n + 1) {
     border-left: 0;
-  }
-
-  /* The fifth panel takes the last two columns, so no cell stays empty. */
-  .panel:nth-child(5) {
-    grid-column: span 2;
   }
 }
 

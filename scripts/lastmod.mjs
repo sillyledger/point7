@@ -4,7 +4,7 @@
 // left out on purpose, or every page would share one date.
 //
 // /docs and everything under it is dated from Supabase (updated_at) in
-// app/sitemap.ts, so it isn't listed here.
+// app/sitemap.ts, so it isn't listed here. The same goes for /roadmap.
 //
 // Run after committing page changes: npm run lastmod
 // (Not at build time: Vercel builds from a shallow clone, where git history
@@ -26,7 +26,6 @@ export const sources = {
   "/builds": ["app/builds", "lib/builds.ts", "lib/glyphs/builds.ts"],
   "/builds/two": ["app/builds/[slug]", "lib/builds.ts"],
   "/builds/study-brew": ["app/builds/[slug]", "lib/builds.ts"],
-  "/builds/sorano": ["app/builds/[slug]", "lib/builds.ts"],
   "/builds/stackdesk": ["app/builds/[slug]", "lib/builds.ts"],
   "/builds/aegos": ["app/builds/[slug]", "lib/builds.ts"],
   "/media": [

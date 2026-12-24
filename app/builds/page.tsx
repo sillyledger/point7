@@ -14,7 +14,7 @@ const URL = `${SITE}/builds`;
 const PERSON = ids.pieter;
 const TITLE = "Builds · Point7";
 const DESCRIPTION =
-  "Five projects built and run at Point7: a split-view docs editor, a notebook for English learners, a free roadmap and changelog tool, a software directory, and a personal AI brain.";
+  "Four projects built and run at Point7: a split-view docs editor, a notebook for English learners, a software directory, and a personal AI brain.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -90,10 +90,9 @@ export default function BuildsPage() {
           </h1>
 
           <p className={`${plex.className} ${styles.lead}`}>
-            Five projects I design, build and run myself: a split-view docs
-            editor, a notebook for English learners, a free home for
-            roadmaps and changelogs, a hand-picked directory of software
-            tools, and a personal AI brain.
+            Four projects I design, build and run myself: a split-view docs
+            editor, a notebook for English learners, a hand-picked directory
+            of software tools, and a personal AI brain.
           </p>
         </div>
       </div>
