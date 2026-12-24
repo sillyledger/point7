@@ -29,6 +29,10 @@
   font-weight: 500;
 }
 
+.breadcrumb .lowercase {
+  text-transform: none;
+}
+
 .heading {
   margin: 20px 0 0;
   font-size: clamp(72px, 10.4vw, 136px);
@@ -201,10 +205,19 @@
   border-bottom: 1px solid var(--line);
 }
 
+.noteBody {
+  display: grid;
+  gap: 32px;
+  padding-left: var(--gutter);
+}
+
+.noteBody h2 {
+  margin: 0 0 8px;
+}
+
 .note p {
   max-width: 58ch;
   margin: 0;
-  padding-left: var(--gutter);
   font-size: 18px;
   line-height: 1.6;
   color: var(--ink-600);
@@ -228,6 +241,7 @@
 .shelfGrid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  row-gap: 24px;
 }
 
 .shelfItem {
@@ -238,7 +252,7 @@
   transition: color 0.2s ease;
 }
 
-.shelfItem + .shelfItem {
+.shelfItem:nth-child(even) {
   padding-left: 20px;
 }
 
@@ -276,7 +290,7 @@
 
   .lead,
   .specValue,
-  .note p {
+  .noteBody {
     padding-left: 0;
   }
 

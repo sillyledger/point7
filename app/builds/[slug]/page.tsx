@@ -27,22 +27,23 @@ export async function generateMetadata({
 
   const URL = `${SITE}/builds/${build.slug}`;
   const TITLE = `${build.proper ?? build.name} — Point7`;
+  const DESCRIPTION = build.metaDescription ?? build.description;
 
   return {
     title: TITLE,
-    description: build.description,
+    description: DESCRIPTION,
     alternates: { canonical: URL },
     openGraph: {
       type: "website",
       url: URL,
       title: TITLE,
-      description: build.description,
+      description: DESCRIPTION,
       siteName: "Point7",
     },
     twitter: {
       card: "summary_large_image",
       title: TITLE,
-      description: build.description,
+      description: DESCRIPTION,
     },
   };
 }
@@ -72,7 +73,7 @@ export default async function BuildPage({
     name: build.proper ?? build.name,
     url: URL,
     sameAs: [build.site],
-    description: build.description,
+    description: build.metaDescription ?? build.description,
     applicationCategory: "WebApplication",
     operatingSystem: build.os,
     author: { "@id": ids.pieter },
@@ -98,14 +99,17 @@ export default async function BuildPage({
         <section className={`site-container ${styles.hero}`}>
           <p className={styles.breadcrumb}>
             {"// builds / "}
-            <b>{build.name}</b>
+            {/* No `proper` casing: the name is lowercase everywhere. */}
+            <b className={build.proper ? undefined : styles.lowercase}>
+              {build.name}
+            </b>
           </p>
           <h1 className={styles.heading}>{build.name}</h1>
           <div className={styles.leadRow}>
             <div />
             <p className={`${plex.className} ${styles.lead}`}>
               {build.lead.before}
-              <strong>{build.lead.strong}</strong>
+              {build.lead.strong && <strong>{build.lead.strong}</strong>}
               {build.lead.after}
             </p>
           </div>
@@ -153,6 +157,12 @@ export default async function BuildPage({
               {build.category ?? build.kind}
             </span>
           </div>
+          {build.status && (
+            <div className={styles.specRow}>
+              <span className={styles.specLabel}>status</span>
+              <span className={styles.specValue}>{build.status}</span>
+            </div>
+          )}
           <div className={styles.specRow}>
             <span className={styles.specLabel}>home</span>
             <span className={styles.specValue}>
@@ -170,7 +180,27 @@ export default async function BuildPage({
 
         <section className={`site-container ${styles.note}`}>
           <div />
-          <p className={plex.className}>{build.note}</p>
+          <div className={styles.noteBody}>
+            {build.note && <p className={plex.className}>{build.note}</p>}
+            {build.sections?.map((section) => (
+              <div key={section.title}>
+                <h2 className="h3">{section.title}</h2>
+                <p className={plex.className}>{section.body}</p>
+              </div>
+            ))}
+            {build.more && (
+              <p className={plex.className}>
+                <a
+                  className="link"
+                  href={build.more.href}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {build.more.label}
+                </a>
+              </p>
+            )}
+          </div>
         </section>
 
         <section className={`site-container ${styles.shelf}`} aria-label="Other builds">

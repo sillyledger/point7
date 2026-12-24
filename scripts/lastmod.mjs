@@ -28,6 +28,7 @@ export const sources = {
   "/builds/study-brew": ["app/builds/[slug]", "lib/builds.ts"],
   "/builds/sorano": ["app/builds/[slug]", "lib/builds.ts"],
   "/builds/stackdesk": ["app/builds/[slug]", "lib/builds.ts"],
+  "/builds/aegos": ["app/builds/[slug]", "lib/builds.ts"],
   "/media": [
     "app/media/page.tsx",
     "app/media/media.module.css",

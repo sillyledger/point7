@@ -14,7 +14,7 @@ const URL = `${SITE}/builds`;
 const PERSON = ids.pieter;
 const TITLE = "Builds · Point7";
 const DESCRIPTION =
-  "Four products built and run at Point7: a split-view docs editor, a notebook for English learners, a free roadmap and changelog tool, and a software directory.";
+  "Five projects built and run at Point7: a split-view docs editor, a notebook for English learners, a free roadmap and changelog tool, a software directory, and a personal AI brain.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -90,15 +90,15 @@ export default function BuildsPage() {
           </h1>
 
           <p className={`${plex.className} ${styles.lead}`}>
-            Four products I design, build and run myself: a split-view docs
+            Five projects I design, build and run myself: a split-view docs
             editor, a notebook for English learners, a free home for
-            roadmaps and changelogs, and a hand-picked directory of software
-            tools.
+            roadmaps and changelogs, a hand-picked directory of software
+            tools, and a personal AI brain.
           </p>
         </div>
       </div>
 
-      <section className={styles.field} aria-label="Products">
+      <section className={styles.field} aria-label="Projects">
         <div className={`site-container ${styles.panels}`}>
           {builds.map((build) => (
             <a

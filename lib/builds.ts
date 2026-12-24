@@ -14,6 +14,8 @@ export type Build = {
   site: string;
   domain: string;
   description: string;
+  /** Meta description of the detail page, when it isn't `description`. */
+  metaDescription?: string;
   command: string;
   output: [string, string, string];
   /** Structured-data operating system. */
@@ -24,10 +26,16 @@ export type Build = {
   category?: string;
   /** Free products carry a zero-price Offer in structured data. */
   free?: boolean;
+  /** Optional status, shown as its own spec row. */
+  status?: string;
   kind: string;
-  lead: { before: string; strong: string; after?: string };
-  note: string;
-  /** The lead product: lit by default, and the widest column on the index. */
+  lead: { before: string; strong?: string; after?: string };
+  /** The closing text: one paragraph, or titled sections instead. */
+  note?: string;
+  sections?: { title: string; body: string }[];
+  /** A link that closes the text. */
+  more?: { label: string; href: string };
+  /** The lead product: lit by default on the index. */
   main?: boolean;
 };
 
@@ -117,6 +125,52 @@ export const builds: Build[] = [
       after: " Live since December 2026.",
     },
     note: "Stackdesk is a directory of software tools you can browse by category and search. Owners can submit a tool for free and every submission is reviewed by hand. There is one clearly labelled sponsor spot. It started as Harova, was redesigned and rebranded as Stackdesk in December 2026, and harova.xyz now redirects to it. Built with Next.js on Vercel, with the directory data managed in Ryoka OS.",
+  },
+  {
+    slug: "aegos",
+    name: "aegos",
+    href: "/builds/aegos",
+    site: "https://www.aegosintel.com",
+    domain: "aegosintel.com",
+    description: "My personal AI brain. An experiment, not a product.",
+    metaDescription:
+      "aegos is a personal AI brain by Point7: Markdown files any AI can read first. An experiment, not a product.",
+    command: '> ask("brain")',
+    output: ["$ aegos open decisions.md", "$ aegos add lesson", "✓ saved · approved"],
+    os: "Web",
+    runsOn: "Point7 OS, with DeepSeek in the chat",
+    kind: "personal AI brain",
+    status: "experiment, in progress",
+    lead: {
+      before:
+        "One brain for every AI I use. aegos is a set of files about how I work, what I've decided and what I've learned, so an AI can read them before it helps me.",
+    },
+    sections: [
+      {
+        title: "What it is",
+        body: "aegos is not an AI model. It's a folder of Markdown files that I own. The model on top can change, and the brain stays the same.",
+      },
+      {
+        title: "How it works",
+        body: "The brain holds the files, and every file keeps its history. The chat answers from those files. The inbox is where I drop new information. Nothing is saved until I approve it.",
+      },
+      {
+        title: "Why I built it",
+        body: "I use Claude every day, and most of what it knew about how I work lived in one place. I had a backup for the tool, but not for the brain.",
+      },
+      {
+        title: "What comes next",
+        body: "Many files are still empty, so filling them comes first. After that, I want a copy of the brain outside my dashboard that any AI tool can read. Later, aegos should notice patterns in how I work and suggest its own updates, which I approve or reject.",
+      },
+      {
+        title: "Not a product",
+        body: "aegos has one user: me. There's no sign-up, no pricing and nothing for sale.",
+      },
+    ],
+    more: {
+      label: "Read how it started",
+      href: "https://www.pieterborremans.com/blog/building-aegos-ai-brain",
+    },
   },
 ];
 
