@@ -1,0 +1,319 @@
+/* The audience section under the shelf. --blue comes from the page root. */
+
+.audience {
+  /* The shelf's columns: four equal, then the exception. */
+  --columns: repeat(4, minmax(0, 1fr)) 1.34fr;
+  position: relative;
+  z-index: 2;
+}
+
+/* ---------- heading ---------- */
+
+.heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding: 32px 0 20px;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-geist), sans-serif;
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  color: var(--ink-900);
+}
+
+.range,
+.name,
+.labels {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--ink-500);
+}
+
+.range {
+  text-align: right;
+}
+
+/* ---------- numbers ---------- */
+
+.grid {
+  display: grid;
+  grid-template-columns: var(--columns);
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 0 24px 28px;
+}
+
+.column + .column {
+  border-left: 1px solid var(--line-soft);
+}
+
+.number {
+  font-family: var(--font-geist), sans-serif;
+  font-size: 44px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--ink-900);
+}
+
+.name {
+  margin: 8px 0 20px;
+}
+
+.since {
+  display: block;
+}
+
+/* On the floor of the column, so all five share one baseline. */
+.chart {
+  position: relative;
+  height: 120px;
+  margin-top: auto;
+  cursor: crosshair;
+  /* A finger can read the chart sideways and still scroll the page. */
+  touch-action: pan-y;
+}
+
+.chart svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.line {
+  fill: none;
+  stroke: var(--ink-900);
+  stroke-width: 2px;
+  stroke-linejoin: round;
+}
+
+.fill {
+  fill: rgba(17, 17, 17, 0.05);
+}
+
+.cursor {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  margin-left: -0.5px;
+  background: var(--ink-400);
+  pointer-events: none;
+}
+
+.total .number {
+  color: var(--blue);
+}
+
+.total .line {
+  stroke: var(--blue);
+}
+
+.total .fill {
+  fill: rgba(29, 61, 242, 0.08);
+}
+
+/* ---------- platforms ---------- */
+
+.row {
+  border-top: 1px solid var(--line);
+}
+
+.platforms {
+  padding: 28px 0;
+}
+
+.bar,
+.labels {
+  display: flex;
+  gap: 2px;
+}
+
+.bar i {
+  flex: 0 1 0;
+  height: 8px;
+  background: var(--ink-900);
+}
+
+/* Same shares as the bar, but a label never gets narrower than its text. */
+.labels {
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.labels li {
+  flex: 0 1 0;
+  min-width: max-content;
+}
+
+.platform,
+.share {
+  display: block;
+  white-space: nowrap;
+}
+
+.platform {
+  color: var(--ink-900);
+}
+
+.ownBar {
+  display: none;
+}
+
+/* ---------- contact ---------- */
+
+.contactRow {
+  border-bottom: 1px solid var(--line);
+}
+
+.contact {
+  display: grid;
+  grid-template-columns: var(--columns);
+}
+
+.pitch {
+  grid-column: 1 / 5;
+  align-self: center;
+  margin: 0;
+  padding: 24px 24px 24px 0;
+  font-size: 20px;
+  line-height: 1.5;
+  color: var(--ink-900);
+}
+
+.report {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 24px;
+  background: var(--blue);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.report svg {
+  flex: none;
+  transition: transform 0.25s ease;
+}
+
+.report:hover svg {
+  transform: translate(2px, -2px);
+}
+
+/* The shelf tightens its edges here too. */
+@media (min-width: 860px) and (max-width: 1200px) {
+  .column {
+    padding: 0 16px 28px;
+  }
+
+  .report {
+    padding: 24px 16px;
+  }
+}
+
+/* ---------- stacked ---------- */
+
+@media (max-width: 859.98px) {
+  /* Always two lines: the range is wider than a single date, so letting it
+     wrap would move the charts while someone is reading them. */
+  .heading {
+    flex-direction: column;
+  }
+
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .column {
+    display: grid;
+    grid-template-columns: 76px minmax(0, 1fr) minmax(0, 116px);
+    align-items: center;
+    gap: 12px;
+    padding: 14px 0;
+    border-top: 1px solid var(--line-soft);
+  }
+
+  .column + .column {
+    border-left: 0;
+  }
+
+  .column:first-child {
+    border-top: 0;
+  }
+
+  .number {
+    font-size: 28px;
+  }
+
+  .name {
+    margin: 0;
+  }
+
+  .chart {
+    height: 40px;
+    margin: 0;
+  }
+
+  .bar {
+    display: none;
+  }
+
+  .labels {
+    flex-direction: column;
+    gap: 16px;
+    margin: 0;
+  }
+
+  .labels li {
+    display: grid;
+    flex: none;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 6px 12px;
+    min-width: 0;
+  }
+
+  .ownBar {
+    display: block;
+    grid-column: 1 / -1;
+    height: 8px;
+    background: var(--ink-900);
+  }
+
+  .contact {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pitch {
+    grid-column: 1;
+    padding: 24px 0;
+  }
+
+  .report {
+    margin-bottom: 24px;
+    padding: 20px 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .report svg {
+    transition: none;
+  }
+}

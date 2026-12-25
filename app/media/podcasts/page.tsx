@@ -5,9 +5,11 @@ import { glyphs } from "@/lib/glyphs/podcasts";
 import { GlyphTitle } from "@/components/GlyphTitle";
 import { Nav } from "@/components/Nav";
 import { Rule } from "@/components/Rule";
+import { getAudience } from "@/lib/podcast-audience";
 import { shows } from "@/lib/podcasts";
 import { ids, JsonLd } from "@/lib/schema";
 import { SiteFooter } from "@/components/SiteFooter";
+import { Audience } from "./Audience";
 import { ShowShelf } from "./ShowShelf";
 
 const SITE = "https://point7.be";
@@ -67,7 +69,15 @@ const jsonLd = {
   },
 };
 
-export default function PodcastsPage() {
+// The audience numbers come from the dashboard: look for new ones every 10
+// minutes, also after a load that failed.
+export const revalidate = 600;
+
+const showNames = Object.fromEntries(shows.map((s) => [s.slug, s.name]));
+
+export default async function PodcastsPage() {
+  const audience = await getAudience();
+
   return (
     <div className={`page-shell ${styles.page}`}>
       <JsonLd data={jsonLd} />
@@ -91,6 +101,10 @@ export default function PodcastsPage() {
       </div>
 
       <ShowShelf shows={shows} intro={INTRO} plex={plex.className} />
+
+      {audience ? (
+        <Audience data={audience} names={showNames} plex={plex.className} />
+      ) : null}
 
       <SiteFooter />
     </div>

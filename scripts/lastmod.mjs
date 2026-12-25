@@ -41,6 +41,7 @@ export const sources = {
   "/media/podcasts": [
     "app/media/podcasts",
     "lib/podcasts.ts",
+    "lib/podcast-audience.ts",
     "lib/glyphs/podcasts.ts",
   ],
   "/media/podcasts/echo-room": ["app/media/podcasts/[slug]", "lib/podcasts.ts"],
