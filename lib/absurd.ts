@@ -47,7 +47,7 @@ export const absurd: AbsurdProject[] = [
     builtWith: "Hy4 Flash in OpenCode, in one chat.",
     purpose: "A record of what I tried, with no maintenance until something else dies.",
     story: [
-      "The domain was almost an undercover identity. That idea went straight to the bin, and the graveyard won: six projects, each with a cause of death and the exact moment it went sour. Kevin the sourdough starter got flagged for spam; a bread podcast interviewed itself; the NFT toast arrived cold.",
+      "The domain was almost an undercover identity. That idea went straight to the bin, and the graveyard won: real dead projects, each with the story of how it ended. Two of them came back as something else. Harova became Stackdesk, and Aegos Intel became aegos.",
       "The layout was inspired by opencode.ai. Hy4 Flash one-shotted 80% of the requests, suggested the expandable boxes and cut the palette down, then shipped it in one chat.",
     ],
   },

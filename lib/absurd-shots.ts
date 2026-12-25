@@ -11,7 +11,7 @@ import stupidhit from "@/public/absurd/shot-stupidhit.png";
 export const shots: Record<string, { src: StaticImageData; alt: string }> = {
   sourtoast: {
     src: sourtoast,
-    alt: "The SourToast homepage: a dark page headed 'a graveyard for my dead projects', with four gravestones for Harove, Livo, Krioka and Breadly.",
+    alt: "The SourToast homepage: a dark page headed 'a graveyard for my dead projects', with four gravestones for Harova, Liyo, Kiroka and Aegos Intel.",
   },
   randomfacts: {
     src: randomfacts,
